@@ -1,26 +1,16 @@
 # Vela
 
-A Windows workspace for building small apps and playable 3D games in plain English. Describe what you want, try the draft and decide which changes to keep.
+Build apps in plain English with a local AI model on Windows. Preview a change, compare it with the saved app and try a fix before it touches your files.
 
-[Download the Windows preview](https://github.com/AssiYT/Vela/releases/download/v0.6.1/Vela-Setup-0.6.1-x64.exe) · [Play the four examples](https://github.com/AssiYT/Vela/releases/download/v0.6.1/Vela-Browser-Games.zip) · [Release notes and checksums](https://github.com/AssiYT/Vela/releases/tag/v0.6.1)
+**How fast is local coding?** In an [earlier 25-task benchmark](docs/release-speed.md), Qwen3.8 27B on one RTX 5070 Ti decoded **173.5 tokens/s** with FLYX and passed **19 of 25 tasks**. The tuned CUDA configuration passed 21 at 151.5 tokens/s. These are Vela 0.2 measurements on short prompts. The 0.6.1 download includes FLYX and standard llama.cpp.
 
-[![Vela trailer, showing a cyan car racing towards a neon city](docs/media/Vela.jpg)](https://github.com/AssiYT/Vela/releases/download/v0.6.1/Vela-Wide.mp4)
+[Download the Windows preview](https://github.com/AssiYT/Vela/releases/download/v0.6.1/Vela-Setup-0.6.1-x64.exe) · [Release notes and checksums](https://github.com/AssiYT/Vela/releases/tag/v0.6.1)
+
+[![Vela trailer with an illustrated example of a broken Undo control](docs/media/Vela.jpg)](https://github.com/AssiYT/Vela/releases/download/v0.6.1/Vela-Wide.mp4)
 
 [Watch the 44-second trailer](https://github.com/AssiYT/Vela/releases/download/v0.6.1/Vela-Wide.mp4) · [Watch the vertical short](https://github.com/AssiYT/Vela/releases/download/v0.6.1/Vela-Short.mp4)
 
 **0.6.1 is an unsigned public preview for Windows x64.** This release was checked with CPU tests and software rendering. The installer, desktop window and model inference still need a live test on the target machine. Use a copy of important projects. [What we tested and what we missed](docs/release-061.md)
-
-## Play something first
-
-Want to try the games without installing Vela? Extract the examples ZIP and open a game's `index.html` in a modern browser. Use a keyboard. Choose **Watch** to see a winning route.
-
-To build the racing game from the trailer, open **Start your own project** in Vela. Give the empty project a name, leave **Auto** on and send this prompt.
-
-> Make a 3D neon racing game with 4 bots, 6 checkpoints and a cyan car called "Pulse Circuit".
-
-Open **Preview**. Press **W** to accelerate, **A** and **D** to steer and **Space** to boost. Try “Make the car red and add rain.” Choose **Apply** to update the project. Choose **Save app** to export a copy.
-
-Vela's built-in game generator supports racing, treasure hunts, platformers and drone arenas. It uses procedural scenes and a simulated player, so these four paths work without a model download. It cannot build arbitrary game mechanics this way.
 
 ## Build an app with a model
 

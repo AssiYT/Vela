@@ -5,6 +5,7 @@ import { join, basename } from 'node:path'
 import { createServer } from 'node:net'
 import { randomUUID } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
+import {prepareHybrid,hybridFlags,hybridName} from './hybrid.mjs'
 import {detectTuned,tunedProfile,flyxHeadroom} from './accelerator.mjs'
 import {launchFlyx,verifyFlyx,flyxAddress,readFlyxStats} from './flyx.mjs'
 
@@ -14,12 +15,15 @@ const flyxBinary=process.env.VELA_FLYX_BINARY
 const hasTuned=!!tunedBinary&&existsSync(tunedBinary)
 const target=await detectTuned(hasTuned?tunedBinary:flyxBinary)
 let tuned=target&&hasTuned
-let preferTuned=true,preferFlyx=false,activeEngine
+const guardFailures=new WeakMap()
+let preferTuned=true,preferFlyx=false,preferHybrid=false,activeEngine,stopMonitor
 export function selectEngine(name){
-  preferTuned=name!=='stock'
+  preferHybrid=name==='hybrid'
+  preferTuned=!preferHybrid&&name!=='stock'
   preferFlyx=name==='flyx'
 }
 export const supportsTuned=(name,size)=>tuned&&!!tunedProfile(name,size)
+export const supportsHybrid=(name,size)=>target&&name===hybridName&&size===24576&&draftDepth(name)===5
 export const supportsFlyx=(name,size)=>target&&!!flyxBinary&&existsSync(flyxBinary)&&name==='Qwen3.8-27B-UD-Q3_K_XL.gguf'&&size===40960&&draftDepth(name)===5
 
 const ownModels=join(homedir(),'Vela Models'),legacyModels=join(homedir(),'Mnemo Models')
@@ -39,8 +43,14 @@ export function contextFor(model,requested){
   const options=contextOptions(model)
   return options.includes(Number(requested))?Number(requested):options[1]||options[0]
 }
-export function engineSettings(model,requested){
-  const size=contextFor(model,requested),depth=draftDepth(model)
+// Keep the tested seven-token draft local to Hybrid. Other backends and
+// custom draft settings must continue using their existing depth.
+function workerDepth(model,size,engine){
+  const depth=draftDepth(model)
+  return engine==='hybrid'&&model===hybridName&&size===24576&&depth===5?7:depth
+}
+export function engineSettings(model,requested,engine){
+  const size=contextFor(model,requested),depth=workerDepth(model,size,engine)
   const kv=size>=131072||(model==='Qwen3.8-27B-UD-Q3_K_XL.gguf'&&size>=65536)?'q4_0':'q8_0'
   return {size,depth,kv,flags:['-c',String(size),'-ctk',kv,'-ctv',kv,
     ...(size>24576?['-ub','256']:[]),
@@ -107,7 +117,7 @@ function retire(fatal) {
 }
 export function unload() { return retire(false) }
 // A synchronous process exit cannot await the normal shutdown sequence.
-process.on('exit',()=>{terminate(proc);terminate(retiring)})
+process.on('exit',()=>{stopMonitor?.();terminate(proc);terminate(retiring)})
 async function freePort(){
   const s = createServer()
   await new Promise((ok, no) => s.once('error', no).listen(0,'127.0.0.1',ok))
@@ -124,32 +134,43 @@ export async function connect(name, signal, notify=()=>{},contextSize) {
     if (base.protocol !== 'https:' && !(base.protocol==='http:' && ['localhost','127.0.0.1','[::1]'].includes(base.hostname))) throw Error('Use HTTPS for a remote model.')
     return { base:base.href.replace(/\/$/,''), key:process.env.VELA_API_KEY, model:name.slice(4) }
   }
-  const profile=engineSettings(name,contextSize)
+  const profile=engineSettings(name,contextSize,preferHybrid?'hybrid':undefined)
   const acceleration=preferTuned&&tuned&&tunedProfile(name,profile.size)
   const flyx=preferFlyx&&supportsFlyx(name,profile.size)
-  const engine=flyx?'flyx':acceleration?'tuned':'stock'
+  if(preferHybrid&&!supportsHybrid(name,profile.size))throw Error('Hybrid requires Qwen 27B at 24K on an RTX 5070 Ti. Select another engine in Settings.')
+  const hybrid=preferHybrid
+  const engine=hybrid?'hybrid':flyx?'flyx':acceleration?'tuned':'stock'
   if (active !== name || !proc || activeSize!==profile.size || activeEngine!==engine) {
     notify('Loading '+basename(name,'.gguf'))
     if (proc) unload()
     await Promise.race([closing,sleep(15000,null,{ref:false,signal}).then(()=>{throw Error('Still releasing the previous model. Try again shortly.')})])
     signal?.throwIfAborted()
     const reserve=flyx&&await flyxHeadroom()
+    const monitor=hybrid&&await prepareHybrid(join(dir,name),signal)
     const port = flyx?0:await freePort()
     signal?.throwIfAborted()
     url = flyx?undefined:'http://127.0.0.1:'+port
     key = randomUUID()
     tail = ''
     const p = proc = flyx?launchFlyx(flyxBinary,join(dir,name),profile.size,key,reserve):spawn(acceleration?tunedBinary:executable,['-m',join(dir,name),'-a','vela','--host','127.0.0.1','--port',String(port),'--api-key',key,
-      '-np','1','-ngl','auto','--no-webui','--no-context-shift','--jinja','--no-mmproj','--cache-ram','512',
-      '-fa','on','--fit-target','384','--ctx-checkpoints','12','--reasoning','off',...profile.flags],
+      '-np','1','--no-webui','--no-context-shift','--jinja','--no-mmproj','-fa','on','--reasoning','off',
+      ...(hybrid?hybridFlags:['-ngl','auto','--cache-ram','512','--fit-target','384','--ctx-checkpoints','12']),...profile.flags],
       {windowsHide:true,stdio:['ignore','ignore','pipe'],...(acceleration?{env:{...process.env,...acceleration}}:{})})
     p.stderr.on('data', b=>{if(proc===p){tail=(tail+b).slice(-1800);if(flyx)url??=flyxAddress(tail)}})
     p.on('error', e=>{if(proc===p)tail=e.message})
     p.on('close', ()=>{if(proc===p){clearTimeout(timer);proc=active=activeSize=activeEngine=undefined}})
     try {
+      if(monitor){
+        const close=stopMonitor=monitor(error=>{
+          guardFailures.set(p,error)
+          terminate(p)
+        })
+        p.once('close',()=>{close();if(stopMonitor===close)stopMonitor=undefined})
+      }
       const end=Date.now()+120000
       while (Date.now()<end) {
         signal?.throwIfAborted()
+        if(guardFailures.has(p))throw guardFailures.get(p)
         if (proc!==p) throw Error('Model startup failed. '+tail.replaceAll(key,'[redacted]'))
         if(flyx){
           if(url&&await verifyFlyx(url,key,p.pid)){
@@ -161,6 +182,7 @@ export async function connect(name, signal, notify=()=>{},contextSize) {
         const res=await fetch(url+'/health',{headers:{authorization:'Bearer '+key},signal:AbortSignal.timeout(1500)}).catch(()=>null)
         if (res?.ok) {
           const props=await fetch(url+'/props',{headers:{authorization:'Bearer '+key},signal:AbortSignal.timeout(3000)}).then(r=>r.json()).catch(()=>null)
+          if(guardFailures.has(p))throw guardFailures.get(p)
           const actual=props?.default_generation_settings?.n_ctx
           if(actual&&actual<profile.size)throw Error('Only '+actual+' tokens fit. Select a smaller context in Settings.')
           active=name;activeSize=profile.size;activeEngine=engine;break
@@ -212,7 +234,7 @@ export async function infer(name,messages,{max=4096,seed=42,signal,notify,delta=
     return Error(detail)
   }
   const ready=performance.now()
-  const stats={loadMs:Math.round(ready-start),...(endpoint.local?{context:activeSize,depth:activeEngine==='flyx'?'adaptive':draftDepth(name),engine:activeEngine}:{})}
+  const stats={loadMs:Math.round(ready-start),...(endpoint.local?{context:activeSize,depth:activeEngine==='flyx'?'adaptive':workerDepth(name,activeSize,activeEngine),engine:activeEngine}:{})}
   const headers={'content-type':'application/json'}
   if(endpoint.key) headers.authorization='Bearer '+endpoint.key
   try {
@@ -248,11 +270,14 @@ export async function infer(name,messages,{max=4096,seed=42,signal,notify,delta=
     }
     if(buf)consume(buf)
     // EOF alone cannot authorize an apparently complete edit from a partial response.
+    if(guardFailures.has(worker))throw guardFailures.get(worker)
     if(!done&&!stats.stop)throw Error('The model stream ended before completion. Please retry.')
     if(endpoint.flyx&&proc===worker)await readFlyxStats(url,endpoint.key,id,stats)
     stats.ms=Math.round(performance.now()-start)
     if(!text.trim()) throw Error('The model returned no text. Check the chat template and token limit.')
     return {text,stats}
+  } catch(error) {
+    throw guardFailures.get(worker)??error
   } finally {
     if(worker && proc===worker){
       retireWhenIdle()

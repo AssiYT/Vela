@@ -59,17 +59,24 @@ export function previewTrace(workspace) {
       }
       return node
     }`
-  return { id, adapter, remember(sources,code) {
+  // A byte-identical rebuild can use the same immutable coordinates under
+  // a fresh preview id. Keep the existing per-workspace access checks.
+  function register(record) {
+    if(!record)return
+    const cache = compiled.get(workspace) ?? new Map()
+    cache.set(id,record)
+    if (cache.size > 24) cache.delete(cache.keys().next().value)
+    compiled.set(workspace,cache)
+    return record
+  }
+  return { id, adapter, register, remember(sources,code) {
     let points
     try { points=emitted(code,id,sources) } catch { return }
     if(!points.length)return
-    const cache = compiled.get(workspace) ?? new Map()
     const files = new Map()
     for (const [file,body] of sources)
       if (/\.[jt]sx?$/.test(file)) files.set(file,digest(body))
-    cache.set(id,{files,points})
-    if (cache.size > 24) cache.delete(cache.keys().next().value)
-    compiled.set(workspace,cache)
+    return register({files,points})
   }}
 }
 

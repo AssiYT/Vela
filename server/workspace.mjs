@@ -6,12 +6,13 @@ const FILE_BYTES = 512 * 1024
 const FILES = 2_000
 const MAX_HITS = 50
 const ignored = /^(?:node_modules|bower_components|vendor|dist|build|target|coverage|out|venv|__pycache__|Pods|bin|obj|package-lock\.json|yarn\.lock|pnpm-lock\.yaml)$/i
-const source = /\.(?:[cm]?[jt]sx?|html?|css|scss|less|sass|svelte|vue|astro|svg|graphql|gql|json[c5]?|ya?ml|toml|xml|ini|txt|mdx?|rst|pyi?|go|rs|rb|php|java|kts?|swift|m|mm|[ch](?:pp|xx)?|cc|cs|fs|dart|lua|sql|sh|bash|ps1|bat|cmd|r|scala|exs?|erl|hs|jl|clj|zig|proto|gradle|tf|conf|properties|csv|tsv|liquid|hbs|ejs|pug|jinja2?)$|^(?:Dockerfile|Makefile|LICENSE|README|Gemfile|CMakeLists\.txt)$/i
+const source = /\.(?:[cm]?[jt]sx?|html?|css|scss|less|sass|svelte|vue|astro|svg|graphql|gql|json[c5]?|ya?ml|toml|xml|ini|txt|mdx?|rst|pyi?|ipynb|csproj|psm1|markdown|mts|cts|go|rs|rb|php|java|kts?|swift|m|mm|[ch](?:pp|xx)?|cc|cs|fs|dart|lua|sql|sh|bash|ps1|bat|cmd|r|scala|exs?|erl|hs|jl|clj|zig|proto|gradle|tf|conf|properties|csv|tsv|liquid|hbs|ejs|pug|jinja2?)$|^(?:Dockerfile|Makefile|LICENSE|README|Gemfile|CMakeLists\.txt)$/i
 const sensitiveName = /(?:^|[-_. ])(?:env|secrets?|credentials?|private[-_]?keys?|passwords?|passwd|tokens?|api[-_]?keys?|access[-_]?keys?|service[-_]?accounts?|id_(?:rsa|ed25519|ecdsa)|keyfile|kubeconfig)(?:$|[-_. ])|^(?:auth|keys?|config\.auth)\.(?:json|txt|ya?ml|ini)$/i
 // Reject recognized credential material even in a source file. This is a conservative filter.
 const sensitiveText = /-----BEGIN [\w ]*PRIVATE KEY-----|\b(?:AKIA[A-Z0-9]{16}|gh[pousr]_[\w-]{25,}|github_pat_[\w-]{25,}|sk-(?:proj-)?[\w-]{20,}|xox[baprs]-[\w-]{12,})|(?:api[_-]?key|password|secret|access[_-]?token|auth[_-]?token|private[_-]?key)["']?\s*[:=]\s*["'][^"'$\s]{8,}["']|(?:^|\n)[\w]*(?:API_KEY|PASSWORD|SECRET|ACCESS_TOKEN|AUTH_TOKEN)\s*=\s*[\w+/.=-]{8,}\s*(?:$|\r?\n)/i
 const invalidPart = /^[.\s]|[. ]$|[<>:"|?*\\/\p{Cc}\p{Cf}]|~\d|^(?:con|prn|aux|nul|conin\$|conout\$|(?:com|lpt)[\d¹²³])(?:\s*\.|$)/iu
 const validPart = s => s && s.length <= 240 && s.isWellFormed() && !invalidPart.test(s) && !ignored.test(s) && !sensitiveName.test(s)
+const sourceName = name => source.test(name) && !/\.min\.[cm]?(?:js|css)$/i.test(name)
 const key = s => process.platform === 'win32' ? s.toLowerCase() : s
 const digest = s => s === null ? null : createHash('sha256').update(s).digest('hex')
 const decode = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })
@@ -27,7 +28,7 @@ function relative(p) {
   if (typeof p !== 'string' || p.length > 1024) throw Error('Expected a relative file path.')
   const parts = p.replaceAll('\\', '/').split('/')
   const name = parts.at(-1)
-  if (parts.length > 24 || !parts.every(validPart) || !source.test(name) || /\.min\.[cm]?(?:js|css)$/i.test(name))
+  if (parts.length > 24 || !parts.every(validPart) || !sourceName(name))
     throw Error('Unsupported or protected path: ' + p)
   return parts.join('/')
 }
@@ -88,6 +89,39 @@ function text(s) {
   if (!s.isWellFormed() || /[\x00-\x08\x0b\x0e-\x1f\x7f]/.test(s)) throw Error('Binary or invalid UTF-8 data.')
   if (sensitiveText.test(s)) throw Error('This file appears to contain credentials.')
   return s
+}
+
+// Find each needle once per matching line. Count intervening line breaks
+// without allocating or lowercasing an array of every line in a large file.
+function collectLines(path,content,lowered,matches) {
+  const breaks = /\r\n?|\n/g
+  let start=0, line=1
+  // Case conversion can expand a character. Keep the original snippet
+  // offsets in that case, as well as the single-line search contract.
+  const originals = lowered.length === content.length ? null : content.split(/\r\n?|\n/)
+  for (const job of matches) if (/[\r\n]/.test(job.needle)) job.offset=-1
+  while (true) {
+    let first=Infinity
+    for (const job of matches) if (job.offset>=0 && job.offset<first) first=job.offset
+    if (first===Infinity) break
+    while (breaks.test(lowered) && breaks.lastIndex<=first) {
+      start=breaks.lastIndex
+      line++
+    }
+    const next=breaks.lastIndex
+    const end=next ? next-(lowered.endsWith('\r\n',next)?2:1) : lowered.length
+    const source=originals ? originals[line-1] : content.slice(start,end)
+    for (const job of matches) {
+      if (job.offset<0 || job.offset>=end) continue
+      const {needle,hits}=job
+      const i=job.offset-start
+      hits.push({path,line,text:source.slice(Math.max(0,i-120),i+needle.length+160)})
+      job.offset=next && hits.length<MAX_HITS ? lowered.indexOf(needle,next) : -1
+    }
+    if (!next) break
+    start=next
+    line++
+  }
 }
 
 /** A local text overlay with explicit apply and a single exportable undo.
@@ -247,12 +281,14 @@ export class Workspace {
       catch { continue }
       for (const entry of entries) {
         if (--visits < 0) return {limited:true}
-        if (!validPart(entry.name)) continue
+        // Every parent already passed validPart and the depth check on
+        // entry. Skip non-source assets without throwing for each one.
+        const file = entry.isFile?.()
+        if ((file && !sourceName(entry.name)) || !validPart(entry.name)) continue
         const next = prefix ? prefix + '/' + entry.name : entry.name
-        if (entry.isDirectory() && parts.length < 23 && next.length < 1024) folders.push(next)
-        if (!entry.isFile()) continue
-        try { relative(next) } catch { continue }
-        yield next
+        if (file) {
+          if (next.length <= 1024) yield next
+        } else if (entry.isDirectory() && parts.length < 23 && next.length < 1024) folders.push(next)
       }
     }
     return {limited:false}
@@ -372,20 +408,15 @@ export class Workspace {
     })
     for (const [path, content, id] of this.#files()) {
       const lowered = content.toLowerCase()
-      const matches = jobs.filter(j => j.hits.length < MAX_HITS && lowered.includes(j.needle))
+      const matches = []
+      for (const job of jobs) {
+        if (job.hits.length === MAX_HITS) continue
+        const offset = lowered.indexOf(job.needle)
+        if (offset >= 0) matches.push({...job,offset})
+      }
       if (!matches.length) continue
       if (!this.#pending.has(key(path))) this.#seen.set(key(path),version(content,id))
-      let line = 0
-      for (const s of content.split(/\r\n?|\n/)) {
-        line++
-        const lower = s.toLowerCase()
-        for (const {needle,hits} of matches) {
-          if (hits.length === MAX_HITS) continue
-          const i = lower.indexOf(needle)
-          if (i >= 0) hits.push({ path, line, text:s.slice(Math.max(0,i-120),i+needle.length+160) })
-        }
-        if (matches.every(j => j.hits.length === MAX_HITS)) break
-      }
+      collectLines(path,content,lowered,matches)
       if (jobs.every(j => j.hits.length === MAX_HITS)) break
     }
     return jobs.map(j => j.hits)

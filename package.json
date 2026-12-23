@@ -1,6 +1,6 @@
 {
   "name": "vela",
-  "version": "0.6.1",
+  "version": "0.6.2-lab.3",
   "description": "Vela local coding workspace",
   "scripts": {
     "pretest": "node scripts/build-toolkits.mjs",

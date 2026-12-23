@@ -1,3 +1,4 @@
+import {projectTarget} from '../project-target.mjs'
 const modes=['quest','race','platform','arena']
 const themes={
   grove:'grove|forest|woods?|woodland|jungle|meadow|garden|trees',
@@ -125,6 +126,8 @@ export function gameAction(prompt,mode){
   if(/\b(?:multiplayer|co op|online|fps|first person|server|open world|mmorpg|unreal|unity|godot|blender|three\.js|roblox|web search|research|tutorial|code only|exact copy|recreat\w*|clone|replica|replicate)\b/i.test(p))return
   const kind=intent(prompt)
   if(kind){
+    const target=projectTarget(prompt)
+    if(target&&target!=='browser'&&target!=='windows')return
     if(/\b(?:multiplayer|split screen|two players?|2 players?|pvp|leaderboards?|inventory|save system|boss(?:es)?|weapons?|crafting|puzzles?|sandbox|rpg|vr|tower defense|babylon(?:\.js)?|webgpu)\b/.test(p))return
     if(kind!=='platform'&&/\bdouble jump\b/.test(p))return
     if(kind==='race'&&/\b(?:laps?|dash|collect\w*|jump\w*)\b/.test(p))return

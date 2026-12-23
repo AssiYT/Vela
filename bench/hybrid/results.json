@@ -1,0 +1,478 @@
+{
+  "settings": {
+    "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+    "gpu": "NVIDIA RTX 5070 Ti 16 GB",
+    "driver": "621.47",
+    "llamaCpp": "b12986 (78ab1ed22)",
+    "context": 24576,
+    "seed": 271,
+    "temperature": 0,
+    "mtpDepth": 7,
+    "kv": "q8_0",
+    "warmup": "Count from one to twenty in English.",
+    "template": "<|im_start|>user\n{prompt}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "cpu": "AMD Ryzen 7 9800X3D"
+  },
+  "prompts": [
+    "Write JavaScript function uniqueSorted(xs) that returns distinct numbers in ascending order without changing xs. Then give four example assertions.",
+    "Write a runnable Python script that simulates 500 seeded rolls of a die and prints the mean and histogram. Explain sampling error in two sentences.",
+    "Describe how gravity affects the orbit of the moon in 140 words for middle school students. Include a practical demonstration.",
+    "Implement a TypeScript debounce wrapper with a cancel method, then write an example and briefly explain the timer lifecycle.",
+    "Return only a standalone JavaScript function with the signature given below. No Markdown, imports or explanation. function newest(rows) takes an array of {id, time} records with numeric timestamps. Return the original record with greatest time, breaking ties in favor of the last. Return null if empty. Do not mutate.",
+    "Return only a standalone JavaScript function with the signature given below. No Markdown, imports or explanation. function excerpt(s,n) takes the first n Unicode code points of s with an ellipsis character appended only if truncated. n is a nonnegative integer. Use the single character … for the ellipsis.",
+    "Return only a standalone JavaScript function with the signature given below. No Markdown, imports or explanation. function merge(a,b) takes two arrays of numbers. Return a new sorted ascending array of all distinct numbers, without changing either input.",
+    "Return only a standalone JavaScript function with the signature given below. No Markdown, imports or explanation. function balance(transactions) takes a list of {account, amount} and returns an array of [account,total] in order of each account’s first appearance. Account names are arbitrary strings. Do not mutate anything."
+  ],
+  "control": {
+    "gpuLayers": 51,
+    "rows": [
+      {
+        "case": 0,
+        "tokens": 96,
+        "wall_s": 4.297,
+        "sha256": "ab31038ab6cb75ea0c526027756dddf3e20e511bccf205ec36278ba3fe8618ad",
+        "output": "```javascript\nfunction uniqueSorted(xs) {\n    return [...new Set(xs)].sort((a, b) => a - b);\n}\n\n// Example assertions\nconsole.assert(uniqueSorted([3, 1, 2, 3, 1]) deepEqual [1, 2, 3], \"Test 1 failed\");\nconsole.assert(uniqueSorted([5, 5, 5]) deepEqual [5], \"Test 2 failed\");"
+      },
+      {
+        "case": 1,
+        "tokens": 96,
+        "wall_s": 3.812,
+        "sha256": "5abae136f83d99f59450ca2e3cf839c973fd2c1b7c8ea5a123c34c34a31a6b86",
+        "output": "```python\nimport random\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Set seed for reproducibility\nrandom.seed(42)\n\n# Simulate 500 rolls of a fair six-sided die\nnum_rolls = 500\nrolls = [random.randint(1, 6) for _ in range(num_rolls)]\n\n# Calculate the mean\nmean_roll = np.mean(rolls)\nprint(f\"Mean of {num"
+      },
+      {
+        "case": 2,
+        "tokens": 96,
+        "wall_s": 5.906,
+        "sha256": "0a3b24303502e6e13d033f8a7bd69695d99ef27ddce9d1296510ec00377c9d50",
+        "output": "Gravity is the invisible force that keeps the Moon in its path around Earth. Imagine Earth as a giant magnet pulling the Moon toward it. Without this pull, the Moon would fly off into space in a straight line. However, the Moon is also moving forward very fast. This creates a perfect balance: gravity pulls the Moon inward, while its forward motion carries it sideways. The result is a curved path, or orbit, where the Moon constantly \"falls\" around Earth without ever hitting"
+      },
+      {
+        "case": 3,
+        "tokens": 96,
+        "wall_s": 5.047,
+        "sha256": "34f23838d5f8adf98a47b079e5568ffdd2ae849391ec83efa924f1548cd16947",
+        "output": "```typescript\n/**\n * Debounce wrapper that delays execution of a function until after\n * `wait` milliseconds have elapsed since the last call.\n * Includes a cancel method to clear any pending invocation.\n */\nfunction debounce<T extends (...args: any[]) => void>(\n  fn: T,\n  wait: number\n): T & { cancel: () => void } {\n  let timerId: ReturnType<typeof setTimeout> | null = null;\n\n"
+      },
+      {
+        "case": 4,
+        "tokens": 81,
+        "wall_s": 2.438,
+        "sha256": "2ddb1ae2e561ebfb1bcabfec90db64cb9e9ba7872c70074fafd59dc2ec304661",
+        "output": "function newest(rows) {\n  if (!rows || rows.length === 0) return null;\n  let best = rows[0];\n  for (let i = 1; i < rows.length; i++) {\n    if (rows[i].time >= best.time) {\n      best = rows[i];\n    }\n  }\n  return best;\n}"
+      },
+      {
+        "case": 5,
+        "tokens": 47,
+        "wall_s": 2.406,
+        "sha256": "dc2af606ab78e7365111a93bb584aa65ea528d3a524117a89e2284722d888b95",
+        "output": "function excerpt(s, n) {\n  const chars = [...s];\n  if (n >= chars.length) return s;\n  return chars.slice(0, n).join('') + '…';\n}"
+      },
+      {
+        "case": 6,
+        "tokens": 41,
+        "wall_s": 2.281,
+        "sha256": "eeb858c2a55b062abbc88785f9739bfb4904f3f64fccadcd720b6c8bde3d290b",
+        "output": "function merge(a, b) {\n    const set = new Set([...a, ...b]);\n    return Array.from(set).sort((x, y) => x - y);\n}"
+      },
+      {
+        "case": 7,
+        "tokens": 95,
+        "wall_s": 3.313,
+        "sha256": "e0455f7a58c4c78c8154fc4bc7f99b184d37c56de104b41d4a82c258e4e66cb1",
+        "output": "function balance(transactions) {\n  const totals = new Map();\n  const order = [];\n  for (const { account, amount } of transactions) {\n    if (!totals.has(account)) {\n      totals.set(account, 0);\n      order.push(account);\n    }\n    totals.set(account, totals.get(account) + amount);\n  }\n  return order.map(account => [account, totals.get(account)]);\n}"
+      }
+    ]
+  },
+  "hybrid": {
+    "gpuLayers": 66,
+    "cpuFfnBlocks": [
+      24,
+      25,
+      26,
+      40,
+      41,
+      51,
+      52,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+    ],
+    "rows": [
+      {
+        "case": 0,
+        "tokens": 96,
+        "wall_s": 2.625,
+        "sha256": "ab31038ab6cb75ea0c526027756dddf3e20e511bccf205ec36278ba3fe8618ad",
+        "output": "```javascript\nfunction uniqueSorted(xs) {\n    return [...new Set(xs)].sort((a, b) => a - b);\n}\n\n// Example assertions\nconsole.assert(uniqueSorted([3, 1, 2, 3, 1]) deepEqual [1, 2, 3], \"Test 1 failed\");\nconsole.assert(uniqueSorted([5, 5, 5]) deepEqual [5], \"Test 2 failed\");"
+      },
+      {
+        "case": 1,
+        "tokens": 96,
+        "wall_s": 2.281,
+        "sha256": "5abae136f83d99f59450ca2e3cf839c973fd2c1b7c8ea5a123c34c34a31a6b86",
+        "output": "```python\nimport random\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Set seed for reproducibility\nrandom.seed(42)\n\n# Simulate 500 rolls of a fair six-sided die\nnum_rolls = 500\nrolls = [random.randint(1, 6) for _ in range(num_rolls)]\n\n# Calculate the mean\nmean_roll = np.mean(rolls)\nprint(f\"Mean of {num"
+      },
+      {
+        "case": 2,
+        "tokens": 96,
+        "wall_s": 4.016,
+        "sha256": "d09833b457304ddd802e959e9ece69ee17ccfe80e6413994d97a7fdaaf9f2757",
+        "output": "Gravity is the invisible force that keeps the Moon in its path around Earth. Imagine Earth as a heavy ball and the Moon as a lighter one. Earth’s gravity pulls the Moon toward it, preventing it from flying off into space. However, the Moon is also moving forward very fast. This combination creates a perfect balance: the Moon constantly falls toward Earth but misses it, resulting in a curved path called an orbit.\n\nTo see this in action, try a simple demonstration. Hold"
+      },
+      {
+        "case": 3,
+        "tokens": 96,
+        "wall_s": 2.953,
+        "sha256": "34f23838d5f8adf98a47b079e5568ffdd2ae849391ec83efa924f1548cd16947",
+        "output": "```typescript\n/**\n * Debounce wrapper that delays execution of a function until after\n * `wait` milliseconds have elapsed since the last call.\n * Includes a cancel method to clear any pending invocation.\n */\nfunction debounce<T extends (...args: any[]) => void>(\n  fn: T,\n  wait: number\n): T & { cancel: () => void } {\n  let timerId: ReturnType<typeof setTimeout> | null = null;\n\n"
+      },
+      {
+        "case": 4,
+        "tokens": 81,
+        "wall_s": 1.531,
+        "sha256": "2ddb1ae2e561ebfb1bcabfec90db64cb9e9ba7872c70074fafd59dc2ec304661",
+        "output": "function newest(rows) {\n  if (!rows || rows.length === 0) return null;\n  let best = rows[0];\n  for (let i = 1; i < rows.length; i++) {\n    if (rows[i].time >= best.time) {\n      best = rows[i];\n    }\n  }\n  return best;\n}"
+      },
+      {
+        "case": 5,
+        "tokens": 47,
+        "wall_s": 1.219,
+        "sha256": "dc2af606ab78e7365111a93bb584aa65ea528d3a524117a89e2284722d888b95",
+        "output": "function excerpt(s, n) {\n  const chars = [...s];\n  if (n >= chars.length) return s;\n  return chars.slice(0, n).join('') + '…';\n}"
+      },
+      {
+        "case": 6,
+        "tokens": 41,
+        "wall_s": 1.344,
+        "sha256": "eeb858c2a55b062abbc88785f9739bfb4904f3f64fccadcd720b6c8bde3d290b",
+        "output": "function merge(a, b) {\n    const set = new Set([...a, ...b]);\n    return Array.from(set).sort((x, y) => x - y);\n}"
+      },
+      {
+        "case": 7,
+        "tokens": 95,
+        "wall_s": 1.937,
+        "sha256": "e0455f7a58c4c78c8154fc4bc7f99b184d37c56de104b41d4a82c258e4e66cb1",
+        "output": "function balance(transactions) {\n  const totals = new Map();\n  const order = [];\n  for (const { account, amount } of transactions) {\n    if (!totals.has(account)) {\n      totals.set(account, 0);\n      order.push(account);\n    }\n    totals.set(account, totals.get(account) + amount);\n  }\n  return order.map(account => [account, totals.get(account)]);\n}"
+      }
+    ],
+    "repeat": [
+      {
+        "case": 0,
+        "tokens": 96,
+        "wall_s": 2.688,
+        "sha256": "ab31038ab6cb75ea0c526027756dddf3e20e511bccf205ec36278ba3fe8618ad",
+        "output": "```javascript\nfunction uniqueSorted(xs) {\n    return [...new Set(xs)].sort((a, b) => a - b);\n}\n\n// Example assertions\nconsole.assert(uniqueSorted([3, 1, 2, 3, 1]) deepEqual [1, 2, 3], \"Test 1 failed\");\nconsole.assert(uniqueSorted([5, 5, 5]) deepEqual [5], \"Test 2 failed\");"
+      },
+      {
+        "case": 1,
+        "tokens": 96,
+        "wall_s": 2.328,
+        "sha256": "5abae136f83d99f59450ca2e3cf839c973fd2c1b7c8ea5a123c34c34a31a6b86",
+        "output": "```python\nimport random\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Set seed for reproducibility\nrandom.seed(42)\n\n# Simulate 500 rolls of a fair six-sided die\nnum_rolls = 500\nrolls = [random.randint(1, 6) for _ in range(num_rolls)]\n\n# Calculate the mean\nmean_roll = np.mean(rolls)\nprint(f\"Mean of {num"
+      },
+      {
+        "case": 2,
+        "tokens": 96,
+        "wall_s": 3.969,
+        "sha256": "d09833b457304ddd802e959e9ece69ee17ccfe80e6413994d97a7fdaaf9f2757",
+        "output": "Gravity is the invisible force that keeps the Moon in its path around Earth. Imagine Earth as a heavy ball and the Moon as a lighter one. Earth’s gravity pulls the Moon toward it, preventing it from flying off into space. However, the Moon is also moving forward very fast. This combination creates a perfect balance: the Moon constantly falls toward Earth but misses it, resulting in a curved path called an orbit.\n\nTo see this in action, try a simple demonstration. Hold"
+      },
+      {
+        "case": 3,
+        "tokens": 96,
+        "wall_s": 2.781,
+        "sha256": "34f23838d5f8adf98a47b079e5568ffdd2ae849391ec83efa924f1548cd16947",
+        "output": "```typescript\n/**\n * Debounce wrapper that delays execution of a function until after\n * `wait` milliseconds have elapsed since the last call.\n * Includes a cancel method to clear any pending invocation.\n */\nfunction debounce<T extends (...args: any[]) => void>(\n  fn: T,\n  wait: number\n): T & { cancel: () => void } {\n  let timerId: ReturnType<typeof setTimeout> | null = null;\n\n"
+      },
+      {
+        "case": 4,
+        "tokens": 81,
+        "wall_s": 1.453,
+        "sha256": "2ddb1ae2e561ebfb1bcabfec90db64cb9e9ba7872c70074fafd59dc2ec304661",
+        "output": "function newest(rows) {\n  if (!rows || rows.length === 0) return null;\n  let best = rows[0];\n  for (let i = 1; i < rows.length; i++) {\n    if (rows[i].time >= best.time) {\n      best = rows[i];\n    }\n  }\n  return best;\n}"
+      },
+      {
+        "case": 5,
+        "tokens": 47,
+        "wall_s": 1.219,
+        "sha256": "dc2af606ab78e7365111a93bb584aa65ea528d3a524117a89e2284722d888b95",
+        "output": "function excerpt(s, n) {\n  const chars = [...s];\n  if (n >= chars.length) return s;\n  return chars.slice(0, n).join('') + '…';\n}"
+      },
+      {
+        "case": 6,
+        "tokens": 41,
+        "wall_s": 1.343,
+        "sha256": "eeb858c2a55b062abbc88785f9739bfb4904f3f64fccadcd720b6c8bde3d290b",
+        "output": "function merge(a, b) {\n    const set = new Set([...a, ...b]);\n    return Array.from(set).sort((x, y) => x - y);\n}"
+      },
+      {
+        "case": 7,
+        "tokens": 95,
+        "wall_s": 1.938,
+        "sha256": "e0455f7a58c4c78c8154fc4bc7f99b184d37c56de104b41d4a82c258e4e66cb1",
+        "output": "function balance(transactions) {\n  const totals = new Map();\n  const order = [];\n  for (const { account, amount } of transactions) {\n    if (!totals.has(account)) {\n      totals.set(account, 0);\n      order.push(account);\n    }\n    totals.set(account, totals.get(account) + amount);\n  }\n  return order.map(account => [account, totals.get(account)]);\n}"
+      }
+    ],
+    "agent": [
+      {
+        "task": "Focus timer",
+        "passed": false,
+        "detail": "stop at zero",
+        "ms": 8898
+      },
+      {
+        "task": "Shop checkout",
+        "passed": true,
+        "detail": "8 hidden checks passed",
+        "ms": 13320
+      },
+      {
+        "task": "Saved links",
+        "passed": true,
+        "detail": "7 hidden checks passed",
+        "ms": 7285
+      }
+    ]
+  },
+  "previous": {
+    "mtpDepth": 5,
+    "control": {
+      "gpuLayers": 51,
+      "rows": [
+        {
+          "case": 0,
+          "tokens": 96,
+          "wall_s": 7.641,
+          "sha256": "caeb4a97004fb3c484e1f4d981c1156d4bb8ca8d29dabd5a69d13aec18eb7d6e",
+          "output": "```javascript\nfunction uniqueSorted(xs) {\n    // Create a copy to avoid mutating the original array\n    const copy = [...xs];\n    // Sort the copy in ascending order\n    copy.sort((a, b) => a - b);\n    // Remove duplicates while preserving order (which is now sorted)\n    const result = [];\n    for (let i = 0; i < copy.length; i++) {\n        if (i ==="
+        },
+        {
+          "case": 1,
+          "tokens": 96,
+          "wall_s": 7.719,
+          "sha256": "9b322e6b7044101cab943e7de57df15e6f9ba14eeab9fbb4e08919fc5606b23f",
+          "output": "```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Set seed for reproducibility\nnp.random.seed(42)\n\n# Simulate 500 rolls of a fair six-sided die\nnum_rolls = 500\nrolls = np.random.randint(1, 7, size=num_rolls)\n\n# Calculate the mean\nmean_value = np.mean(rolls)\n\n# Print the mean\nprint(f\"Mean of {num"
+        },
+        {
+          "case": 2,
+          "tokens": 96,
+          "wall_s": 11.234,
+          "sha256": "4a01785303b04fa562f3e817219acc8b208e8d249763bb272c3a4fb96aede833",
+          "output": "Gravity is the invisible force that keeps the Moon in its path around Earth. Imagine Earth as a giant magnet pulling the Moon toward it. Without this pull, the Moon would fly off into space in a straight line. However, the Moon is also moving forward very fast. This creates a perfect balance: gravity pulls the Moon inward, while its forward motion carries it around. This constant \"falling\" around Earth creates the orbit.\n\nTo see this in action, try a simple"
+        },
+        {
+          "case": 3,
+          "tokens": 96,
+          "wall_s": 8.641,
+          "sha256": "34f23838d5f8adf98a47b079e5568ffdd2ae849391ec83efa924f1548cd16947",
+          "output": "```typescript\n/**\n * Debounce wrapper that delays execution of a function until after\n * `wait` milliseconds have elapsed since the last call.\n * Includes a cancel method to clear any pending invocation.\n */\nfunction debounce<T extends (...args: any[]) => void>(\n  fn: T,\n  wait: number\n): T & { cancel: () => void } {\n  let timerId: ReturnType<typeof setTimeout> | null = null;\n\n"
+        },
+        {
+          "case": 4,
+          "tokens": 81,
+          "wall_s": 4.703,
+          "sha256": "2ddb1ae2e561ebfb1bcabfec90db64cb9e9ba7872c70074fafd59dc2ec304661",
+          "output": "function newest(rows) {\n  if (!rows || rows.length === 0) return null;\n  let best = rows[0];\n  for (let i = 1; i < rows.length; i++) {\n    if (rows[i].time >= best.time) {\n      best = rows[i];\n    }\n  }\n  return best;\n}"
+        },
+        {
+          "case": 5,
+          "tokens": 47,
+          "wall_s": 3.422,
+          "sha256": "dc2af606ab78e7365111a93bb584aa65ea528d3a524117a89e2284722d888b95",
+          "output": "function excerpt(s, n) {\n  const chars = [...s];\n  if (n >= chars.length) return s;\n  return chars.slice(0, n).join('') + '…';\n}"
+        },
+        {
+          "case": 6,
+          "tokens": 41,
+          "wall_s": 3.14,
+          "sha256": "eeb858c2a55b062abbc88785f9739bfb4904f3f64fccadcd720b6c8bde3d290b",
+          "output": "function merge(a, b) {\n    const set = new Set([...a, ...b]);\n    return Array.from(set).sort((x, y) => x - y);\n}"
+        },
+        {
+          "case": 7,
+          "tokens": 95,
+          "wall_s": 5.891,
+          "sha256": "e0455f7a58c4c78c8154fc4bc7f99b184d37c56de104b41d4a82c258e4e66cb1",
+          "output": "function balance(transactions) {\n  const totals = new Map();\n  const order = [];\n  for (const { account, amount } of transactions) {\n    if (!totals.has(account)) {\n      totals.set(account, 0);\n      order.push(account);\n    }\n    totals.set(account, totals.get(account) + amount);\n  }\n  return order.map(account => [account, totals.get(account)]);\n}"
+        }
+      ],
+      "agent": [
+        {
+          "task": "Focus timer",
+          "passed": false,
+          "detail": "stop at zero",
+          "ms": 25773
+        }
+      ]
+    },
+    "hybrid": {
+      "gpuLayers": 66,
+      "cpuFfnBlocks": [
+        24,
+        25,
+        26,
+        40,
+        41,
+        51,
+        52,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "rows": [
+        {
+          "case": 0,
+          "tokens": 96,
+          "wall_s": 3.25,
+          "sha256": "ab31038ab6cb75ea0c526027756dddf3e20e511bccf205ec36278ba3fe8618ad",
+          "output": "```javascript\nfunction uniqueSorted(xs) {\n    return [...new Set(xs)].sort((a, b) => a - b);\n}\n\n// Example assertions\nconsole.assert(uniqueSorted([3, 1, 2, 3, 1]) deepEqual [1, 2, 3], \"Test 1 failed\");\nconsole.assert(uniqueSorted([5, 5, 5]) deepEqual [5], \"Test 2 failed\");"
+        },
+        {
+          "case": 1,
+          "tokens": 96,
+          "wall_s": 3.421,
+          "sha256": "87f9284fb374ab1279f970c1c6fa76a843637a870af297c33a36d1a1ff837fdd",
+          "output": "```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Set seed for reproducibility\nnp.random.seed(42)\n\n# Simulate 500 rolls of a fair six-sided die\nnum_rolls = 500\nrolls = np.random.randint(1, 7, size=num_rolls)\n\n# Calculate the mean\nmean_roll = np.mean(rolls)\n\n# Print the mean\nprint(f\"Mean of {num"
+        },
+        {
+          "case": 2,
+          "tokens": 96,
+          "wall_s": 4.844,
+          "sha256": "4a01785303b04fa562f3e817219acc8b208e8d249763bb272c3a4fb96aede833",
+          "output": "Gravity is the invisible force that keeps the Moon in its path around Earth. Imagine Earth as a giant magnet pulling the Moon toward it. Without this pull, the Moon would fly off into space in a straight line. However, the Moon is also moving forward very fast. This creates a perfect balance: gravity pulls the Moon inward, while its forward motion carries it around. This constant \"falling\" around Earth creates the orbit.\n\nTo see this in action, try a simple"
+        },
+        {
+          "case": 3,
+          "tokens": 96,
+          "wall_s": 3.906,
+          "sha256": "34f23838d5f8adf98a47b079e5568ffdd2ae849391ec83efa924f1548cd16947",
+          "output": "```typescript\n/**\n * Debounce wrapper that delays execution of a function until after\n * `wait` milliseconds have elapsed since the last call.\n * Includes a cancel method to clear any pending invocation.\n */\nfunction debounce<T extends (...args: any[]) => void>(\n  fn: T,\n  wait: number\n): T & { cancel: () => void } {\n  let timerId: ReturnType<typeof setTimeout> | null = null;\n\n"
+        },
+        {
+          "case": 4,
+          "tokens": 81,
+          "wall_s": 2.235,
+          "sha256": "2ddb1ae2e561ebfb1bcabfec90db64cb9e9ba7872c70074fafd59dc2ec304661",
+          "output": "function newest(rows) {\n  if (!rows || rows.length === 0) return null;\n  let best = rows[0];\n  for (let i = 1; i < rows.length; i++) {\n    if (rows[i].time >= best.time) {\n      best = rows[i];\n    }\n  }\n  return best;\n}"
+        },
+        {
+          "case": 5,
+          "tokens": 47,
+          "wall_s": 1.531,
+          "sha256": "dc2af606ab78e7365111a93bb584aa65ea528d3a524117a89e2284722d888b95",
+          "output": "function excerpt(s, n) {\n  const chars = [...s];\n  if (n >= chars.length) return s;\n  return chars.slice(0, n).join('') + '…';\n}"
+        },
+        {
+          "case": 6,
+          "tokens": 41,
+          "wall_s": 1.656,
+          "sha256": "eeb858c2a55b062abbc88785f9739bfb4904f3f64fccadcd720b6c8bde3d290b",
+          "output": "function merge(a, b) {\n    const set = new Set([...a, ...b]);\n    return Array.from(set).sort((x, y) => x - y);\n}"
+        },
+        {
+          "case": 7,
+          "tokens": 95,
+          "wall_s": 2.782,
+          "sha256": "e0455f7a58c4c78c8154fc4bc7f99b184d37c56de104b41d4a82c258e4e66cb1",
+          "output": "function balance(transactions) {\n  const totals = new Map();\n  const order = [];\n  for (const { account, amount } of transactions) {\n    if (!totals.has(account)) {\n      totals.set(account, 0);\n      order.push(account);\n    }\n    totals.set(account, totals.get(account) + amount);\n  }\n  return order.map(account => [account, totals.get(account)]);\n}"
+        }
+      ],
+      "agent": [
+        {
+          "task": "Focus timer",
+          "passed": false,
+          "detail": "minute boundary",
+          "ms": 12493
+        },
+        {
+          "task": "Shop checkout",
+          "passed": true,
+          "detail": "8 hidden checks passed",
+          "ms": 18669
+        },
+        {
+          "task": "Saved links",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 9024
+        }
+      ]
+    }
+  },
+  "shortDraft": {
+    "mtpDepth": 3,
+    "rows": [
+      {
+        "case": 0,
+        "tokens": 96,
+        "wall_s": 3.234,
+        "sha256": "ab31038ab6cb75ea0c526027756dddf3e20e511bccf205ec36278ba3fe8618ad",
+        "output": "```javascript\nfunction uniqueSorted(xs) {\n    return [...new Set(xs)].sort((a, b) => a - b);\n}\n\n// Example assertions\nconsole.assert(uniqueSorted([3, 1, 2, 3, 1]) deepEqual [1, 2, 3], \"Test 1 failed\");\nconsole.assert(uniqueSorted([5, 5, 5]) deepEqual [5], \"Test 2 failed\");"
+      },
+      {
+        "case": 1,
+        "tokens": 96,
+        "wall_s": 3.391,
+        "sha256": "3357f308106bbaa8328fdec10f0f3d4336820ce03e6f34a82c11f8ac7b34e31a",
+        "output": "```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Set seed for reproducibility\nnp.random.seed(42)\n\n# Simulate 500 rolls of a fair six-sided die\nnum_rolls = 500\nrolls = np.random.randint(1, 7, size=num_rolls)\n\n# Calculate the mean\nmean_value = np.mean(rolls)\nprint(f\"Mean of {num_rolls} die rolls"
+      },
+      {
+        "case": 2,
+        "tokens": 96,
+        "wall_s": 3.875,
+        "sha256": "4a01785303b04fa562f3e817219acc8b208e8d249763bb272c3a4fb96aede833",
+        "output": "Gravity is the invisible force that keeps the Moon in its path around Earth. Imagine Earth as a giant magnet pulling the Moon toward it. Without this pull, the Moon would fly off into space in a straight line. However, the Moon is also moving forward very fast. This creates a perfect balance: gravity pulls the Moon inward, while its forward motion carries it around. This constant \"falling\" around Earth creates the orbit.\n\nTo see this in action, try a simple"
+      },
+      {
+        "case": 3,
+        "tokens": 96,
+        "wall_s": 3.343,
+        "sha256": "34f23838d5f8adf98a47b079e5568ffdd2ae849391ec83efa924f1548cd16947",
+        "output": "```typescript\n/**\n * Debounce wrapper that delays execution of a function until after\n * `wait` milliseconds have elapsed since the last call.\n * Includes a cancel method to clear any pending invocation.\n */\nfunction debounce<T extends (...args: any[]) => void>(\n  fn: T,\n  wait: number\n): T & { cancel: () => void } {\n  let timerId: ReturnType<typeof setTimeout> | null = null;\n\n"
+      },
+      {
+        "case": 4,
+        "tokens": 81,
+        "wall_s": 2.438,
+        "sha256": "2ddb1ae2e561ebfb1bcabfec90db64cb9e9ba7872c70074fafd59dc2ec304661",
+        "output": "function newest(rows) {\n  if (!rows || rows.length === 0) return null;\n  let best = rows[0];\n  for (let i = 1; i < rows.length; i++) {\n    if (rows[i].time >= best.time) {\n      best = rows[i];\n    }\n  }\n  return best;\n}"
+      },
+      {
+        "case": 5,
+        "tokens": 47,
+        "wall_s": 1.672,
+        "sha256": "dc2af606ab78e7365111a93bb584aa65ea528d3a524117a89e2284722d888b95",
+        "output": "function excerpt(s, n) {\n  const chars = [...s];\n  if (n >= chars.length) return s;\n  return chars.slice(0, n).join('') + '…';\n}"
+      },
+      {
+        "case": 6,
+        "tokens": 41,
+        "wall_s": 1.422,
+        "sha256": "eeb858c2a55b062abbc88785f9739bfb4904f3f64fccadcd720b6c8bde3d290b",
+        "output": "function merge(a, b) {\n    const set = new Set([...a, ...b]);\n    return Array.from(set).sort((x, y) => x - y);\n}"
+      },
+      {
+        "case": 7,
+        "tokens": 95,
+        "wall_s": 2.937,
+        "sha256": "e0455f7a58c4c78c8154fc4bc7f99b184d37c56de104b41d4a82c258e4e66cb1",
+        "output": "function balance(transactions) {\n  const totals = new Map();\n  const order = [];\n  for (const { account, amount } of transactions) {\n    if (!totals.has(account)) {\n      totals.set(account, 0);\n      order.push(account);\n    }\n    totals.set(account, totals.get(account) + amount);\n  }\n  return order.map(account => [account, totals.get(account)]);\n}"
+      }
+    ]
+  }
+}

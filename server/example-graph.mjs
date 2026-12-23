@@ -1,4 +1,5 @@
 import {posix} from 'node:path'
+import {hash} from 'node:crypto'
 import {build} from 'esbuild'
 
 // Only explicit local Try commands may follow imports. Build a bounded
@@ -16,9 +17,20 @@ const dependency=(base,spec)=>{
 const unsupported=/\b(?:async|await|require|process|window|document|globalThis|fetch|eval|Function|Promise|Date|performance|random|crypto|setTimeout|localStorage|WebAssembly|Intl|localeCompare|toLocale(?:String|UpperCase|LowerCase|DateString|TimeString))\b|\\u|(?:\bimport\s*[(.]|\/\*[#@])/
 const tsOnly=/@|\b(?:class|enum|namespace|module|declare|abstract|constructor|arguments|this|using)\b|\bexport\s*=/
 
+// Example reruns often change just one helper. Reuse only the compiler's
+// output for identical input and path (relative links depend on the path).
+// Keep only import paths for JS. TypeScript output may contain user code
+// so hold that weakly. Read and validate every graph anew.
+const compiled=new Map()
 async function compile(file,text,deadline){
   const ts=/\.m?ts$/.test(file)
   if(unsupported.test(text)||(ts&&tsOnly.test(text)))return
+  const key=hash('sha256',JSON.stringify([file,text]))
+  const cached=compiled.get(key)
+  if(cached){
+    const hit=ts?cached.deref():{code:text,links:cached}
+    if(hit)return hit
+  }
   let timer
   try{
     // Do not bundle. esbuild only sees this string, with no resolve directory,
@@ -40,7 +52,10 @@ async function compile(file,text,deadline){
       if(!target)return
       links.set(entry.path,target)
     }
-    return {code,links}
+    const mod={code,links}
+    if(compiled.size>=64)compiled.delete(compiled.keys().next().value)
+    compiled.set(key,ts?new WeakRef(mod):links)
+    return mod
   }finally{clearTimeout(timer)}
 }
 

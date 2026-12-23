@@ -1,15 +1,21 @@
 import { posix as path } from 'node:path'
+import { hash } from 'node:crypto'
 import { transform } from 'esbuild'
 import { parse } from 'parse5'
 import { checkImports } from './imports.mjs'
 import { checkUnbound } from './unbound.mjs'
 import { checkShapes, checkPositions } from './shape-check.mjs'
+import { notebookIssue } from './deliverable.mjs'
 import { reviewData } from './data-review.mjs'
 
 const loaders = { '.js':'jsx', '.mjs':'js', '.cjs':'js', '.jsx':'jsx', '.ts':'ts', '.mts':'ts', '.cts':'ts', '.tsx':'tsx', '.css':'css' }
 
-// Syntax is checked before looking up direct local imports. No project code runs.
+// Only remember warning-free transforms. Keep digests, never source, and
+// always rerun workspace-dependent checks and before/after comparisons.
+const cleanSyntax=new Set()
 async function syntax(code, loader, file, errors, warnings, before, start = { endLine: 1, endCol: 1 }) {
+  const key=hash('sha256',JSON.stringify([loader,file,code]))
+  if(cleanSyntax.has(key))return
   const report = ({ text, location }, target=errors) => {
     const line = location?.line || 1
     const column = (location?.column || 0) + (line === 1 ? start.endCol : 1)
@@ -17,6 +23,11 @@ async function syntax(code, loader, file, errors, warnings, before, start = { en
   }
   try {
     const result = await transform(code, { loader, sourcefile: file, logLevel: 'silent' })
+    if(!result.warnings.length){
+      if(cleanSyntax.size>=256)cleanSyntax.delete(cleanSyntax.values().next().value)
+      cleanSyntax.add(key)
+      return
+    }
     // esbuild recovers from malformed CSS instead of rejecting its promise.
     for(const w of result.warnings)if(w.id==='css-syntax-error')report(w)
     // The parser resolves lexical bindings. Property mutation and shadowing
@@ -132,12 +143,27 @@ export async function check(workspace, touched, context) {
     }
     return known.get(target)
   }
-  for (const { path: file, before, after } of changes) {
+  // Keep the CPU compiler busy on new files without creating one promise
+  // per staged path. Consume diagnostics in the original order, including
+  // the error gates and budgets for the subsequent shape checks.
+  const width=4
+  let batch
+  for (const [i,{ path: file, before, after }] of changes.entries()) {
+    if(i%width===0)batch=changes.slice(i,i+width).map(item=>{
+      const loader=loaders[path.extname(item.path).toLowerCase()]
+      if(!loader||typeof item.after!=='string')return
+      const issues=[],notes=[]
+      return syntax(item.after,loader,item.path,issues,notes,item.before)
+        .then(()=>({issues,notes}),error=>({error}))
+    })
     const ext = path.extname(file).toLowerCase()
     if (typeof after !== 'string') { unchecked.push(file); continue }
     try {
       if (loaders[ext]) {
-        await syntax(after, loaders[ext], file, errors, warnings, before)
+        const parsed=await batch[i%width]
+        if(parsed.error)throw parsed.error
+        for(const issue of parsed.issues)errors.push(issue)
+        for(const note of parsed.notes)warnings.push(note)
         if(!errors.length && shapes.length<4 && shapeFiles<24 && before && ext!=='.css'){
           const bytes=Buffer.byteLength(before)+Buffer.byteLength(after)
           if(bytes<=shapeBudget && bytes<=65536 && /\breturn\s*\{|\.splice\s*\(/.test(after)){
@@ -146,6 +172,11 @@ export async function check(workspace, touched, context) {
             shapes.push(...issues.slice(0,4-shapes.length))
           }
         }
+      }
+      else if(ext==='.ipynb'){
+        const issue=notebookIssue(after,{fresh:before==null})
+        if(issue)errors.push(file+' '+issue)
+        else warnings.push(file+' Notebook structure checked. Cells were not executed.')
       }
       else if (ext === '.csv' || ext === '.tsv' ||
           (ext === '.json' && !/^(?:js|ts)config(?:\..*)?\.json$/i.test(path.basename(file)))) {

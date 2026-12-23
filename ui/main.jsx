@@ -1,3 +1,4 @@
+import {previewFormat} from '../server/deliverable.mjs'
 import {gameAction,fitsGame} from '../server/games/spec.js'
 import {directExamples,directJourney,requestedFix,followCheck} from '../server/journey.mjs'
 import {dialogKey,messageKey} from './keyboard.js'
@@ -133,7 +134,7 @@ const Turn=memo(function Turn({item,copy,fix,showStats,branch,busy,replyEdit,onF
       title={protection.active?'Manage protected checks':protection.linked?'Check this function and its imports on future script edits':protection.file?'Require these examples to pass on future AI edits to '+protection.file:'Only stage future AI page edits that still pass this check at both widths'}>
       <ShieldCheck size={13}/>{protection.active?'Protected':'Protect'}</button>}
     {replyEdit&&<Icon as={replyEdit.redo?Redo2:Undo2} disabled={busy||dirty} title={replyEdit.redo?'Redo this edit':'Undo this edit'} onClick={onFlip}/>}
-    <button onClick={()=>showStats(item)}>{item.localCheck?<><FlaskConical size={13}/>Local check</>:<><Cpu size={13}/>{nameOf(item.model)}</>}{last?.engine==='flyx'?' · FLYX':''}{tps?' · '+tps+' decode tok/s':''}{last?.targetWords?' · '+last.words+(last.words===last.targetWords?'':' / '+last.targetWords)+' words':''}</button></div>}
+    <button onClick={()=>showStats(item)}>{item.localCheck?<><FlaskConical size={13}/>Local check</>:<><Cpu size={13}/>{nameOf(item.model)}</>}{last?.engine==='flyx'?' · FLYX':last?.engine==='hybrid'?' · Hybrid':''}{tps?' · '+tps+' decode tok/s':''}{last?.targetWords?' · '+last.words+(last.words===last.targetWords?'':' / '+last.targetWords)+' words':''}</button></div>}
   </article>
 },(prev,next)=>prev.item===next.item&&prev.item.elapsed!=null&&prev.busy===next.busy&&prev.revision===next.revision&&!!prev.repeat===!!next.repeat&&!!prev.fix===!!next.fix&&prev.protection?.active===next.protection?.active&&prev.protection?.key===next.protection?.key&&prev.replyEdit===next.replyEdit&&prev.dirty===next.dirty&&(!next.replyEdit||prev.onFlip===next.onFlip))
 function Changes({changes,review,preview,save,disabled}){
@@ -204,6 +205,7 @@ function App(){
  const [comparison,setComparison]=useState(null)
  const [applied,setApplied]=useState(null)
  const [format,setFormat]=useState('windows')
+ const [chooseFormat,setChooseFormat]=useState(false)
  const busy=!!task,streaming=task==='run'
  // Keep project, thread and editor mounted together until the request commits.
  // The ref also covers hotkeys and duplicate clicks before React renders.
@@ -225,11 +227,13 @@ function App(){
  const [web,setWeb]=useState(()=>localStorage.getItem('vela-web')||'auto')
  const [limits,setLimits]=useState(()=>{try{return JSON.parse(localStorage.getItem('vela-window'))||{}}catch{return {}}})
  const [residentSize,setResidentSize]=useState()
- const [engine,setEngine]=useState(()=>['stock','tuned','flyx'].includes(localStorage.getItem('vela-engine'))?localStorage.getItem('vela-engine'):'flyx')
+ const [engine,setEngine]=useState(()=>['stock','tuned','flyx','hybrid'].includes(localStorage.getItem('vela-engine'))?localStorage.getItem('vela-engine'):'flyx')
  const profiles=s?.profiles?.[model]||[]
  const contextSize=profiles.find(p=>p.size===limits[model])?.size||profiles.find(p=>p.default)?.size||24576
  const profile=profiles.find(p=>p.size===contextSize)
- const activeEngine=engine==='flyx'&&profile?.flyx?'flyx':engine!=='stock'&&profile?.tuned?'tuned':'stock'
+ const hybridProfile=profiles.find(p=>p.hybrid)
+ const flyxProfile=profiles.find(p=>p.flyx)
+ const activeEngine=engine==='hybrid'&&profile?.hybrid?'hybrid':engine==='flyx'&&profile?.flyx?'flyx':engine!=='stock'&&profile?.tuned?'tuned':'stock'
  const setContext=n=>{const next={...limits,[model]:n};setLimits(next);localStorage.setItem('vela-window',JSON.stringify(next))}
  const drafts=useRef(new Map()),replayStore=useRef(null),composer=useRef(null)
  const [unsent,setUnsent]=useState([])
@@ -596,7 +600,11 @@ function App(){
       throw e
     }
   })
- const saveApp=window.vela&&!s.conflict&&showPreview(s.files)?()=>popup('Save app'):undefined
+ const saveApp=window.vela&&!s.conflict&&showPreview(s.files)?()=>{
+   setFormat(previewFormat(all))
+   setChooseFormat(false)
+   popup('Save app')
+ }:undefined
  const saveCopy=run(exclusive('saveApp',async()=>{
    if(!saveApp||dirty)return
    const folder=await api('saveApp',{id:s.id,revision:s.revision,format})
@@ -683,7 +691,7 @@ function App(){
  {!turns.length&&<section className="empty">
  <img src="/vela.svg" width="42" alt=""/><h1>What should we build?</h1>
  <button onClick={openFolder}><FolderOpen size={16}/><span>{s.name}</span><Down size={13}/></button>
- <div className="ideas">{(s.files.length?['Explain how this project works','Find and fix a bug','Improve the mobile layout']:['Build a minimalist habit tracker','Create a personal portfolio website','Make a 3D neon racing game with 4 rivals']).map(x=><button key={x} disabled={busy||dirty} onClick={()=>startDraft(x)}>{x}<ArrowUpRight size={15}/></button>)}</div></section>}
+ <div className="ideas">{(s.files.length?['Explain how this project works','Find and fix a bug','Improve the mobile layout']:['Build a minimalist habit tracker','Simulate a pendulum in a Jupyter notebook','Make a 3D neon racing game with 4 rivals']).map(x=><button key={x} disabled={busy||dirty} onClick={()=>startDraft(x)}>{x}<ArrowUpRight size={15}/></button>)}</div></section>}
  {start>0&&<button type="button" className="earlier" onClick={earlier}><ChevronUp size={14}/>Show {Math.min(start,replyBatch)} earlier {start===1?'reply':'replies'}</button>}
  {turns.map((t,i)=><Turn item={t} busy={busy} dirty={dirty} protection={protectionFor(t)}
    fix={canFix&&t.localCheck===true&&t.tools.some(x=>x.fixable===true&&(x.name==='Try app'||x.name==='Examples'))?
@@ -771,11 +779,13 @@ function App(){
  {dialog==='Add context'&&<><ContextFiles query={query} files={s.files} pins={pins} pin={pin}/><div className="row"><small>Pinned files get priority in the prompt.</small><button className="primary" onClick={()=>setDialog('')}>Done</button></div></>}
  {dialog==='Save app'&&<>
   <p>Save {s.changes.length?'this draft':'this app'} in a new folder. Your project stays unchanged.</p>
+  {!chooseFormat?<div className="row"><strong>{format==='windows'?'Windows app · App.exe':'Browser file · index.html'}</strong>
+    <button disabled={busy} onClick={()=>setChooseFormat(true)}>Change format</button></div>:
   <div className="export-choices" role="group" aria-label="Export format">
    {['windows','browser'].map(kind=><button type="button" disabled={busy} key={kind} aria-pressed={kind===format} onClick={()=>setFormat(kind)}>
      <span>{kind==='windows'?'Windows app':'Browser file'}<small>{kind==='windows'?'App.exe':'index.html'}</small></span>{kind===format&&<Check size={16}/>}
    </button>)}
-  </div>
+  </div>}
   {format==='windows'?<p>Open App.exe on Windows with Microsoft Edge WebView2. Keep the files together. Each copy starts fresh.</p>:
    <p>Open index.html in a modern browser. It contains the app and its code. Share only trusted files, and check for private data first. Saved data depends on the browser and file location.</p>}
   <div className="row end"><button disabled={busy} onClick={()=>setDialog('')}>Cancel</button><button className="primary" disabled={busy||dirty||!saveApp} onClick={saveCopy}>
@@ -809,16 +819,16 @@ function App(){
  {!listModels.length&&<p>{window.vela?'Already have a model? Choose the folder containing its GGUF file.':'Set VELA_LLAMA and VELA_MODELS or configure an API endpoint as described in README.md.'}</p>}
  {loaded&&<button className="option" disabled={busy} onClick={run(async()=>{await api('release');setLoaded('')})}>Unload {nameOf(loaded)}</button>}
  <p>{remote?'This endpoint receives the prompt and relevant project files after confirmation.':'Models load on the first request and unload after four idle minutes. Project drafts and chats stay on this computer.'}</p>
- {(profile?.tuned||profile?.flyx)&&<><h3>Local engine</h3>
- <div className="row themes">{[...(profile?.tuned?[['tuned','Tuned CUDA']]:[]),...(profile?.flyx?[['flyx','FLYX']]:[]),['stock','Standard']].map(([value,label])=><button disabled={busy} aria-pressed={activeEngine===value} className={activeEngine===value?'chosen':''} key={value} onClick={()=>{localStorage.setItem('vela-engine',value);setEngine(value)}}>{label}</button>)}</div>
- <p>{activeEngine==='stock'?'Stock llama.cpp.':activeEngine==='flyx'?'Experimental Qwen 27B engine with adaptive drafting at 40K on the RTX 5070 Ti.':'Custom llama.cpp build for RTX 5070 Ti. The 27B model also supports FLYX at 40K.'} Changes take effect on the next message.</p></>}
+ {(profile?.tuned||flyxProfile||hybridProfile)&&<><h3>Local engine</h3>
+ <div className="row themes">{[...(profile?.tuned?[['tuned','Tuned CUDA']]:[]),...(hybridProfile?[['hybrid','Hybrid 24K']]:[]),...(flyxProfile?[['flyx','FLYX 40K']]:[]),['stock','Standard']].map(([value,label])=><button disabled={busy} aria-pressed={activeEngine===value} className={activeEngine===value?'chosen':''} key={value} onClick={()=>{localStorage.setItem('vela-engine',value);setEngine(value);if(value==='hybrid')setContext(hybridProfile.size);if(value==='flyx')setContext(flyxProfile.size)}}>{label}</button>)}</div>
+ <p>{activeEngine==='hybrid'?'Experimental split for the RTX 5070 Ti. Runs selected layers partly on the CPU and keeps attention on the GPU. Needs 13,350 MiB of free VRAM at startup. Stops if memory runs low or the GPU gets too warm.':activeEngine==='stock'?'Stock llama.cpp.':activeEngine==='flyx'?'Experimental Qwen 27B engine with adaptive drafting at 40K on the RTX 5070 Ti.':'Custom llama.cpp build for RTX 5070 Ti. The 27B model also supports FLYX at 40K.'} Changes take effect on the next message.</p></>}
  {profiles.length>1&&<><h3>Context window</h3><div className="row themes">{profiles.map(p=><button key={p.size} aria-pressed={p.size===contextSize} className={p.size===contextSize?'chosen':''} disabled={busy} title={(activeEngine==='flyx'&&p.flyx?'FP8':p.kv)+' cache'+(p.default?' · Recommended':'')} onClick={()=>setContext(p.size)}>{p.size/1024}K</button>)}</div>
  <p>Changes take effect on the next message. {profiles.find(p=>p.size===contextSize)?.kv==='q4_0'?'This large window uses a lower-precision cache. Check details in long documents.':'Larger windows need more GPU memory.'} Project memory works across threads at every size.</p></>}
  <h3>Appearance</h3><div className="row themes">{['light','dark'].map(v=><button key={v} aria-pressed={theme===v} onClick={()=>setTheme(v)} className={theme===v?'chosen':''}>{v==='dark'?<Moon size={16}/>:<Sun size={16}/>}{v}</button>)}</div>
  <h3>Permissions</h3><p>Vela reads project source, proposes changes and checks syntax. Use Undo this edit below the latest editing reply to restore the earlier draft. Redo is available until the next draft change or restart. Only Apply writes edits. Undo covers the latest apply, including after a restart, while the files remain unchanged.</p></>}
  {dialog==='Run details'&&stats&&<><h3>{stats.localCheck?'Local check':nameOf(stats.model)+' · '+(stats.route==='chat'?'Chat':stats.mode)}</h3><p>{stats.sample?'Recorded example · ':''}{duration(stats.elapsed)} total · {stats.tools.length} tools · {stats.stats.length} model calls</p>
  {wholeRate!=null&&<p>{wholeRate} generated tok/s over the whole request, including load, input and tools. Decode speed measures generation after the first token of each call. Both include intermediate model output.</p>}
- {stats.stats.map((r,i)=><section className="receipt" key={i}><b>Call {i+1}</b>{Object.entries({Input:r.input,Output:r.output,'Cached input':r.cached??r.reused,Engine:r.engine==='flyx'?'FLYX':r.engine==='tuned'?'Tuned CUDA':r.engine==='stock'?'Standard':null,'Decode tok/s':rate([r]),'Timing output':conflictingCounts(r)?r.decoded+' (counts differ)':null,'Tokens per verification':r.perRound>0&&r.drafted?Number(r.perRound).toFixed(2):null,'Context capacity':r.context?.toLocaleString(),'Draft depth':r.depth||null,'Draft words':r.draftWords,'Answer words':r.words,'Input tokens processed':r.prefill,'Ending revision':r.correction?(r.acceptedCorrection?'Used':'Kept first answer'):null,'Load time':duration(r.loadMs||0),'First text after load':r.firstMs!=null?duration(r.firstMs):null,'Reading input':r.prefillMs!=null?r.prefillMs+' ms':null,'Generating output':r.decodeMs!=null?r.decodeMs+' ms':null,'Draft tokens accepted':r.drafted&&r.accepted!=null?r.accepted+' of '+r.drafted+' · '+Math.round(100*r.accepted/r.drafted)+'%':null}).map(([k,v])=>v!=null&&<div key={k}>{k}<span>{v}</span></div>)}</section>)}</>}
+ {stats.stats.map((r,i)=><section className="receipt" key={i}><b>Call {i+1}</b>{Object.entries({Input:r.input,Output:r.output,'Cached input':r.cached??r.reused,Engine:r.engine==='hybrid'?'Hybrid':r.engine==='flyx'?'FLYX':r.engine==='tuned'?'Tuned CUDA':r.engine==='stock'?'Standard':null,'Decode tok/s':rate([r]),'Timing output':conflictingCounts(r)?r.decoded+' (counts differ)':null,'Tokens per verification':r.perRound>0&&r.drafted?Number(r.perRound).toFixed(2):null,'Context capacity':r.context?.toLocaleString(),'Draft depth':r.depth||null,'Draft words':r.draftWords,'Answer words':r.words,'Input tokens processed':r.prefill,'Ending revision':r.correction?(r.acceptedCorrection?'Used':'Kept first answer'):null,'Load time':duration(r.loadMs||0),'First text after load':r.firstMs!=null?duration(r.firstMs):null,'Reading input':r.prefillMs!=null?r.prefillMs+' ms':null,'Generating output':r.decodeMs!=null?r.decodeMs+' ms':null,'Draft tokens accepted':r.drafted&&r.accepted!=null?r.accepted+' of '+r.drafted+' · '+Math.round(100*r.accepted/r.drafted)+'%':null}).map(([k,v])=>v!=null&&<div key={k}>{k}<span>{v}</span></div>)}</section>)}</>}
  {dialog==='Benchmarks'&&<><h3>Qwen 3.8 27B · RTX 5070 Ti</h3>
  <p>Vela 0.4 · 42 coding tasks with FLYX at 40K. We tried two sets of instructions on each task, alternating which ran first. Web tools were off.</p>
  {latest.map(r=><section className="receipt" key={r.strategy}>

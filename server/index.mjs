@@ -14,7 +14,8 @@ import {gameBuild,customizedGame,makeGame} from './games/project.js'
 import {runLocalExamples} from './request-examples.mjs'
 import {protectedChecks,changeProtection,verifyProtected,repeatCheck} from './protected-checks.mjs'
 import {runAgent} from './agent.mjs'
-import {infer,warmForLookup,loaded,models,unload,modelFolder,chooseFolder,loadedSize,contextOptions,contextFor,engineSettings,selectEngine,supportsTuned,supportsFlyx} from './runtime.mjs'
+import {replySpan,previousSpan} from './reply-span.mjs'
+import {infer,warmForLookup,loaded,models,unload,modelFolder,chooseFolder,loadedSize,contextOptions,contextFor,engineSettings,selectEngine,supportsTuned,supportsFlyx,supportsHybrid} from './runtime.mjs'
 import {Recall} from './recall.mjs'
 import {SourceIndex,sourceCandidates} from './source-index.mjs'
 import {History} from './history.mjs'
@@ -183,7 +184,7 @@ function snapshot(p,reuse=false){
   const installed=models()
   const profiles=Object.fromEntries(installed.map(m=>[m,contextOptions(m).map(n=>{
     const {size,kv,depth}=engineSettings(m,n)
-    return {size,kv,depth,default:size===contextFor(m),tuned:supportsTuned(m,n),flyx:supportsFlyx(m,n)}
+    return {size,kv,depth,default:size===contextFor(m),tuned:supportsTuned(m,n),flyx:supportsFlyx(m,n),hybrid:supportsHybrid(m,n)}
   })]))
   const edit=replyEdits.get(p)
   const relatedCount=p.conflict?0:relatedChecks(p,w.changes(),listed.get(w)).length
@@ -302,7 +303,7 @@ async function run(b,p,res){
   }
   running={ctl,runId:b.runId}
   try{send({type:'start',id,runId:b.runId})}catch(error){running=null;throw error}
-  let request,origin
+  let request,origin,span
   try{
     if(trial!==undefined){
       const base={type:'tool',id:randomUUID(),name:'Examples'}
@@ -378,6 +379,7 @@ async function run(b,p,res){
     const isolated=w.isolateDraft()
     let validatePreview
     turn.answer=await runAgent({workspace:isolated.workspace,game,prompt:b.prompt,mode:b.mode,model:b.model,history,signal,emit,
+      lastSpan:p.memory===false?undefined:previousSpan(replyEdits.get(p),id,recent.at(-1)),
       infer:(m,msgs,opts)=>{
         const load=priorLoadMs
         priorLoadMs=0
@@ -385,7 +387,8 @@ async function run(b,p,res){
       },check,pins:b.pins||[],selection,retain:fn=>{validatePreview=fn},editOnly,contextSize,memory,retrieved,focusLabel,lookup,web:fix?'off':b.web,tryPage,previous:Array.isArray(fix)?previousCheck(thread,fix):undefined})
     // A final check can finish as Stop or a disconnected receiver cancels.
     signal.throwIfAborted()
-    const after=new Map(isolated.workspace.changes().map(c=>[c.path,c.after]))
+    const changes=isolated.workspace.changes()
+    const after=new Map(changes.map(c=>[c.path,c.after]))
     const touched=[...new Set([...before.keys(),...after.keys()])].filter(path=>before.get(path)!==after.get(path))
     // Check the final delta independently, including any automatic repairs.
     requireTargets(editOnly,touched)
@@ -414,6 +417,7 @@ async function run(b,p,res){
       }
       validatePreview?.()
       isolated.accept()
+      if(p.memory!==false)span=replySpan(touched,before,changes)
     }
     turn.touched=touched
     if(p.memory!==false&&(!fix||touched.length)&&!turn.answer.startsWith('Stopped before')&&!turn.answer.startsWith('Staged changes need')){
@@ -448,7 +452,7 @@ async function run(b,p,res){
     }
     // Never publish an unsaved request to other sessions, even on abrupt exit.
     if(request)remember(p,request)
-    if(changed)replyEdits.set(p,{...p.lastEdit,turn,target:restore,current:w.checkpoint(),info:editInfo(prior),redo:false})
+    if(changed)replyEdits.set(p,{...p.lastEdit,turn,span,target:restore,current:w.checkpoint(),info:editInfo(prior),redo:false})
     const finish={type:'finish',thread:id,runId:b.runId,state:snapshot(p,turn.route==='chat')}
     // Desktop delivers the final snapshot with the request reply. Its IPC
     // notification channel can still have pending progress messages.
@@ -624,6 +628,7 @@ export async function action(op,b,res){
         break
       case 'forget':
         recall.remove(p.id,b.noteId,b.expectedNote)
+        if(step&&step.turn.requestId===b.noteId)delete step.span
         if(step&&step.info.draftOrigin?.request===b.noteId)delete step.info.draftOrigin
         if(p.draftOrigin?.request===b.noteId){delete p.draftOrigin;save()}
         break
@@ -632,7 +637,7 @@ export async function action(op,b,res){
         delete p.draftOrigin;delete p.appliedId
         // A concurrent rewind must not resurrect cleared text while the
         // source index finishes clearing, even if the profile save fails.
-        if(step)delete step.info.draftOrigin
+        if(step){delete step.info.draftOrigin;delete step.span}
         await sources.clear(p.id);refreshed.delete(p.id);save()
         break
       case 'toggle':{
@@ -640,7 +645,7 @@ export async function action(op,b,res){
         p.memory=b.enabled===true
         try{save()}catch(error){p.memory=previous;throw error}
         if(p.memory)refresh(p,true)
-        else{await sources.pause(p.id);refreshed.delete(p.id)}
+        else{if(step)delete step.span;await sources.pause(p.id);refreshed.delete(p.id)}
         break
       }
       case 'refresh':refresh(p,true);break

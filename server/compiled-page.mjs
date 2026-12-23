@@ -6,7 +6,7 @@ export const moduleFile=p=>/\.(?:m?[jt]s|[jt]sx|html?|json|css)$/i.test(p)
 
 // Compile just the import graph Preview would open. A missing higher-priority
 // module becoming available during the run also invalidates the snapshot.
-export async function compiledPage(workspace,names,signal,trace=false) {
+export async function compiledPage(workspace,names,signal,trace=false,cacheScope=workspace) {
   const entry=entryFile(names,true)
   const html=/\.html?$/i.test(entry)
   if(!entry||html&&entry!=='index.html')return
@@ -39,7 +39,7 @@ export async function compiledPage(workspace,names,signal,trace=false) {
   const imports=trace?new Map():undefined
   let output=0
   for(const path of entries){
-    const {code,css}=await bundle({read},path,{mount:!html&&componentPath.test(path),imports})
+    const {code,css}=await bundle({read},path,{mount:!html&&componentPath.test(path),imports,cacheScope})
     signal.throwIfAborted()
     if(overflow||(output+=Buffer.byteLength(code)+Buffer.byteLength(css))>5*1024*1024)
       throw Error('Preview graph too large.')

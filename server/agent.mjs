@@ -1,4 +1,5 @@
 import {entryFile} from './preview-entry.mjs'
+import {creationPlan,planDeliverable} from './deliverable.mjs'
 import {toolkitHint} from './toolkits.mjs'
 import {newAppCheck} from './new-app-check.mjs'
 import {makeGame} from './games/project.js'
@@ -174,7 +175,7 @@ function planBatch(edits, read, paths, seen, unchanged) {
   return batch.map(([path,content]) => ({path,content,createOnly:!paths.has(path)}))
 }
 
-export async function runAgent({workspace, game, prompt, history = [], model, mode = 'auto', signal, emit = ()=>{}, infer, check, pins = [], editOnly,
+export async function runAgent({workspace, game, lastSpan, prompt, history = [], model, mode = 'auto', signal, emit = ()=>{}, infer, check, pins = [], editOnly,
   contextSize = 24576, memory = [], retrieved = [],selection=[],focusLabel,lookup=()=>[],web='off',webTools={},tryPage,previous:priorCheck,retain}) {
   const config = Object.hasOwn(MODES, mode) ? MODES[mode] : MODES.auto
   const stop = () => signal?.throwIfAborted()
@@ -243,11 +244,14 @@ export async function runAgent({workspace, game, prompt, history = [], model, mo
   }
   if(short&&!paths.has(exact.values().next().value))fullCatalog()
   const empty=!paths.size&&!pending.length
-  if(!caller&&!report&&!testRequest&&mode!=='ask'&&(empty||head.some(path=>/\.(?:html?|jsx|tsx)$/i.test(path))))
+  const plan=mode!=='ask'&&!editOnly&&!pending.length&&!caller&&!testRequest&&!report&&prompt===prose?creationPlan(prose,paths):undefined
+  if(plan)system.content+=plan.hint
+  const sourceOnly=plan&&!plan.app
+  if(!sourceOnly&&!caller&&!report&&!testRequest&&mode!=='ask'&&(empty||head.some(path=>/\.(?:html?|jsx|tsx)$/i.test(path))))
     system.content+=toolkitHint(prose)
   if(contracts&&mode!=='ask'&&mode!=='fast'){
     system.content+=process.env.VELA_GUIDANCE==='1'?guidance(prompt):
-      (empty&&process.env.VELA_GUIDANCE==null&&newPageGuide(prompt))||
+      (empty&&!sourceOnly&&process.env.VELA_GUIDANCE==null&&newPageGuide(prompt))||
       '\nRead the request as a contract. For each changed module include its imports and keep its callers working. For nontrivial logic include a short "checks" array of concrete boundary cases and expected outcomes BEFORE "edits". Trace the state before and after each operation, including rejected operations. Use a single consistent representation. Never mutate borrowed inputs unless requested. Avoid repeated code or filler. Keep summaries to one sentence.'
   }
   const internet=webSession(prompt,web,{...webTools,signal})
@@ -320,6 +324,7 @@ export async function runAgent({workspace, game, prompt, history = [], model, mo
     return focusedAction
   }
   const {context,fragments,conversation,observationBytes} = await buildContext({
+    lastSpan:localRepair&&!paired&&!pins.length&&!attached.length&&!editOnly&&!exact.size&&!point ? lastSpan : undefined,
     ranked,prompt,pending,history:topic??history,room:room-(paired?bytes(paired.note):0),mode,window,memory,source:config.source,seen,stop,
     follow:(ranked.length>8||point)&&mode!=='fast'&&typeof model==='string'&&!model.startsWith('api:')?
       contextLinks({workspace,paths,pins,exact,point,retrieved:extraPaths,prose,stop,onEvent:selectEvent}):undefined,
@@ -366,7 +371,7 @@ export async function runAgent({workspace, game, prompt, history = [], model, mo
   const acceptance=entry&&(entry==='index.html'||!/[.]html?$/i.test(entry))&&interaction
   const undoTrial=acceptance&&workspace.checkpoint()
   let passedTrial=false,previewSummary=''
-  const tryDraft=pageVerifier({tryPage,workspace,mode,prompt,model,empty,
+  const tryDraft=!sourceOnly&&pageVerifier({tryPage,workspace,mode,prompt,model,empty,
     contextSize:window,infer,signal,emit,tool})
   let examples,original,shapeWarning='',reviewedShape=false,previousExample,failedProbe=false
   const verify = async (turn=turns) => {
@@ -541,6 +546,7 @@ export async function runAgent({workspace, game, prompt, history = [], model, mo
         feedback=await browse(obj)
       }else if (obj.edits !== undefined) {
         if (mode === 'ask') throw Error('Read-only. Use answer, search or read.')
+        planDeliverable(obj,plan,paths)
         const newFiles = obj.edits instanceof Array && obj.edits.every(e => !paths.has(e?.path))
         const names = Array.isArray(obj.edits) ? [...new Set(obj.edits.map(e=>e?.path))] : []
         const preEdit = probe && !examples && obj.examples ? new Map(snapshots) : null

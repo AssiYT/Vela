@@ -1,16 +1,22 @@
 # Vela
 
-Build apps in plain English with a local AI model on Windows. Preview a change, compare it with the saved app and try a fix before it touches your files.
+Build apps in plain English on Windows. Run a model on your PC, try the result in Preview and review changes before they touch your files.
 
-**How fast is local coding?** In an [earlier 25-task benchmark](docs/release-speed.md), Qwen3.8 27B on one RTX 5070 Ti decoded **173.5 tokens/s** with FLYX and passed **19 of 25 tasks**. The tuned CUDA configuration passed 21 at 151.5 tokens/s. These are Vela 0.2 measurements on short prompts. The 0.6.1 download includes FLYX and standard llama.cpp.
+**Four functions, identical code, 42% less generation time.** On one RTX 5070 Ti and Ryzen 7 9800X3D, Vela Hybrid generated four JavaScript functions in **6.03 seconds**. A conventional 51-layer split took **10.44 seconds**. Both used Qwen3.8 27B and the same seven-token drafts. Both passed all 16 checks.
 
-[Download the Windows preview](https://github.com/AssiYT/Vela/releases/download/v0.6.1/Vela-Setup-0.6.1-x64.exe) · [Release notes and checksums](https://github.com/AssiYT/Vela/releases/tag/v0.6.1)
+[![Vela Hybrid generated four functions in 6.03 seconds compared with 10.44 seconds for a 51-layer split](docs/media/Vela.jpg)](https://github.com/AssiYT/Vela/releases/download/v0.6.2-lab.3/Vela-Hybrid-Wide.mp4)
 
-[![Vela trailer with an illustrated example of a broken Undo control](docs/media/Vela.jpg)](https://github.com/AssiYT/Vela/releases/download/v0.6.1/Vela-Wide.mp4)
+[Download Hybrid for Windows x64](https://github.com/AssiYT/Vela/releases/download/v0.6.2-lab.3/Vela-Hybrid-0.6.2-lab.3-x64.zip) · [Checksums and release notes](https://github.com/AssiYT/Vela/releases/tag/v0.6.2-lab.3) · [44-second trailer](https://github.com/AssiYT/Vela/releases/download/v0.6.2-lab.3/Vela-Hybrid-Wide.mp4) · [Vertical short](https://github.com/AssiYT/Vela/releases/download/v0.6.2-lab.3/Vela-Hybrid-Short.mp4)
 
-[Watch the 44-second trailer](https://github.com/AssiYT/Vela/releases/download/v0.6.1/Vela-Wide.mp4) · [Watch the vertical short](https://github.com/AssiYT/Vela/releases/download/v0.6.1/Vela-Short.mp4)
+## Try Hybrid 24K
 
-**0.6.1 is an unsigned public preview for Windows x64.** This release was checked with CPU tests and software rendering. The installer, desktop window and model inference still need a live test on the target machine. Use a copy of important projects. [What we tested and what we missed](docs/release-061.md)
+1. Extract the entire ZIP and run `Vela.exe`. This is an unsigned experimental build. Use a copy of important projects. The packaged desktop window still needs a live test. The [previous installer](https://github.com/AssiYT/Vela/releases/tag/v0.6.1) remains available.
+2. In **Settings**, choose the folder containing `Qwen3.8-27B-UD-Q3_K_XL.gguf`. Model weights are separate.
+3. On a supported RTX 5070 Ti, choose **Local engine → Hybrid 24K**. It needs 13,350 MiB of free GPU memory at startup. Choose Standard if the hardware or model layout differs.
+
+Hybrid moves selected feed-forward weights from 17 blocks to the CPU and keeps attention on the GPU. In a separate warm test with 384 output tokens it delivered **32.34 tokens/s** against **20.14** for the same 51-layer control. One of four outputs differed. These short requests exclude model startup.
+
+[Inspect the prompts, timings and generated code or replay the checks offline](bench/hybrid). On three larger project repairs Hybrid passed checkout and saved links but failed to stop a timer at zero. Performance varies with hardware and workload. The [earlier FLYX results](docs/release-speed.md) used different tasks and measured decoding speed separately.
 
 ## Build an app with a model
 

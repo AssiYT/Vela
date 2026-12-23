@@ -93,7 +93,7 @@ export async function appSnapshot(workspace,entry,signal=new AbortController().s
   }
   let preview={entry,bundles:Object.create(null)}
   if(compile){
-    const page=await compiledPage({list:()=>names,inspect:read},names,signal)
+    const page=await compiledPage({list:()=>names,inspect:read},names,signal,false,workspace)
     if(!page)throw Error('Use a supported module entry or a root index.html for this app.')
     preview=page.preview
   }

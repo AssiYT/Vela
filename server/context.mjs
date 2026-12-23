@@ -1,4 +1,5 @@
 import {mentionedPaths,uiWords} from './workspace.mjs'
+import {currentSpan} from './reply-span.mjs'
 
 // Budgets use UTF-8 bytes as a conservative bound before the first usage
 // report. The live agent switches to reported prompt and completion tokens.
@@ -141,6 +142,20 @@ export function focusedRead(path, body, prompt, cap) {
   return found ? sections(path,found,cap).trimStart() : ''
 }
 
+// Show current code only. Keep the module header for imports when the
+// changed lines are far away. The file remains partial for edit permissions.
+function replyExcerpt(file, span, cap) {
+  const limit = Math.min(cap,4096)
+  if (limit < 2400) return ''
+  const {path,body} = file
+  const header = span.start > limit && limit >= 3600 ?
+    '\n\nFile '+path+' (partial, header):\n'+clip(body,1100) : ''
+  const note = '\n\nLast draft edit near line '+span.line+' of '+path+'.'
+  const text = sections(path,{lines:body.split('\n'),hits:[{line:span.line-1}]},limit-bytes(header+note))
+  const fragment = header + note + text
+  return bytes(fragment)<=limit && text.includes(body.slice(span.start,span.stop)) ? fragment : ''
+}
+
 // Allocate room first to files small enough to fit, then share the remainder
 // among larger files. A pin or explicit path has more weight than an entry point.
 function allocate(files, total) {
@@ -201,7 +216,7 @@ function promoteDraft(pending,ranked,prompt,names){
   return ranked.map(f=>active.has(f.path)?{...f,score:Math.max(f.score,16000)}:f).sort((a,b)=>b.score-a.score)
 }
 
-export async function buildContext({ranked,prompt,pending=[],history=[],room,mode,source,window=24576,memory=[],
+export async function buildContext({ranked,prompt,pending=[],history=[],room,mode,source,window=24576,memory=[],lastSpan,
   read,search,follow,stop=()=>{},seen=new Set()}) {
   const extra=Math.max(0,window-24576)
   const deep=mode==='deep', fast=mode==='fast'
@@ -230,6 +245,9 @@ export async function buildContext({ranked,prompt,pending=[],history=[],room,mod
     if (boosts.size) ranked=ranked.map(f=>({...f,score:f.score+(boosts.get(f.path)||0)})).sort((a,b)=>b.score-a.score)
   }
   ranked=promoteDraft(pending,ranked,prompt,names)
+  const previous = mode==='auto' && !names.length && currentSpan(lastSpan,prompt,pending)
+  if (previous) ranked=ranked.map(f=>f.path===previous.path ? {...f,score:Math.max(f.score,15000)} : f)
+    .sort((a,b)=>b.score-a.score)
   const candidates=ranked.filter((f,i)=>f.score>0 || i<2 || ranked.length<=5).slice(0,8)
   const files=[]
   for (const [i,{path,score}] of candidates.entries()) {
@@ -240,7 +258,9 @@ export async function buildContext({ranked,prompt,pending=[],history=[],room,mod
     const size=bytes(body)
     if (i>=2 && score<=0 && size>2000 && !names.some(n=>body.includes(n))) continue
     const full='\n\nFile '+path+':\n'+body
-    files.push({path,body,score,size,full,length:bytes(full),weight:score>=900?3:score>=50?2:1})
+    // Reserve enough room for a recent edit even with seven large siblings.
+    const focus = previous && path===previous.path && body===previous.after
+    files.push({path,body,score,size,full,length:bytes(full),focus,weight:focus?9:score>=900?3:score>=50?2:1})
   }
 
   const conversation=prior+notes(memories,files,Math.min(1800+Math.floor(growth*.04),Math.floor(room/6)))
@@ -266,6 +286,7 @@ export async function buildContext({ranked,prompt,pending=[],history=[],room,mod
     else {
       const found=anchors(f.path,f.body,prompt,exported,targets)
       fragment=(found && sections(f.path,found,cap)) ||
+        (f.focus && replyExcerpt(f,lastSpan,cap)) ||
         '\n\nFile '+f.path+' (partial):\n'+clip(f.body,cap-bytes(f.path)-60)
     }
     fragments.push(fragment)

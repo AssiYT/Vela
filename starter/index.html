@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Still · Focus timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="landscape" aria-hidden="true"></canvas>
+  <header>
+    <h1>
+      <svg viewBox="0 0 36 32" aria-hidden="true">
+        <path d="M3 19C9 19 10 5 17 5s9 14 16 14M3 24c8 0 9-11 14-11s7 11 16 11M8 28c4 0 6-7 9-7s6 7 11 7"/>
+      </svg>
+      Still
+    </h1>
+    <button id="sound" class="circle" aria-pressed="false" aria-label="Lake ambience" title="Play lake ambience">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4z"/>
+        <path class="mute" d="m16 10 5 5m0-5-5 5"/>
+        <path class="waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+      </svg>
+    </button>
+    <button id="settings" class="circle" title="Timer settings" aria-label="Timer settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m9.5 4 .6-2h3.8l.6 2 2.4 1.4 2.2-.4 1.9 3.3-1.6 1.6v3.8l1.6 1.8-1.9 3.3-2.2-.5-2.4 1.4-.6 2.3h-3.8l-.6-2.3-2.4-1.4-2.2.5L3 15.5l1.6-1.8V9.9L3 8.3 4.9 5l2.2.4z"/>
+        <circle cx="12" cy="12" r="3.3"/>
+      </svg>
+    </button>
+  </header>
+  <main>
+    <nav aria-label="Timer mode">
+      <button aria-pressed="true">Focus</button>
+      <button aria-pressed="false">Short break</button>
+      <button aria-pressed="false">Long break</button>
+    </nav>
+    <div role="timer" id="clock">25:00</div>
+    <div class="controls">
+      <button id="toggle">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path class="play" d="M4 3.7a1.5 1.5 0 0 1 2.3-1.3L17 8.7a1.5 1.5 0 0 1 0 2.6L6.3 17.6A1.5 1.5 0 0 1 4 16.3Z"/>
+          <path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/>
+        </svg>
+        <span>Start</span>
+      </button>
+      <button id="reset" class="circle" title="Reset timer" aria-label="Reset timer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 4v5h5M4.6 8.6a8 8 0 1 1-.2 6.4"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+  <footer>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <span id="session">Session 1 of 4</span>
+  </footer>
+  <output id="notice" role="status"></output>
+  <dialog aria-labelledby="heading">
+    <h2 id="heading">Timer settings</h2>
+    <p>Set each timer in minutes.</p>
+    <label>Focus <input type="number" min="1" max="99" required></label>
+    <label>Short break <input type="number" min="1" max="99" required></label>
+    <label>Long break <input type="number" min="1" max="99" required></label>
+    <div class="controls">
+      <button id="cancel">Cancel</button>
+      <button id="save">Save &amp; reset</button>
+    </div>
+  </dialog>
+  <script src="landscape.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

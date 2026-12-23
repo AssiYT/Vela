@@ -1,0 +1,134 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "warm": {
+    "loadMs": 6538,
+    "firstMs": 174,
+    "stop": "stop",
+    "input": 15,
+    "output": 3,
+    "cached": 0,
+    "tps": 41,
+    "reused": 0,
+    "prefill": 15,
+    "ms": 6761
+  },
+  "mtp": false,
+  "runs": {
+    "auto": {
+      "rows": [
+        {
+          "task": "Focus timer",
+          "passed": false,
+          "detail": "stop at zero",
+          "ms": 4170,
+          "calls": 1,
+          "input": 510,
+          "output": 192,
+          "tools": 4
+        },
+        {
+          "task": "Shop checkout",
+          "passed": true,
+          "detail": "8 hidden checks passed",
+          "ms": 6166,
+          "calls": 1,
+          "input": 618,
+          "output": 311,
+          "tools": 5
+        },
+        {
+          "task": "Saved links",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 5720,
+          "calls": 1,
+          "input": 562,
+          "output": 285,
+          "tools": 4
+        },
+        {
+          "task": "Contact export",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 5686,
+          "calls": 1,
+          "input": 554,
+          "output": 285,
+          "tools": 4
+        },
+        {
+          "task": "Theme migration",
+          "passed": true,
+          "detail": "30 hidden checks passed",
+          "ms": 5760,
+          "calls": 1,
+          "input": 547,
+          "output": 290,
+          "tools": 4
+        }
+      ],
+      "calls": [
+        {
+          "loadMs": 0,
+          "firstMs": 501,
+          "stop": "stop",
+          "input": 510,
+          "output": 192,
+          "cached": 0,
+          "tps": 53,
+          "reused": 0,
+          "prefill": 510,
+          "ms": 4132
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 242,
+          "stop": "stop",
+          "input": 618,
+          "output": 311,
+          "cached": 366,
+          "tps": 52,
+          "reused": 366,
+          "prefill": 252,
+          "ms": 6159
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 261,
+          "stop": "stop",
+          "input": 562,
+          "output": 285,
+          "cached": 366,
+          "tps": 52,
+          "reused": 366,
+          "prefill": 196,
+          "ms": 5714
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 255,
+          "stop": "stop",
+          "input": 554,
+          "output": 285,
+          "cached": 366,
+          "tps": 52,
+          "reused": 366,
+          "prefill": 188,
+          "ms": 5681
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 245,
+          "stop": "stop",
+          "input": 547,
+          "output": 290,
+          "cached": 366,
+          "tps": 52,
+          "reused": 366,
+          "prefill": 181,
+          "ms": 5754
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "started": "2026-12-19T11:19:19.889Z",
+  "node": "v26.14.0",
+  "engine": "llama-server.exe",
+  "engineHash": "d80335122a9f577f969cba2dd52bce7c249097660dd0babf1e3f1ca33852e479",
+  "model": "Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+  "modelBytes": 13676723168,
+  "flags": [
+    "-c",
+    "65536",
+    "-np",
+    "1",
+    "-ngl",
+    "auto",
+    "--no-webui",
+    "--no-context-shift",
+    "--jinja",
+    "--no-mmproj",
+    "--cache-ram",
+    "512",
+    "-fa",
+    "on",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "--fit-target",
+    "384",
+    "--ctx-checkpoints",
+    "12",
+    "--reasoning",
+    "off",
+    "-ub",
+    "256",
+    "-lv",
+    "4"
+  ],
+  "rounds": 3,
+  "sampler": {
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "top_k": 40,
+    "min_p": 0,
+    "repeat_penalty": 1,
+    "seed": 42,
+    "max_tokens": 256,
+    "cache_prompt": true,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "expected": [
+    {
+      "path": "app.js",
+      "find": "const durations = [25, 5, 15]",
+      "replace": "const durations = [30, 6, 20]"
+    },
+    {
+      "path": "app.js",
+      "find": "document.title = time + ' · Still'",
+      "replace": "document.title = time + ' · Focus'"
+    },
+    {
+      "path": "app.js",
+      "find": "interval = setInterval(tick, 250)",
+      "replace": "interval = setInterval(tick, 200)"
+    }
+  ],
+  "rows": [
+    {
+      "position": "middle",
+      "sections": 387,
+      "ms": 718.09,
+      "firstMs": 386.97,
+      "prefillMs": 375.285,
+      "decodeMs": 331.035,
+      "tps": 163.12474511758572,
+      "finish": "stop",
+      "promptTokens": 1055,
+      "cachedTokens": 0,
+      "prefillTokens": 1055,
+      "outputTokens": 55,
+      "cacheFraction": 0,
+      "n_draft": null,
+      "n_draft_accepted": null,
+      "acceptance": null,
+      "bytes": 148,
+      "responseHash": "c224d50daeedf717b478213a1c19b80d91dda7d091072000f3d33ba8b192328c",
+      "text": "{\"tool\":\"trace\",\"arguments\":{\"menu\":\"menu-754523\",\"action\":\"publish\",\"operation\":\"op-405609\",\"method\":\"PUT\",\"path\":\"/api/v3/workflows/662753/jobs\"}}",
+      "passed": true,
+      "detail": "Matched route, action binding and production endpoint",
+      "after": {
+        "used": 14770,
+        "free": 1226,
+        "util": 94
+      },
+      "expected": {
+        "tool": "trace",
+        "arguments": {
+          "menu": "menu-754523",
+          "action": "publish",
+          "operation": "op-405609",
+          "method": "PUT",
+          "path": "/api/v3/workflows/662753/jobs"
+        }
+      }
+    },
+    {
+      "position": "early",
+      "sections": 387,
+      "ms": 664.71,
+      "firstMs": 339.35,
+      "prefillMs": 324.077,
+      "decodeMs": 325.44,
+      "tps": 165.92920353982302,
+      "finish": "stop",
+      "promptTokens": 1055,
+      "cachedTokens": 89,
+      "prefillTokens": 966,
+      "outputTokens": 55,
+      "cacheFraction": 0.08436018957345971,
+      "n_draft": null,
+      "n_draft_accepted": null,
+      "acceptance": null,
+      "bytes": 148,
+      "responseHash": "c224d50daeedf717b478213a1c19b80d91dda7d091072000f3d33ba8b192328c",
+      "text": "{\"tool\":\"trace\",\"arguments\":{\"menu\":\"menu-754523\",\"action\":\"publish\",\"operation\":\"op-405609\",\"method\":\"PUT\",\"path\":\"/api/v3/workflows/662753/jobs\"}}",
+      "passed": true,
+      "detail": "Matched route, action binding and production endpoint",
+      "after": {
+        "used": 14760,
+        "free": 1236,
+        "util": 93
+      },
+      "expected": {
+        "tool": "trace",
+        "arguments": {
+          "menu": "menu-754523",
+          "action": "publish",
+          "operation": "op-405609",
+          "method": "PUT",
+          "path": "/api/v3/workflows/662753/jobs"
+        }
+      }
+    },
+    {
+      "position": "end",
+      "sections": 387,
+      "ms": 670.48,
+      "firstMs": 342.04,
+      "prefillMs": 317.094,
+      "decodeMs": 328.287,
+      "tps": 164.49021740123735,
+      "finish": "stop",
+      "promptTokens": 1055,
+      "cachedTokens": 89,
+      "prefillTokens": 966,
+      "outputTokens": 55,
+      "cacheFraction": 0.08436018957345971,
+      "n_draft": null,
+      "n_draft_accepted": null,
+      "acceptance": null,
+      "bytes": 148,
+      "responseHash": "c224d50daeedf717b478213a1c19b80d91dda7d091072000f3d33ba8b192328c",
+      "text": "{\"tool\":\"trace\",\"arguments\":{\"menu\":\"menu-754523\",\"action\":\"publish\",\"operation\":\"op-405609\",\"method\":\"PUT\",\"path\":\"/api/v3/workflows/662753/jobs\"}}",
+      "passed": true,
+      "detail": "Matched route, action binding and production endpoint",
+      "after": {
+        "used": 14754,
+        "free": 1242,
+        "util": 94
+      },
+      "expected": {
+        "tool": "trace",
+        "arguments": {
+          "menu": "menu-754523",
+          "action": "publish",
+          "operation": "op-405609",
+          "method": "PUT",
+          "path": "/api/v3/workflows/662753/jobs"
+        }
+      }
+    }
+  ],
+  "complete": true,
+  "libraryHashes": {
+    "ggml-cuda.dll": "934def599fb7263c57c4638ff6ae5246c8512fd929c57d4eaaf6d927e7b3f27b",
+    "llama-server-impl.dll": "abf9468f7de2aa3ba86d6f8a91a4cf7f8d9ca84fede54ec55c19a62b4d777ed2",
+    "llama-common.dll": "f15ecfe9211f295168144f1b98e19cd3704889dcc351af5379090fff8ace6875",
+    "llama.dll": "2fa6fcfc0963f7519536cfa42c6822b89678364e8d405d89f0bb2a735f4bcd14"
+  },
+  "overrides": {
+    "VELA_SKIP_UNUSED_SAMPLER": "0",
+    "VELA_CUDA_IQ3_MIN": "5",
+    "VELA_CUDA_IQ4_MIN": "6",
+    "VELA_ADAPTIVE_MTP": "0",
+    "VELA_MTP_SKIP_TAIL": "0"
+  },
+  "loadMs": 5045.11,
+  "gpuMemoryMiB": {
+    "used": 14662,
+    "free": 1334,
+    "util": 15
+  },
+  "allocation": [
+    "0.01.389.266 I load_tensors: offloaded 41/41 layers to GPU",
+    "0.01.389.270 I load_tensors:        CUDA0 model buffer size = 12634.81 MiB",
+    "0.04.871.695 I llama_context: n_ctx                 = 65536",
+    "0.04.871.696 I llama_context: n_ubatch              = 256",
+    "0.04.871.697 I llama_context: flash_attn            = enabled",
+    "0.04.871.701 I llama_context: n_rs_seq              = 0",
+    "0.04.880.061 I llama_kv_cache:      CUDA0 KV buffer size =   680.00 MiB",
+    "0.04.880.798 I init_rotation:      CUDA0 rotation buffer size =     2.66 MiB",
+    "0.04.882.254 I llama_memory_recurrent:      CUDA0 RS buffer size =    62.81 MiB",
+    "0.04.891.468 I sched_reserve:      CUDA0 compute buffer size =   186.01 MiB",
+    "0.04.891.473 I sched_reserve:  CUDA_Host compute buffer size =    40.01 MiB",
+    "0.04.966.400 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 65536"
+  ],
+  "adaptive": false,
+  "serverContext": 65536,
+  "gpuLayers": "41/41",
+  "build": "12986 (78ab1ed22) with Clang 22.1.8 for Windows x86_64",
+  "warm": {
+    "ms": 142.55,
+    "firstMs": 128.48,
+    "outputTokens": 2
+  },
+  "slice": true
+}

@@ -1,0 +1,202 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "warm": {
+    "loadMs": 6848,
+    "firstMs": 1393,
+    "stop": "stop",
+    "input": 15,
+    "output": 3,
+    "cached": 0,
+    "tps": 21,
+    "reused": 0,
+    "prefill": 15,
+    "ms": 8337
+  },
+  "mtp": true,
+  "examples": "2",
+  "runs": {
+    "auto": {
+      "rows": [
+        {
+          "task": "Focus timer",
+          "passed": false,
+          "detail": "No staged edits",
+          "ms": 13048,
+          "calls": 2,
+          "input": 1410,
+          "output": 772,
+          "tools": 2,
+          "examples": []
+        },
+        {
+          "task": "Shop checkout",
+          "passed": false,
+          "detail": "No staged edits",
+          "ms": 9436,
+          "calls": 2,
+          "input": 1626,
+          "output": 1068,
+          "tools": 3,
+          "examples": []
+        },
+        {
+          "task": "Saved links",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 5434,
+          "calls": 2,
+          "input": 1961,
+          "output": 527,
+          "tools": 5,
+          "examples": [
+            "1 model examples failed (3 newly passing).\nquery.js terms(\"\") expected \"[]\", got []"
+          ]
+        },
+        {
+          "task": "Contact export",
+          "passed": false,
+          "detail": "No staged edits",
+          "ms": 6516,
+          "calls": 2,
+          "input": 1498,
+          "output": 710,
+          "tools": 2,
+          "examples": []
+        },
+        {
+          "task": "Theme migration",
+          "passed": false,
+          "detail": "No staged edits",
+          "ms": 22951,
+          "calls": 2,
+          "input": 1484,
+          "output": 2857,
+          "tools": 2,
+          "examples": []
+        }
+      ],
+      "calls": [
+        {
+          "loadMs": 0,
+          "firstMs": 3019,
+          "stop": "stop",
+          "input": 681,
+          "output": 372,
+          "cached": 0,
+          "tps": 61,
+          "reused": 0,
+          "prefill": 681,
+          "ms": 9072
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 257,
+          "stop": "stop",
+          "input": 729,
+          "output": 400,
+          "cached": 677,
+          "tps": 108,
+          "reused": 677,
+          "prefill": 52,
+          "ms": 3962
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 319,
+          "stop": "stop",
+          "input": 789,
+          "output": 572,
+          "cached": 476,
+          "tps": 120,
+          "reused": 476,
+          "prefill": 313,
+          "ms": 5079
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 214,
+          "stop": "stop",
+          "input": 837,
+          "output": 496,
+          "cached": 785,
+          "tps": 120,
+          "reused": 785,
+          "prefill": 52,
+          "ms": 4354
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 256,
+          "stop": "stop",
+          "input": 733,
+          "output": 441,
+          "cached": 476,
+          "tps": 115,
+          "reused": 476,
+          "prefill": 257,
+          "ms": 4078
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 201,
+          "stop": "stop",
+          "input": 1228,
+          "output": 86,
+          "cached": 1173,
+          "tps": 76,
+          "reused": 1173,
+          "prefill": 55,
+          "ms": 1318
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 280,
+          "stop": "stop",
+          "input": 725,
+          "output": 356,
+          "cached": 476,
+          "tps": 114,
+          "reused": 476,
+          "prefill": 249,
+          "ms": 3399
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 202,
+          "stop": "stop",
+          "input": 773,
+          "output": 354,
+          "cached": 721,
+          "tps": 121,
+          "reused": 721,
+          "prefill": 52,
+          "ms": 3115
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 247,
+          "stop": "stop",
+          "input": 718,
+          "output": 2128,
+          "cached": 476,
+          "tps": 128,
+          "reused": 476,
+          "prefill": 242,
+          "ms": 16810
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 210,
+          "stop": "stop",
+          "input": 766,
+          "output": 729,
+          "cached": 714,
+          "tps": 123,
+          "reused": 714,
+          "prefill": 52,
+          "ms": 6139
+        }
+      ]
+    }
+  }
+}

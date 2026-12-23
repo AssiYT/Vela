@@ -1,0 +1,226 @@
+{
+  "model": "Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+  "profile": {
+    "size": 65536,
+    "depth": 0,
+    "kv": "q8_0",
+    "flags": [
+      "-c",
+      "65536",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0",
+      "-ub",
+      "256"
+    ]
+  },
+  "seed": 42,
+  "rows": [
+    {
+      "prompt": "explain physics in 100 words",
+      "route": "auto",
+      "answer": "Physics is the fundamental branch of science that seeks to understand how the universe behaves at every level. It explores the interaction between matter and energy, providing a framework for explaining natural phenomena from the smallest subatomic particles to the vast expanses of galaxies. Through rigorous observation, experimentation, and mathematical modeling, physicists uncover the laws governing motion, force, heat, light, electricity, magnetism, and gravity. These principles allow us to predict outcomes, develop new technologies, and deepen our comprehension of reality. By studying physics, we gain insight into the origins of the cosmos, the nature of time, and the intricate connections that bind all things together in an elegant, coherent system of universal truths.",
+      "words": 113,
+      "first": 225,
+      "ms": 1776,
+      "timings": [
+        {
+          "loadMs": 0,
+          "context": 65536,
+          "depth": 0,
+          "firstMs": 181,
+          "stop": "stop",
+          "input": 76,
+          "output": 138,
+          "cached": 0,
+          "decoded": 138,
+          "decodeTime": 800.926,
+          "tps": 171,
+          "reused": 0,
+          "prefill": 76,
+          "prefillMs": 166,
+          "decodeMs": 801,
+          "ms": 982
+        },
+        {
+          "loadMs": 0,
+          "context": 65536,
+          "depth": 0,
+          "firstMs": 219,
+          "stop": "stop",
+          "input": 248,
+          "output": 95,
+          "cached": 0,
+          "decoded": 95,
+          "decodeTime": 574.392,
+          "tps": 164,
+          "reused": 0,
+          "prefill": 248,
+          "prefillMs": 203,
+          "decodeMs": 574,
+          "ms": 793
+        }
+      ]
+    },
+    {
+      "prompt": "Why does bread smell different after toasting? Explain with a kitchen example for a curious teenager.",
+      "route": "auto",
+      "answer": "Hey there! That’s a great question. It’s one of those things that happens right in front of us, but the science behind it is actually pretty cool.\n\nThe short answer is that toasting bread triggers a chemical reaction called the **Maillard reaction**.\n\nHere’s how it works, using a kitchen example:\n\n### The Kitchen Example: The \"Sizzle\" on the Stove\nImagine you’re cooking a steak or frying an onion in a pan. When you first put the cold meat or onion in the hot pan, it doesn’t smell like cooked food yet. But as soon as the surface gets hot, you start to smell that savory, toasted, delicious aroma.\n\nBread does the exact same thing, just in a toaster instead of a pan.\n\n### What’s Actually Happening?\nBread is made of **carbohydrates** (sugars and starches) and **proteins**. These are like two groups of people who don’t usually hang out. But when you apply heat (like in a toaster), they get excited and start dancing together.\n\n1.  **The Heat:** The toaster coils get super hot.\n2.  **The Meeting:** The sugars in the bread meet the amino acids (the building blocks of proteins).\n3.  **The Reaction:** They bond together in a complex chain of reactions. This is the **Maillard reaction**.\n4.  **The Result:** This reaction creates hundreds of new flavor and smell molecules. Some smell nutty, some smell sweet, and some smell like crusty bread.\n\n### Why Does It Smell *Different*?\nBefore toasting, bread smells like yeast, flour, and a little bit of sweetness. That’s because the sugars and proteins are still separate.\n\nAfter toasting, the Maillard reaction has created **brand-new molecules** that didn’t exist before. Your nose detects these new molecules, so the smell changes from \"raw dough\" to \"toasted bread.\"\n\n### Bonus: What If You Burn It?\nIf you leave the bread in too long, the temperature gets so high that the sugars start to break down completely. This is called **caramelization** (if it’s just sugars) or even **carbonization** (if it’s really burnt). That’s when you get that bitter, smoky smell instead of the nice toasted smell.\n\nSo, next time you toast bread, think of it as a tiny, delicious chemical party happening in your toaster! 🍞✨",
+      "words": 361,
+      "first": 117,
+      "ms": 3160,
+      "timings": [
+        {
+          "loadMs": 0,
+          "context": 65536,
+          "depth": 0,
+          "firstMs": 117,
+          "stop": "stop",
+          "input": 63,
+          "output": 518,
+          "cached": 0,
+          "decoded": 518,
+          "decodeTime": 3042.355,
+          "tps": 170,
+          "reused": 0,
+          "prefill": 63,
+          "prefillMs": 102,
+          "decodeMs": 3042,
+          "ms": 3160
+        }
+      ]
+    },
+    {
+      "prompt": "Tell me a short story in which two divers hear a train pass underneath the sea. Give the sound a believable explanation.",
+      "route": "auto",
+      "answer": "The pressure gauge on Jax’s wrist ticked steadily at 40 meters, the depth where the world turns into a monochrome void of blue and gray. Beside him, Elara adjusted her buoyancy compensator, her eyes wide behind her mask, scanning the kelp forest that swayed like hair in a slow-motion dance.\n\n\"Check your air,\" Jax’s voice crackled over the comms, calm and steady.\n\n\"Copy that,\" Elara replied, though her breath hitched. It wasn’t the depth that was unsettling; it was the silence. The ocean here was usually alive with the clicks of shrimp and the low hum of distant currents. But today, the water felt heavy, pressurized in a way that had nothing to do with physics.\n\nThen, it happened.\n\nIt started as a low thrum, vibrating through the water so intensely that Jax could feel it in his teeth. It grew rapidly, a rhythmic *clack-clack-clack* that seemed to come from everywhere and nowhere at once. The water around them began to shimmer, distorted by a vibration so powerful it made their vision blur.\n\n\"Did you hear that?\" Elara signaled, her hands trembling.\n\nJax nodded, pointing downward. The sound was unmistakable: the chugging, metallic roar of a steam locomotive. The *whoosh* of steam, the clatter of wheels on tracks, the distant whistle of a conductor. It was loud enough to be deafening, yet it felt miles away, yet impossibly close.\n\nFor a full minute, the phantom train rumbled beneath their fins, the ground of the seabed trembling as if a massive weight were passing overhead. Then, just as suddenly as it began, the sound faded into the ambient hum of the deep.\n\nElara looked at Jax, her expression a mix of awe and terror. \"A train? Under the sea? That’s impossible.\"\n\nJax shook his head, his face serious. \"It’s not a train, Elara. It’s the ice.\"\n\nHe pointed to the surface, visible as a shimmering sheet of light above them. \"We’re diving under the continental shelf, near the edge of the glacial shelf. That sound? It’s the ice shelf calving. When a massive chunk of ice breaks off and slides into the ocean, it doesn’t just crash. It grinds. It shifts. The friction of millions of tons of ice moving over the seabed creates a low-frequency rumble that travels through the water column. The 'clack-clack' is the ice cracking and settling. The 'whistle' is the air trapped in the ice pockets escaping as the pressure changes.\"\n\nElara stared at the dark water, the mystery replaced by a profound respect for the geology beneath them. \"So, we didn't hear a ghost train,\" she whispered.\n\n\"No,\" Jax said, checking his depth gauge again. \"We heard the earth moving.\"\n\nThey continued their dive in silence, the memory of the rumble lingering in their bones, a reminder that even in the deepest dark, the world above is still alive, shifting, and speaking.",
+      "words": 477,
+      "first": 144,
+      "ms": 4071,
+      "timings": [
+        {
+          "loadMs": 0,
+          "context": 65536,
+          "depth": 0,
+          "firstMs": 144,
+          "stop": "stop",
+          "input": 68,
+          "output": 658,
+          "cached": 0,
+          "decoded": 658,
+          "decodeTime": 3926.618,
+          "tps": 167,
+          "reused": 0,
+          "prefill": 68,
+          "prefillMs": 107,
+          "decodeMs": 3927,
+          "ms": 4071
+        }
+      ]
+    },
+    {
+      "prompt": "Describe how a bike stays upright while turning. Include a misconception and a simple demonstration.",
+      "route": "auto",
+      "answer": "When you ride a bicycle, it might seem like magic that the bike doesn’t just tip over when you lean into a turn. In reality, staying upright while turning is a delicate balance of physics, primarily involving **centripetal force** and **gyroscopic effects**, though the latter is often overstated.\n\n### The Physics: Balancing Forces\n\n1.  **Centripetal Force and Leaning:**\n    When you turn, you are changing direction, which means you are accelerating toward the center of the turn. This requires a **centripetal force**. On a bike, this force is provided by the friction between the tires and the road. However, if you stayed perfectly upright while turning, the force from the ground would push the bike sideways, causing you to fall over. To counteract this, you **lean into the turn**. By leaning, you align the resultant force (gravity pulling you down + friction pushing you inward) through the contact patch of the tires. This creates a state of equilibrium where the torque from gravity is balanced by the torque from the centrifugal effect (in the rotating frame) or simply by aligning the center of mass over the base of support.\n\n2.  **Gyroscopic Effect (The Misconception):**\n    A common misconception is that the spinning wheels act like gyroscopes, keeping the bike upright due to angular momentum. While gyroscopic effects *do* exist and help stabilize a bike at high speeds, they are **not** the primary reason a bike stays upright while turning. Experiments with counter-rotating wheels (which cancel out gyroscopic effects) show that bikes can still be ridden and turned successfully. The main stabilizing factors are actually:\n    - **Trail:** The geometric design of the front fork, which causes the front wheel to trail behind the steering axis. When the bike leans, the contact point of the tire moves behind the steering axis, creating a self-correcting torque that steers the wheel into the lean.\n    - **Rider Input:** The rider constantly makes micro-adjustments with the handlebars to keep the bike balanced.\n\n### The Misconception: \"The Gyroscope Keeps It Up\"\n\nMany people believe that the faster the wheels spin, the more stable the bike is *because* of gyroscopic precession. While this is partially true at very high speeds, it’s not the whole story. A bike can be ridden even if the wheels are not spinning (if you’re being pushed by a car, for example), and it can be ridden even if the gyroscopic effects are canceled out. The key is **steering into the lean**, not just the spin of the wheels.\n\n### Simple Demonstration: The \"Lean and Steer\" Test\n\nHere’s a simple way to understand this without needing a bike:\n\n1.  **Stand on a skateboard or a smooth floor with roller skates.**\n2.  Try to turn by just leaning your body. You’ll notice that if you lean left, your body wants to fall left. To stay upright, you must **steer** (or push) the board to the left as well.\n3.  **Try the opposite:** Lean left but steer the board to the right. You will immediately feel yourself tipping over to the left because the forces are no longer aligned.\n\n**Key Insight:** The bike stays upright not because the wheels are spinning like gyroscopes, but because the rider steers the front wheel **into the direction of the lean**. This aligns the ground reaction force with the center of mass, preventing a fall.\n\nIn summary, a bike stays upright while turning because the rider leans into the turn and steers the front wheel in the same direction, creating a balance between gravitational torque and the centripetal force from the ground. The gyroscopic effect is a secondary stabilizer, not the primary cause.",
+      "words": 595,
+      "first": 116,
+      "ms": 4847,
+      "timings": [
+        {
+          "loadMs": 0,
+          "context": 65536,
+          "depth": 0,
+          "firstMs": 116,
+          "stop": "stop",
+          "input": 61,
+          "output": 795,
+          "cached": 0,
+          "decoded": 795,
+          "decodeTime": 4730.489,
+          "tps": 168,
+          "reused": 0,
+          "prefill": 61,
+          "prefillMs": 94,
+          "decodeMs": 4730,
+          "ms": 4847
+        }
+      ]
+    },
+    {
+      "prompt": "Compare a paper map with a navigation app on a multi-day hike. Give one realistic situation where each would be the better choice.",
+      "route": "chat",
+      "answer": "When comparing a paper map to a navigation app on a multi-day hike, the core difference lies in **reliability versus information density**. A paper map is a passive, durable, and battery-free tool that provides a static overview of the terrain, while a navigation app is an active, dynamic tool that offers real-time positioning, elevation data, and route guidance but is dependent on power and signal (for initial downloads or cloud features).\n\nHere is a realistic situation where each would be the better choice:\n\n### **Paper Map: Better Choice in a Remote, High-Altitude Storm**\n**Situation:** You are hiking in a remote alpine region (e.g., the high peaks of the Sierra Nevada or the Rockies) during a sudden, severe thunderstorm. Visibility drops to near zero due to fog and driving rain, and you are at a complex, unmarked junction where multiple trails converge.\n\n**Why the paper map is better:**\n*   **No Battery Dependency:** In cold, wet conditions, a smartphone’s battery drains rapidly. A paper map requires no power.\n*   **Durability:** A waterproof map case protects the map from rain and wind, whereas a phone is fragile and can be damaged by moisture or impact.\n*   **Situational Awareness:** A paper map allows you to lay it flat on a rock or your lap and study the entire area at once without squinting at a small, rain-slicked screen. It helps you understand the broader topography (contour lines, ridges, valleys) without relying on a GPS dot that may be drifting due to signal interference from heavy cloud cover or terrain.\n*   **No Signal Interference:** While apps don’t need signal for offline maps, GPS satellites can sometimes struggle in deep valleys or under dense cloud cover during storms. A paper map works regardless of atmospheric conditions.\n\n### **Navigation App: Better Choice in a Dense, Unmarked Forest with Poor Trail Markers**\n**Situation:** You are hiking through a dense, old-growth forest in a region like the Pacific Northwest or the Black Forest in Europe. The trail is faint, overgrown, and lacks clear signage. You need to reach a specific, remote campsite that is only marked on the map with precise coordinates, and you are concerned about straying into protected wildlife zones or private land.\n\n**Why the navigation app is better:**\n*   **Real-Time Precision:** The app provides turn-by-turn or continuous directional guidance, showing you exactly where you are on the trail in real-time. This is crucial when the trail is barely visible and easy to miss.\n*   **Geofencing and Alerts:** Many apps allow you to set boundaries. You can receive an alert if you accidentally step off the designated trail into a sensitive ecological area or private property.\n*   **Elevation and Distance Data:** The app can tell you exactly how far you are from your campsite and your current elevation, helping you pace yourself and estimate arrival time. A paper map requires manual calculation and estimation.\n*   **Searchability:** If you need to find a specific water source, shelter, or emergency exit, you can search for it instantly on the app rather than scanning a large map for small symbols.\n\n### **Key Takeaway**\nThe best practice for any multi-day hike is **redundancy**. Carry both a paper map and a navigation app (with downloaded offline maps and a power bank). Use the app for precision and real-time feedback when conditions allow, and rely on the paper map as your primary, fail-safe tool when technology fails or conditions degrade.",
+      "words": 556,
+      "first": 122,
+      "ms": 4534,
+      "timings": [
+        {
+          "loadMs": 0,
+          "context": 65536,
+          "depth": 0,
+          "firstMs": 122,
+          "stop": "stop",
+          "input": 70,
+          "output": 740,
+          "cached": 0,
+          "decoded": 740,
+          "decodeTime": 4412.149,
+          "tps": 167,
+          "reused": 0,
+          "prefill": 70,
+          "prefillMs": 98,
+          "decodeMs": 4412,
+          "ms": 4534
+        }
+      ]
+    },
+    {
+      "prompt": "How does an orchestra stay in time when performers are seated far apart? Include the roles of the conductor and the principal players.",
+      "route": "auto",
+      "answer": "An orchestra stays in time despite physical separation through a combination of **visual hierarchy**, **acoustic cues**, and **shared musical intuition**. While the musicians are spread out across a stage, they are not operating independently; they are part of a tightly coordinated system.\n\nHere’s how the conductor and principal players make this possible:\n\n### 1. The Conductor: The Central Timekeeper\nThe conductor is the primary source of temporal reference. Their role goes beyond simply waving a baton; they are the orchestra’s metronome and expressive guide.\n\n- **Visual Clarity**: Conductors use precise, standardized gestures (beat patterns) to indicate tempo, meter, and dynamics. Even musicians far from the podium can see these gestures if they have a clear line of sight.\n- **Eye Contact**: Conductors make deliberate eye contact with different sections, especially during critical transitions or tempo changes. This creates a direct communication link.\n- **Pre-beat and Cueing**: Before a note is played, the conductor gives a \"pre-beat\" (a preparatory gesture) that signals the exact speed and character of the upcoming sound. This allows musicians to anticipate rather than react.\n- **Flexibility**: In complex passages, the conductor may subtly adjust the tempo to accommodate natural musical phrasing, and the orchestra follows these micro-adjustments in real time.\n\n### 2. Principal Players: The Section Leaders\nEach section (strings, woodwinds, brass, percussion) has a **principal player** (or concertmaster for strings). These individuals act as local leaders and bridges between the conductor and their section.\n\n- **Unified Bowing/Articulation**: In string sections, the concertmaster leads the bowing patterns. When the concertmaster moves their bow, the rest of the section follows instantly. This ensures that even if musicians can’t see the conductor clearly, they see their principal.\n- **Local Timekeeping**: Principal players often play with slightly more emphasis or clarity, helping to anchor the rhythm for their section. They also watch the conductor and relay timing cues to their colleagues.\n- **Section Cohesion**: Principals ensure that their section plays together as a single unit. If a musician is slightly out of sync, the principal helps correct them through visual cues or subtle physical gestures.\n\n### 3. Acoustic and Environmental Factors\n- **Proximity and Sound Projection**: Orchestras are arranged so that sections can hear each other. For example, strings are often in front, with woodwinds and brass behind them. Percussion is at the back. This layout allows musicians to hear the attack of instruments in front of them, which helps lock into the rhythm.\n- **Rehearsal and Trust**: Through extensive rehearsal, musicians develop a shared sense of pulse and phrasing. They learn to anticipate each other’s entrances and exits, reducing reliance on constant visual cues.\n- **Stage Layout**: Orchestras are often arranged in a semi-circle or fan shape around the conductor, minimizing distance and maximizing visibility. In some modern venues, electronic systems (like click tracks) are used, though this is rare in traditional classical performances.\n\n### 4. Shared Musical Intuition\n- **Phrasing and Expression**: Musicians don’t just count beats; they feel the music. They respond to the emotional contour of the piece, which helps them stay together even when tempo fluctuates.\n- **Listening**: Every musician is trained to listen actively to their neighbors. If a section is rushing or dragging, others will adjust to match them, creating a self-correcting system.\n\nIn essence, the orchestra functions like a single organism: the conductor is the brain, the principal players are the nervous system, and the musicians are the limbs, all working in harmony through sight, sound, and shared understanding.",
+      "words": 562,
+      "first": 116,
+      "ms": 4754,
+      "timings": [
+        {
+          "loadMs": 0,
+          "context": 65536,
+          "depth": 0,
+          "firstMs": 116,
+          "stop": "stop",
+          "input": 69,
+          "output": 781,
+          "cached": 0,
+          "decoded": 781,
+          "decodeTime": 4637.751,
+          "tps": 168,
+          "reused": 0,
+          "prefill": 69,
+          "prefillMs": 96,
+          "decodeMs": 4638,
+          "ms": 4754
+        }
+      ]
+    }
+  ],
+  "env": {},
+  "warm": {
+    "loadMs": 6567,
+    "context": 65536,
+    "depth": 0,
+    "firstMs": 191,
+    "stop": "stop",
+    "input": 18,
+    "output": 2,
+    "cached": 0,
+    "decoded": 2,
+    "decodeTime": 16.396,
+    "tps": 61,
+    "reused": 0,
+    "prefill": 18,
+    "prefillMs": 188,
+    "decodeMs": 16,
+    "ms": 6774
+  }
+}

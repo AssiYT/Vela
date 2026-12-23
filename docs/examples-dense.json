@@ -1,0 +1,250 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "warm": {
+    "loadMs": 6559,
+    "firstMs": 213,
+    "stop": "stop",
+    "input": 15,
+    "output": 3,
+    "cached": 0,
+    "tps": 23,
+    "reused": 0,
+    "prefill": 15,
+    "ms": 6861
+  },
+  "mtp": true,
+  "runs": {
+    "auto": {
+      "rows": [
+        {
+          "task": "Focus timer",
+          "passed": false,
+          "detail": "stop at zero",
+          "ms": 2617,
+          "calls": 1,
+          "input": 620,
+          "output": 218,
+          "tools": 4
+        },
+        {
+          "task": "Shop checkout",
+          "passed": true,
+          "detail": "8 hidden checks passed",
+          "ms": 2687,
+          "calls": 1,
+          "input": 728,
+          "output": 291,
+          "tools": 5
+        },
+        {
+          "task": "Saved links",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 2356,
+          "calls": 1,
+          "input": 672,
+          "output": 241,
+          "tools": 4
+        },
+        {
+          "task": "Contact export",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 2256,
+          "calls": 1,
+          "input": 664,
+          "output": 240,
+          "tools": 4
+        },
+        {
+          "task": "Theme migration",
+          "passed": true,
+          "detail": "30 hidden checks passed",
+          "ms": 2463,
+          "calls": 1,
+          "input": 657,
+          "output": 280,
+          "tools": 4
+        }
+      ],
+      "calls": [
+        {
+          "loadMs": 0,
+          "firstMs": 640,
+          "stop": "stop",
+          "input": 620,
+          "output": 218,
+          "cached": 0,
+          "tps": 112,
+          "reused": 0,
+          "prefill": 620,
+          "ms": 2578
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 268,
+          "stop": "stop",
+          "input": 728,
+          "output": 291,
+          "cached": 476,
+          "tps": 120,
+          "reused": 476,
+          "prefill": 252,
+          "ms": 2680
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 262,
+          "stop": "stop",
+          "input": 672,
+          "output": 241,
+          "cached": 476,
+          "tps": 115,
+          "reused": 476,
+          "prefill": 196,
+          "ms": 2343
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 232,
+          "stop": "stop",
+          "input": 664,
+          "output": 240,
+          "cached": 476,
+          "tps": 118,
+          "reused": 476,
+          "prefill": 188,
+          "ms": 2251
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 230,
+          "stop": "stop",
+          "input": 657,
+          "output": 280,
+          "cached": 476,
+          "tps": 125,
+          "reused": 476,
+          "prefill": 181,
+          "ms": 2456
+        }
+      ]
+    },
+    "deep": {
+      "rows": [
+        {
+          "task": "Focus timer",
+          "passed": false,
+          "detail": "stop at zero",
+          "ms": 2419,
+          "calls": 1,
+          "input": 639,
+          "output": 218,
+          "tools": 4
+        },
+        {
+          "task": "Shop checkout",
+          "passed": true,
+          "detail": "8 hidden checks passed",
+          "ms": 2714,
+          "calls": 1,
+          "input": 747,
+          "output": 291,
+          "tools": 5
+        },
+        {
+          "task": "Saved links",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 2338,
+          "calls": 1,
+          "input": 691,
+          "output": 241,
+          "tools": 4
+        },
+        {
+          "task": "Contact export",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 3091,
+          "calls": 1,
+          "input": 683,
+          "output": 319,
+          "tools": 4
+        },
+        {
+          "task": "Theme migration",
+          "passed": true,
+          "detail": "30 hidden checks passed",
+          "ms": 2466,
+          "calls": 1,
+          "input": 676,
+          "output": 280,
+          "tools": 4
+        }
+      ],
+      "calls": [
+        {
+          "loadMs": 0,
+          "firstMs": 471,
+          "stop": "stop",
+          "input": 639,
+          "output": 218,
+          "cached": 104,
+          "tps": 112,
+          "reused": 104,
+          "prefill": 535,
+          "ms": 2405
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 253,
+          "stop": "stop",
+          "input": 747,
+          "output": 291,
+          "cached": 495,
+          "tps": 118,
+          "reused": 495,
+          "prefill": 252,
+          "ms": 2707
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 230,
+          "stop": "stop",
+          "input": 691,
+          "output": 241,
+          "cached": 495,
+          "tps": 114,
+          "reused": 495,
+          "prefill": 196,
+          "ms": 2332
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 230,
+          "stop": "stop",
+          "input": 683,
+          "output": 319,
+          "cached": 495,
+          "tps": 111,
+          "reused": 495,
+          "prefill": 188,
+          "ms": 3086
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 233,
+          "stop": "stop",
+          "input": 676,
+          "output": 280,
+          "cached": 495,
+          "tps": 125,
+          "reused": 495,
+          "prefill": 181,
+          "ms": 2461
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {"name":"postage","labels":["Add print","Collect in store","Remove print"],"request":"00","known":"1002","reference":"6b2fb1dff6d55a0d1a2f76e8","wrong":"6b2fb1dff6d55a0d1a2f76e8"},
+  {"name":"tabs","labels":["Files","Notes","Outline"],"request":"01","known":"02","reference":"41e692f21a60094507808c2b","wrong":"41e692f21a60094507808c2b"},
+  {"name":"undo","labels":["Add heading","Add photo","Add quote","Undo"],"request":"0123","known":"231","reference":"5c07eccda706f9c6bcec013f","wrong":"5c07eccda706f9c6bcec013f"},
+  {"name":"pagination","labels":["Next","Previous"],"request":"00","known":"011","reference":"e4da8b6afe7b4d9d65a5878f","wrong":"e4da8b6afe7b4d9d65a5878f"},
+  {"name":"weekday","labels":["Next business day","Reset date"],"request":"00","known":"01","reference":"93d78fdad0e088c9e3593a9f","wrong":"93d78fdad0e088c9e3593a9f"},
+  {"name":"bookmarks","labels":["Toggle Birch","Toggle Elm","Clear list"],"request":"010","known":"102","reference":"1eb38d8f77b26f425c6e24ee","wrong":"1eb38d8f77b26f425c6e24ee"},
+  {"name":"playlist","labels":["Next track","Restart","Previous track"],"request":"012","known":"002","reference":"db7ec88432049fde62f0b77f","wrong":"db7ec88432049fde62f0b77f"},
+  {"name":"laps","labels":["Toggle relay","Finish lap","Reset laps"],"request":"011","known":"112","reference":"42732f469e6b317eb53e1280","wrong":"42732f469e6b317eb53e1280"},
+  {"name":"inbox","labels":["Unread","Read only","All messages"],"request":"01","known":"02","reference":"105563e3a415319ea9fc6162","wrong":"105563e3a415319ea9fc6162"},
+  {"name":"clock","labels":["Add time","Subtract time","Reset timer"],"request":"011","known":"02","reference":"dd9518a5c6ec6873371b7c54","wrong":"dd9518a5c6ec6873371b7c54"}
+]

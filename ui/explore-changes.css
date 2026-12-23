@@ -1,0 +1,12 @@
+.vi-explore p { overflow-wrap: anywhere; line-height: 1.5 }
+.vi-explore strong { display: block; font-size: 12px; font-weight: 500; color: var(--ink) }
+.vi-explore bdi { display: block; margin-top: 3px; white-space: pre-wrap }
+.vi-explore .vi-offer { margin-bottom: 5px }
+.vi-explore .vi-offer details { margin: 4px 9px; font-size: 11px; color: var(--muted) }
+.vi-explore .vi-offer summary { cursor: pointer; overflow-wrap: anywhere }
+.vi-explore .vi-offer summary bdi { display:inline; margin:0 }
+.vi-explore .vi-offer pre { white-space: pre-wrap; overflow-wrap: anywhere; direction: ltr; margin: 6px 0 }
+.vi-explore .vi-offer ins, .vi-explore .vi-offer del { color:var(--text); text-decoration:none }
+.vi-explore .vi-offer ins { background:rgba(38,180,118,.13) }
+.vi-explore .vi-offer del { background:rgba(226,76,94,.12) }
+.vi-explore .vi-offer button { font-weight:500; color:var(--ink) }

@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "started": "2026-12-19T11:13:00.405Z",
+  "node": "v26.14.0",
+  "engine": "llama-server.exe",
+  "engineHash": "f0a01e6b623100185c847f230c53c990480c07e4419ad042adf53628ec888a43",
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "modelBytes": 13146393504,
+  "flags": [
+    "-c",
+    "24576",
+    "-np",
+    "1",
+    "-ngl",
+    "auto",
+    "--no-webui",
+    "--no-context-shift",
+    "--jinja",
+    "--no-mmproj",
+    "--cache-ram",
+    "512",
+    "-fa",
+    "on",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "--fit-target",
+    "384",
+    "--ctx-checkpoints",
+    "12",
+    "--reasoning",
+    "off",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "3"
+  ],
+  "rounds": 3,
+  "sampler": {
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "top_k": 40,
+    "min_p": 0,
+    "repeat_penalty": 1,
+    "seed": 42,
+    "max_tokens": 256,
+    "cache_prompt": true,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "expected": [
+    {
+      "path": "app.js",
+      "find": "const durations = [25, 5, 15]",
+      "replace": "const durations = [30, 6, 20]"
+    },
+    {
+      "path": "app.js",
+      "find": "document.title = time + ' · Still'",
+      "replace": "document.title = time + ' · Focus'"
+    },
+    {
+      "path": "app.js",
+      "find": "interval = setInterval(tick, 250)",
+      "replace": "interval = setInterval(tick, 200)"
+    }
+  ],
+  "rows": [
+    {
+      "label": "code",
+      "tokenHash": "27be2a4012353a5fd4e5618f628ac3cac9a0858ee4585f35bdd8395abcc2ec91",
+      "textHash": "dc0e2b15a8b39efa57581116fcec58ab34f5d2cd8d2802b1eddbfe7949b861ea",
+      "count": 99,
+      "n_draft": 78,
+      "n_draft_accepted": 72,
+      "tps": 120.5929728751949,
+      "decodeMs": 812.651,
+      "prefillMs": 114.166,
+      "cachedTokens": 0,
+      "firstTokens": [
+        198,
+        220,
+        4667,
+        25,
+        345,
+        11
+      ]
+    },
+    {
+      "label": "prose",
+      "tokenHash": "e281127f3ecf66c0b969e68a3376a8a2366ee44376887aab626537832a82e032",
+      "textHash": "625b012ecb12834c1d5cdb2ed958b1463082daefbbf11f6e840c901bcc08b377",
+      "count": 148,
+      "n_draft": 121,
+      "n_draft_accepted": 106,
+      "tps": 117.1427683465896,
+      "decodeMs": 1254.879,
+      "prefillMs": 107.293,
+      "cachedTokens": 0,
+      "firstTokens": [
+        3984,
+        9842,
+        30422,
+        369,
+        12234,
+        383
+      ]
+    },
+    {
+      "label": "short",
+      "tokenHash": "862474fe446b1d9e4e105f2fdb48f75516e075aa8db9bdf26350c74dd7364d18",
+      "textHash": "bab588aa3b47934ba292e4e3ccc73e0858f6da45a1f43138d11e1de3047e9811",
+      "count": 4,
+      "n_draft": 3,
+      "n_draft_accepted": 1,
+      "tps": 38.48423429201837,
+      "decodeMs": 77.954,
+      "prefillMs": 101.533,
+      "cachedTokens": 0,
+      "firstTokens": [
+        25,
+        271,
+        760,
+        1118
+      ]
+    },
+    {
+      "label": "repeat",
+      "tokenHash": "78f6d7306555f881088f79de450b688b11309a4a08c4d03e784142461b544a6b",
+      "textHash": "c65c27a845b428b2d2a355a1eff32f954db8b171f3346391a393ee65670666ff",
+      "count": 112,
+      "n_draft": 87,
+      "n_draft_accepted": 81,
+      "tps": 119.26801672331001,
+      "decodeMs": 930.677,
+      "prefillMs": 556.662,
+      "cachedTokens": 0,
+      "firstTokens": [
+        198,
+        220,
+        713,
+        2702,
+        283,
+        2663
+      ]
+    },
+    {
+      "label": "reuse",
+      "tokenHash": "17470dc9bb809f8b5de09c6208731f791180736ce45f4ba7a041efb51d993281",
+      "textHash": "c4d641368012675a96eb92dc3e662be2ccd441f00cf25337e04dbde109e869f9",
+      "count": 112,
+      "n_draft": 86,
+      "n_draft_accepted": 82,
+      "tps": 121.14121573395208,
+      "decodeMs": 916.286,
+      "prefillMs": 86.198,
+      "cachedTokens": 762,
+      "firstTokens": [
+        198,
+        220,
+        1042,
+        1866,
+        283,
+        2663
+      ]
+    },
+    {
+      "label": "long",
+      "tokenHash": "730ba81d2c22e9cdac496c7bf57070a111c7ee20cfc54b71db43667bfbfd34bd",
+      "textHash": "bafc396d10a52de0db8e9a45d0d0fc19f8bcfcc126f6cb7bac0f602cbb4050ce",
+      "count": 112,
+      "n_draft": 122,
+      "n_draft_accepted": 70,
+      "tps": 84.41103153322373,
+      "decodeMs": 1314.994,
+      "prefillMs": 3824.124,
+      "cachedTokens": 0,
+      "firstTokens": [
+        198,
+        220,
+        460,
+        3470,
+        23047,
+        1148
+      ]
+    },
+    {
+      "label": "same",
+      "tokenHash": "730ba81d2c22e9cdac496c7bf57070a111c7ee20cfc54b71db43667bfbfd34bd",
+      "textHash": "bafc396d10a52de0db8e9a45d0d0fc19f8bcfcc126f6cb7bac0f602cbb4050ce",
+      "count": 112,
+      "n_draft": 122,
+      "n_draft_accepted": 70,
+      "tps": 85.17658794866385,
+      "decodeMs": 1303.175,
+      "prefillMs": 74.628,
+      "cachedTokens": 6890,
+      "firstTokens": [
+        198,
+        220,
+        460,
+        3470,
+        23047,
+        1148
+      ]
+    }
+  ],
+  "complete": true,
+  "libraryHashes": {},
+  "overrides": {
+    "VELA_SKIP_UNUSED_SAMPLER": "0",
+    "VELA_CUDA_IQ3_MIN": "5",
+    "VELA_CUDA_IQ4_MIN": "6",
+    "VELA_ADAPTIVE_MTP": "0",
+    "VELA_MTP_SKIP_TAIL": "0"
+  },
+  "loadMs": 17253.2,
+  "gpuMemoryMiB": {
+    "used": 14467,
+    "free": 1529,
+    "util": 16
+  },
+  "allocation": [],
+  "adaptive": false,
+  "serverContext": 24576,
+  "gpuLayers": null,
+  "build": null,
+  "warm": {
+    "ms": 229.73,
+    "firstMs": 177.36,
+    "outputTokens": 2
+  }
+}

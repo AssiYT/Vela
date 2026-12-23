@@ -1,0 +1,1786 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "seed": 113,
+  "suite": "all",
+  "depths": [
+    3,
+    5,
+    9
+  ],
+  "runs": [
+    {
+      "depth": 3,
+      "warm": {
+        "loadMs": 6364,
+        "firstMs": 184,
+        "stop": "stop",
+        "input": 18,
+        "output": 2,
+        "cached": 0,
+        "tps": 19,
+        "reused": 0,
+        "prefill": 18,
+        "drafted": 3,
+        "accepted": 0,
+        "prefillMs": 179,
+        "decodeMs": 54,
+        "ms": 6602
+      },
+      "rows": [
+        {
+          "task": "Help disclosure",
+          "passed": false,
+          "detail": "initial disclosure semantics",
+          "ms": 3875,
+          "calls": 1,
+          "input": 681,
+          "output": 361,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 712,
+              "stop": "stop",
+              "input": 681,
+              "output": 361,
+              "cached": 0,
+              "tps": 115,
+              "reused": 0,
+              "prefill": 681,
+              "drafted": 291,
+              "accepted": 263,
+              "prefillMs": 680,
+              "decodeMs": 3124,
+              "ms": 3835,
+              "hash": "ea45d89e29b32815a2ce3b7f0b436ed0e59d9f5473e80d045faa63d3c3905e04"
+            }
+          ]
+        },
+        {
+          "task": "Ticket picker",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 4076,
+          "calls": 1,
+          "input": 834,
+          "output": 374,
+          "tools": 6,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 676,
+              "stop": "stop",
+              "input": 834,
+              "output": 374,
+              "cached": 0,
+              "tps": 110,
+              "reused": 0,
+              "prefill": 834,
+              "drafted": 306,
+              "accepted": 271,
+              "prefillMs": 672,
+              "decodeMs": 3384,
+              "ms": 4060,
+              "hash": "91c15ce475fb36be578c632e35e93a1d12bcfce9f12c64a4dc2f3d35419a1b69"
+            }
+          ]
+        },
+        {
+          "task": "Profile bio",
+          "passed": false,
+          "detail": "blank initial value",
+          "ms": 3310,
+          "calls": 1,
+          "input": 759,
+          "output": 275,
+          "tools": 6,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 624,
+              "stop": "stop",
+              "input": 759,
+              "output": 275,
+              "cached": 0,
+              "tps": 102,
+              "reused": 0,
+              "prefill": 759,
+              "drafted": 237,
+              "accepted": 196,
+              "prefillMs": 621,
+              "decodeMs": 2675,
+              "ms": 3299,
+              "hash": "fbbc4fc75a92fee62e71850df74e05b9b889f6d2b5f420f0faf207d56dfe3c4e"
+            }
+          ]
+        },
+        {
+          "task": "Quiet mode",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 4142,
+          "calls": 1,
+          "input": 760,
+          "output": 387,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 677,
+              "stop": "stop",
+              "input": 760,
+              "output": 387,
+              "cached": 0,
+              "tps": 112,
+              "reused": 0,
+              "prefill": 760,
+              "drafted": 318,
+              "accepted": 281,
+              "prefillMs": 674,
+              "decodeMs": 3457,
+              "ms": 4134,
+              "hash": "a4c65298aeecec8c57d8e5574badb27ff08e344e47d015d8ccd851bd1eb99d01"
+            }
+          ]
+        },
+        {
+          "task": "Inline rename",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 4519,
+          "calls": 1,
+          "input": 770,
+          "output": 423,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 617,
+              "stop": "stop",
+              "input": 770,
+              "output": 423,
+              "cached": 0,
+              "tps": 108,
+              "reused": 0,
+              "prefill": 770,
+              "drafted": 357,
+              "accepted": 304,
+              "prefillMs": 614,
+              "decodeMs": 3893,
+              "ms": 4510,
+              "hash": "294d11270b07e23afd56330a5828b4d680ff7ea966c3e54e0b835d3bcfc6440b"
+            }
+          ]
+        },
+        {
+          "task": "Location suggestions",
+          "passed": true,
+          "detail": "8 hidden checks passed",
+          "ms": 3877,
+          "calls": 1,
+          "input": 753,
+          "output": 356,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 607,
+              "stop": "stop",
+              "input": 753,
+              "output": 356,
+              "cached": 0,
+              "tps": 109,
+              "reused": 0,
+              "prefill": 753,
+              "drafted": 300,
+              "accepted": 255,
+              "prefillMs": 604,
+              "decodeMs": 3260,
+              "ms": 3867,
+              "hash": "dab98ac90c0f9cb884e5e8470fda2a0d16790518ef45582131d0061fb6395c50"
+            }
+          ]
+        },
+        {
+          "task": "Focus timer",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 2352,
+          "calls": 1,
+          "input": 510,
+          "output": 218,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 428,
+              "stop": "stop",
+              "input": 510,
+              "output": 218,
+              "cached": 0,
+              "tps": 113,
+              "reused": 0,
+              "prefill": 510,
+              "drafted": 174,
+              "accepted": 159,
+              "prefillMs": 425,
+              "decodeMs": 1917,
+              "ms": 2345,
+              "hash": "813e9d6d2bc7b5dfb0039688da7ce9cfdeb245c41897c865d4785836ab116423"
+            }
+          ]
+        },
+        {
+          "task": "Shop checkout",
+          "passed": true,
+          "detail": "8 hidden checks passed",
+          "ms": 3281,
+          "calls": 1,
+          "input": 618,
+          "output": 291,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 621,
+              "stop": "stop",
+              "input": 618,
+              "output": 291,
+              "cached": 0,
+              "tps": 110,
+              "reused": 0,
+              "prefill": 618,
+              "drafted": 240,
+              "accepted": 210,
+              "prefillMs": 618,
+              "decodeMs": 2636,
+              "ms": 3257,
+              "hash": "ee6261dad8048ed3ee2be89cb62c569693e333262da95496de7aa39727f8d564"
+            }
+          ]
+        },
+        {
+          "task": "Saved links",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 2689,
+          "calls": 1,
+          "input": 562,
+          "output": 233,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 514,
+              "stop": "stop",
+              "input": 562,
+              "output": 233,
+              "cached": 0,
+              "tps": 107,
+              "reused": 0,
+              "prefill": 562,
+              "drafted": 192,
+              "accepted": 168,
+              "prefillMs": 510,
+              "decodeMs": 2169,
+              "ms": 2683,
+              "hash": "0a10266edf55ab0116083370153b05dbfd2731e2435fd00e210c42f4a6eaf12d"
+            }
+          ]
+        },
+        {
+          "task": "Contact export",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 2723,
+          "calls": 1,
+          "input": 554,
+          "output": 245,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 514,
+              "stop": "stop",
+              "input": 554,
+              "output": 245,
+              "cached": 0,
+              "tps": 111,
+              "reused": 0,
+              "prefill": 554,
+              "drafted": 198,
+              "accepted": 178,
+              "prefillMs": 511,
+              "decodeMs": 2204,
+              "ms": 2718,
+              "hash": "e5c418893645baf72d30819570ee2361490eee7e66c178e39595464876278cc9"
+            }
+          ]
+        },
+        {
+          "task": "Theme migration",
+          "passed": true,
+          "detail": "30 hidden checks passed",
+          "ms": 2849,
+          "calls": 1,
+          "input": 547,
+          "output": 268,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 512,
+              "stop": "stop",
+              "input": 547,
+              "output": 268,
+              "cached": 0,
+              "tps": 115,
+              "reused": 0,
+              "prefill": 547,
+              "drafted": 213,
+              "accepted": 196,
+              "prefillMs": 508,
+              "decodeMs": 2331,
+              "ms": 2843,
+              "hash": "9d2fc85d9e9072632f2898fccfe147bafa741401d88fafb139dd76c0e3b8692d"
+            }
+          ]
+        },
+        {
+          "task": "Studio bookings",
+          "passed": false,
+          "detail": "boundary at 63-63",
+          "ms": 2658,
+          "calls": 1,
+          "input": 563,
+          "output": 188,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 830,
+              "stop": "stop",
+              "input": 563,
+              "output": 188,
+              "cached": 0,
+              "tps": 103,
+              "reused": 0,
+              "prefill": 563,
+              "drafted": 168,
+              "accepted": 132,
+              "prefillMs": 827,
+              "decodeMs": 1821,
+              "ms": 2650,
+              "hash": "c33184a6d1d3134ca1c56556033c6c6e2d4990126cc1a3ebc28b14c92a471870"
+            }
+          ]
+        },
+        {
+          "task": "Local audience report",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 3822,
+          "calls": 1,
+          "input": 595,
+          "output": 309,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 661,
+              "stop": "stop",
+              "input": 595,
+              "output": 309,
+              "cached": 0,
+              "tps": 98,
+              "reused": 0,
+              "prefill": 595,
+              "drafted": 255,
+              "accepted": 223,
+              "prefillMs": 658,
+              "decodeMs": 3151,
+              "ms": 3812,
+              "hash": "6c70e5d7425c35430e0f1ca67a4f02b179da34f3e4525143a091504c425e85f2"
+            }
+          ]
+        },
+        {
+          "task": "Article highlights",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 4378,
+          "calls": 1,
+          "input": 544,
+          "output": 439,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 535,
+              "stop": "stop",
+              "input": 544,
+              "output": 439,
+              "cached": 0,
+              "tps": 114,
+              "reused": 0,
+              "prefill": 544,
+              "drafted": 351,
+              "accepted": 321,
+              "prefillMs": 531,
+              "decodeMs": 3835,
+              "ms": 4370,
+              "hash": "9ef076529332b52bf696a5bfbee4b89361d550bee7b76b8fbc7a3aa75e414e5d"
+            }
+          ]
+        },
+        {
+          "task": "Autosave races",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 2301,
+          "calls": 1,
+          "input": 567,
+          "output": 179,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 529,
+              "stop": "stop",
+              "input": 567,
+              "output": 179,
+              "cached": 0,
+              "tps": 101,
+              "reused": 0,
+              "prefill": 567,
+              "drafted": 159,
+              "accepted": 126,
+              "prefillMs": 525,
+              "decodeMs": 1764,
+              "ms": 2293,
+              "hash": "557640cc43b630684bb28c76c3126c45da96d57b167cdd486ff52d9b0db727ce"
+            }
+          ]
+        },
+        {
+          "task": "Playback queue",
+          "passed": false,
+          "detail": "interrupted",
+          "ms": 3905,
+          "calls": 1,
+          "input": 591,
+          "output": 345,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 701,
+              "stop": "stop",
+              "input": 591,
+              "output": 345,
+              "cached": 0,
+              "tps": 107,
+              "reused": 0,
+              "prefill": 591,
+              "drafted": 294,
+              "accepted": 247,
+              "prefillMs": 690,
+              "decodeMs": 3202,
+              "ms": 3896,
+              "hash": "9f4cc63fdf03002d4495d809bd7ad7579f6ff6756d046d0b73468acc187e67f7"
+            }
+          ]
+        },
+        {
+          "task": "Photo imports",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 3658,
+          "calls": 1,
+          "input": 561,
+          "output": 324,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 602,
+              "stop": "stop",
+              "input": 561,
+              "output": 324,
+              "cached": 0,
+              "tps": 106,
+              "reused": 0,
+              "prefill": 561,
+              "drafted": 279,
+              "accepted": 231,
+              "prefillMs": 591,
+              "decodeMs": 3049,
+              "ms": 3651,
+              "hash": "515a241d538bf94bbfcde308796aaa70bd2987ae7fb35eaf4034647bea8d286e"
+            }
+          ]
+        },
+        {
+          "task": "Parcel quotes",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 2769,
+          "calls": 1,
+          "input": 555,
+          "output": 236,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 506,
+              "stop": "stop",
+              "input": 555,
+              "output": 236,
+              "cached": 0,
+              "tps": 104,
+              "reused": 0,
+              "prefill": 555,
+              "drafted": 207,
+              "accepted": 166,
+              "prefillMs": 503,
+              "decodeMs": 2258,
+              "ms": 2764,
+              "hash": "989979d4bdd69d06d943ab11c67d12881efc2425b4fbfe1502a2c28dea030354"
+            }
+          ]
+        },
+        {
+          "task": "Queue wait times",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 3162,
+          "calls": 1,
+          "input": 571,
+          "output": 272,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 661,
+              "stop": "stop",
+              "input": 571,
+              "output": 272,
+              "cached": 0,
+              "tps": 111,
+              "reused": 0,
+              "prefill": 571,
+              "drafted": 222,
+              "accepted": 197,
+              "prefillMs": 659,
+              "decodeMs": 2444,
+              "ms": 3106,
+              "hash": "a2e7011812863b9efe78a6cd876b0c78eb63e4df59bc02486512e5b4eb18387e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "depth": 5,
+      "warm": {
+        "loadMs": 6844,
+        "firstMs": 205,
+        "stop": "stop",
+        "input": 18,
+        "output": 2,
+        "cached": 0,
+        "tps": 16,
+        "reused": 0,
+        "prefill": 18,
+        "drafted": 5,
+        "accepted": 0,
+        "prefillMs": 203,
+        "decodeMs": 62,
+        "ms": 7111
+      },
+      "rows": [
+        {
+          "task": "Help disclosure",
+          "passed": false,
+          "detail": "initial disclosure semantics",
+          "ms": 3785,
+          "calls": 1,
+          "input": 681,
+          "output": 346,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 787,
+              "stop": "stop",
+              "input": 681,
+              "output": 346,
+              "cached": 0,
+              "tps": 118,
+              "reused": 0,
+              "prefill": 681,
+              "drafted": 365,
+              "accepted": 273,
+              "prefillMs": 758,
+              "decodeMs": 2915,
+              "ms": 3703,
+              "hash": "54fabfa2ac73d65a73e998762825d6fea5ba1908ee2e027e73438fc157ed2dc4"
+            }
+          ]
+        },
+        {
+          "task": "Ticket picker",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 3747,
+          "calls": 1,
+          "input": 834,
+          "output": 377,
+          "tools": 6,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 759,
+              "stop": "stop",
+              "input": 834,
+              "output": 377,
+              "cached": 0,
+              "tps": 127,
+              "reused": 0,
+              "prefill": 834,
+              "drafted": 380,
+              "accepted": 300,
+              "prefillMs": 755,
+              "decodeMs": 2950,
+              "ms": 3710,
+              "hash": "139d6028bff02dc4ac9f53ba601601c37d871e3dcd2cb65e4d3269f7b76e7276"
+            }
+          ]
+        },
+        {
+          "task": "Profile bio",
+          "passed": false,
+          "detail": "blank initial value",
+          "ms": 3626,
+          "calls": 1,
+          "input": 759,
+          "output": 315,
+          "tools": 6,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 885,
+              "stop": "stop",
+              "input": 759,
+              "output": 315,
+              "cached": 0,
+              "tps": 117,
+              "reused": 0,
+              "prefill": 759,
+              "drafted": 320,
+              "accepted": 250,
+              "prefillMs": 881,
+              "decodeMs": 2688,
+              "ms": 3574,
+              "hash": "242fe75dee5ef271f52b0a5dda4d807421d167f1fd66108a38694f1116d42a5f"
+            }
+          ]
+        },
+        {
+          "task": "Quiet mode",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 4157,
+          "calls": 1,
+          "input": 760,
+          "output": 410,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 959,
+              "stop": "stop",
+              "input": 760,
+              "output": 410,
+              "cached": 0,
+              "tps": 128,
+              "reused": 0,
+              "prefill": 760,
+              "drafted": 430,
+              "accepted": 324,
+              "prefillMs": 955,
+              "decodeMs": 3188,
+              "ms": 4147,
+              "hash": "416913e54d6c86acc1fba307f6b0e39cfcfe0bcb66262004ea822ed84924556b"
+            }
+          ]
+        },
+        {
+          "task": "Inline rename",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 3972,
+          "calls": 1,
+          "input": 770,
+          "output": 425,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 596,
+              "stop": "stop",
+              "input": 770,
+              "output": 425,
+              "cached": 0,
+              "tps": 126,
+              "reused": 0,
+              "prefill": 770,
+              "drafted": 455,
+              "accepted": 333,
+              "prefillMs": 592,
+              "decodeMs": 3364,
+              "ms": 3960,
+              "hash": "ae4b159fdad77bca76e09f53f95e4f588e5f48cd60f85acecbfce1344ed57832"
+            }
+          ]
+        },
+        {
+          "task": "Location suggestions",
+          "passed": true,
+          "detail": "8 hidden checks passed",
+          "ms": 3654,
+          "calls": 1,
+          "input": 753,
+          "output": 386,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 665,
+              "stop": "stop",
+              "input": 753,
+              "output": 386,
+              "cached": 0,
+              "tps": 130,
+              "reused": 0,
+              "prefill": 753,
+              "drafted": 410,
+              "accepted": 303,
+              "prefillMs": 661,
+              "decodeMs": 2973,
+              "ms": 3643,
+              "hash": "be96486da0f417bb44bc6fab8e5ef5bfccaea29a93b57dd66de029248130eb9c"
+            }
+          ]
+        },
+        {
+          "task": "Focus timer",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 2063,
+          "calls": 1,
+          "input": 510,
+          "output": 218,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 512,
+              "stop": "stop",
+              "input": 510,
+              "output": 218,
+              "cached": 0,
+              "tps": 140,
+              "reused": 0,
+              "prefill": 510,
+              "drafted": 210,
+              "accepted": 175,
+              "prefillMs": 509,
+              "decodeMs": 1545,
+              "ms": 2057,
+              "hash": "813e9d6d2bc7b5dfb0039688da7ce9cfdeb245c41897c865d4785836ab116423"
+            }
+          ]
+        },
+        {
+          "task": "Shop checkout",
+          "passed": true,
+          "detail": "8 hidden checks passed",
+          "ms": 2733,
+          "calls": 1,
+          "input": 618,
+          "output": 290,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 617,
+              "stop": "stop",
+              "input": 618,
+              "output": 290,
+              "cached": 0,
+              "tps": 137,
+              "reused": 0,
+              "prefill": 618,
+              "drafted": 300,
+              "accepted": 229,
+              "prefillMs": 615,
+              "decodeMs": 2109,
+              "ms": 2726,
+              "hash": "732bffb54d0a35f30a8e4716e20e4e22a89f5ab075ed320471ba6451c1507c1a"
+            }
+          ]
+        },
+        {
+          "task": "Saved links",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 2206,
+          "calls": 1,
+          "input": 562,
+          "output": 233,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 472,
+              "stop": "stop",
+              "input": 562,
+              "output": 233,
+              "cached": 0,
+              "tps": 134,
+              "reused": 0,
+              "prefill": 562,
+              "drafted": 250,
+              "accepted": 182,
+              "prefillMs": 470,
+              "decodeMs": 1728,
+              "ms": 2201,
+              "hash": "0a10266edf55ab0116083370153b05dbfd2731e2435fd00e210c42f4a6eaf12d"
+            }
+          ]
+        },
+        {
+          "task": "Contact export",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 2383,
+          "calls": 1,
+          "input": 554,
+          "output": 245,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 467,
+              "stop": "stop",
+              "input": 554,
+              "output": 245,
+              "cached": 0,
+              "tps": 128,
+              "reused": 0,
+              "prefill": 554,
+              "drafted": 275,
+              "accepted": 189,
+              "prefillMs": 465,
+              "decodeMs": 1912,
+              "ms": 2379,
+              "hash": "e5c418893645baf72d30819570ee2361490eee7e66c178e39595464876278cc9"
+            }
+          ]
+        },
+        {
+          "task": "Theme migration",
+          "passed": true,
+          "detail": "30 hidden checks passed",
+          "ms": 2364,
+          "calls": 1,
+          "input": 547,
+          "output": 268,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 463,
+              "stop": "stop",
+              "input": 547,
+              "output": 268,
+              "cached": 0,
+              "tps": 141,
+              "reused": 0,
+              "prefill": 547,
+              "drafted": 270,
+              "accepted": 213,
+              "prefillMs": 460,
+              "decodeMs": 1895,
+              "ms": 2358,
+              "hash": "9d2fc85d9e9072632f2898fccfe147bafa741401d88fafb139dd76c0e3b8692d"
+            }
+          ]
+        },
+        {
+          "task": "Studio bookings",
+          "passed": false,
+          "detail": "boundary at 63-63",
+          "ms": 1952,
+          "calls": 1,
+          "input": 563,
+          "output": 186,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 486,
+              "stop": "stop",
+              "input": 563,
+              "output": 186,
+              "cached": 0,
+              "tps": 127,
+              "reused": 0,
+              "prefill": 563,
+              "drafted": 210,
+              "accepted": 143,
+              "prefillMs": 483,
+              "decodeMs": 1461,
+              "ms": 1947,
+              "hash": "8042870e581770e0d18a47ebfede2713813ec3a9469f564e8a76270630072e7a"
+            }
+          ]
+        },
+        {
+          "task": "Local audience report",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 2344,
+          "calls": 1,
+          "input": 595,
+          "output": 240,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 510,
+              "stop": "stop",
+              "input": 595,
+              "output": 240,
+              "cached": 0,
+              "tps": 131,
+              "reused": 0,
+              "prefill": 595,
+              "drafted": 260,
+              "accepted": 187,
+              "prefillMs": 508,
+              "decodeMs": 1828,
+              "ms": 2339,
+              "hash": "d5731e9d70bb81b92b2162407b129967cb5da3c954a03753a0589b64ef7d2aff"
+            }
+          ]
+        },
+        {
+          "task": "Article highlights",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 3461,
+          "calls": 1,
+          "input": 544,
+          "output": 392,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 481,
+              "stop": "stop",
+              "input": 544,
+              "output": 392,
+              "cached": 0,
+              "tps": 131,
+              "reused": 0,
+              "prefill": 544,
+              "drafted": 415,
+              "accepted": 308,
+              "prefillMs": 478,
+              "decodeMs": 2974,
+              "ms": 3455,
+              "hash": "a1aff637b87f0024ded36350e4fa427b1b61d53a1c7b45afa25fa57873807329"
+            }
+          ]
+        },
+        {
+          "task": "Autosave races",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 1912,
+          "calls": 1,
+          "input": 567,
+          "output": 179,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 492,
+              "stop": "stop",
+              "input": 567,
+              "output": 179,
+              "cached": 0,
+              "tps": 126,
+              "reused": 0,
+              "prefill": 567,
+              "drafted": 205,
+              "accepted": 137,
+              "prefillMs": 489,
+              "decodeMs": 1415,
+              "ms": 1907,
+              "hash": "557640cc43b630684bb28c76c3126c45da96d57b167cdd486ff52d9b0db727ce"
+            }
+          ]
+        },
+        {
+          "task": "Playback queue",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 2450,
+          "calls": 1,
+          "input": 591,
+          "output": 280,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 501,
+              "stop": "stop",
+              "input": 591,
+              "output": 280,
+              "cached": 0,
+              "tps": 144,
+              "reused": 0,
+              "prefill": 591,
+              "drafted": 280,
+              "accepted": 223,
+              "prefillMs": 499,
+              "decodeMs": 1943,
+              "ms": 2445,
+              "hash": "b26e3e91d1a94b9efa5602a3f9594b1e73bb258bf8e841c226f2d42478824c70"
+            }
+          ]
+        },
+        {
+          "task": "Photo imports",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 2907,
+          "calls": 1,
+          "input": 561,
+          "output": 325,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 470,
+              "stop": "stop",
+              "input": 561,
+              "output": 325,
+              "cached": 0,
+              "tps": 133,
+              "reused": 0,
+              "prefill": 561,
+              "drafted": 350,
+              "accepted": 254,
+              "prefillMs": 467,
+              "decodeMs": 2432,
+              "ms": 2902,
+              "hash": "882f31bb77f6148c5f86486916e25791ff7cb5b5c2dfed7cccc43c0f25dcd798"
+            }
+          ]
+        },
+        {
+          "task": "Parcel quotes",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 2431,
+          "calls": 1,
+          "input": 555,
+          "output": 236,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 465,
+              "stop": "stop",
+              "input": 555,
+              "output": 236,
+              "cached": 0,
+              "tps": 120,
+              "reused": 0,
+              "prefill": 555,
+              "drafted": 280,
+              "accepted": 179,
+              "prefillMs": 463,
+              "decodeMs": 1961,
+              "ms": 2426,
+              "hash": "ba0d9f313068e7f2234805bb964cdd3a2827f69411d054d91793cbd36701eb54"
+            }
+          ]
+        },
+        {
+          "task": "Queue wait times",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 2401,
+          "calls": 1,
+          "input": 571,
+          "output": 272,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 477,
+              "stop": "stop",
+              "input": 571,
+              "output": 272,
+              "cached": 0,
+              "tps": 141,
+              "reused": 0,
+              "prefill": 571,
+              "drafted": 275,
+              "accepted": 217,
+              "prefillMs": 475,
+              "decodeMs": 1918,
+              "ms": 2396,
+              "hash": "8b55e44070cfc7086b8916d4291bb730d7298620325ae89d5fef6d5fce23745c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "depth": 9,
+      "warm": {
+        "loadMs": 5266,
+        "firstMs": 153,
+        "stop": "stop",
+        "input": 18,
+        "output": 2,
+        "cached": 0,
+        "tps": 16,
+        "reused": 0,
+        "prefill": 18,
+        "drafted": 8,
+        "accepted": 0,
+        "prefillMs": 151,
+        "decodeMs": 63,
+        "ms": 5482
+      },
+      "rows": [
+        {
+          "task": "Help disclosure",
+          "passed": false,
+          "detail": "initial disclosure semantics",
+          "ms": 3177,
+          "calls": 1,
+          "input": 681,
+          "output": 333,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 602,
+              "stop": "stop",
+              "input": 681,
+              "output": 333,
+              "cached": 0,
+              "tps": 129,
+              "reused": 0,
+              "prefill": 681,
+              "drafted": 522,
+              "accepted": 274,
+              "prefillMs": 573,
+              "decodeMs": 2567,
+              "ms": 3169,
+              "hash": "713181f02f40db55a96f8c0ab3381f6ee9f401119c00be4d4f2e61baa5f12b8b"
+            }
+          ]
+        },
+        {
+          "task": "Ticket picker",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 3029,
+          "calls": 1,
+          "input": 834,
+          "output": 374,
+          "tools": 6,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 619,
+              "stop": "stop",
+              "input": 834,
+              "output": 374,
+              "cached": 0,
+              "tps": 155,
+              "reused": 0,
+              "prefill": 834,
+              "drafted": 486,
+              "accepted": 319,
+              "prefillMs": 616,
+              "decodeMs": 2399,
+              "ms": 3019,
+              "hash": "91c15ce475fb36be578c632e35e93a1d12bcfce9f12c64a4dc2f3d35419a1b69"
+            }
+          ]
+        },
+        {
+          "task": "Profile bio",
+          "passed": false,
+          "detail": "blank initial value",
+          "ms": 2713,
+          "calls": 1,
+          "input": 759,
+          "output": 315,
+          "tools": 6,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 575,
+              "stop": "stop",
+              "input": 759,
+              "output": 315,
+              "cached": 0,
+              "tps": 147,
+              "reused": 0,
+              "prefill": 759,
+              "drafted": 432,
+              "accepted": 266,
+              "prefillMs": 572,
+              "decodeMs": 2130,
+              "ms": 2705,
+              "hash": "242fe75dee5ef271f52b0a5dda4d807421d167f1fd66108a38694f1116d42a5f"
+            }
+          ]
+        },
+        {
+          "task": "Quiet mode",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 3286,
+          "calls": 1,
+          "input": 760,
+          "output": 391,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 581,
+              "stop": "stop",
+              "input": 760,
+              "output": 391,
+              "cached": 0,
+              "tps": 145,
+              "reused": 0,
+              "prefill": 760,
+              "drafted": 549,
+              "accepted": 329,
+              "prefillMs": 578,
+              "decodeMs": 2698,
+              "ms": 3279,
+              "hash": "de15182e7a4c46ee572d9f4de7b67a6f1b46018277413ec21975bf4dc504ca8c"
+            }
+          ]
+        },
+        {
+          "task": "Inline rename",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 3589,
+          "calls": 1,
+          "input": 770,
+          "output": 425,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 574,
+              "stop": "stop",
+              "input": 770,
+              "output": 425,
+              "cached": 0,
+              "tps": 141,
+              "reused": 0,
+              "prefill": 770,
+              "drafted": 612,
+              "accepted": 356,
+              "prefillMs": 571,
+              "decodeMs": 3007,
+              "ms": 3581,
+              "hash": "40ccaefd8456d5abf47def414bff1e5bbb6ed0d04322e520157101252611c394"
+            }
+          ]
+        },
+        {
+          "task": "Location suggestions",
+          "passed": true,
+          "detail": "8 hidden checks passed",
+          "ms": 3070,
+          "calls": 1,
+          "input": 753,
+          "output": 356,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 562,
+              "stop": "stop",
+              "input": 753,
+              "output": 356,
+              "cached": 0,
+              "tps": 142,
+              "reused": 0,
+              "prefill": 753,
+              "drafted": 504,
+              "accepted": 299,
+              "prefillMs": 559,
+              "decodeMs": 2501,
+              "ms": 3063,
+              "hash": "dab98ac90c0f9cb884e5e8470fda2a0d16790518ef45582131d0061fb6395c50"
+            }
+          ]
+        },
+        {
+          "task": "Focus timer",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 2039,
+          "calls": 1,
+          "input": 510,
+          "output": 214,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 404,
+              "stop": "stop",
+              "input": 510,
+              "output": 214,
+              "cached": 0,
+              "tps": 131,
+              "reused": 0,
+              "prefill": 510,
+              "drafted": 333,
+              "accepted": 176,
+              "prefillMs": 401,
+              "decodeMs": 1632,
+              "ms": 2035,
+              "hash": "31de5862f328546d0490d531bb01d7e6dfc6c7e18071882a631f422dfd81cdf6"
+            }
+          ]
+        },
+        {
+          "task": "Shop checkout",
+          "passed": true,
+          "detail": "8 hidden checks passed",
+          "ms": 2540,
+          "calls": 1,
+          "input": 618,
+          "output": 290,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 505,
+              "stop": "stop",
+              "input": 618,
+              "output": 290,
+              "cached": 0,
+              "tps": 143,
+              "reused": 0,
+              "prefill": 618,
+              "drafted": 414,
+              "accepted": 243,
+              "prefillMs": 503,
+              "decodeMs": 2027,
+              "ms": 2532,
+              "hash": "732bffb54d0a35f30a8e4716e20e4e22a89f5ab075ed320471ba6451c1507c1a"
+            }
+          ]
+        },
+        {
+          "task": "Saved links",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 2382,
+          "calls": 1,
+          "input": 562,
+          "output": 233,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 478,
+              "stop": "stop",
+              "input": 562,
+              "output": 233,
+              "cached": 0,
+              "tps": 122,
+              "reused": 0,
+              "prefill": 562,
+              "drafted": 387,
+              "accepted": 189,
+              "prefillMs": 476,
+              "decodeMs": 1899,
+              "ms": 2377,
+              "hash": "0a10266edf55ab0116083370153b05dbfd2731e2435fd00e210c42f4a6eaf12d"
+            }
+          ]
+        },
+        {
+          "task": "Contact export",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 2603,
+          "calls": 1,
+          "input": 554,
+          "output": 245,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 471,
+              "stop": "stop",
+              "input": 554,
+              "output": 245,
+              "cached": 0,
+              "tps": 115,
+              "reused": 0,
+              "prefill": 554,
+              "drafted": 432,
+              "accepted": 196,
+              "prefillMs": 469,
+              "decodeMs": 2126,
+              "ms": 2598,
+              "hash": "e5c418893645baf72d30819570ee2361490eee7e66c178e39595464876278cc9"
+            }
+          ]
+        },
+        {
+          "task": "Theme migration",
+          "passed": true,
+          "detail": "30 hidden checks passed",
+          "ms": 2418,
+          "calls": 1,
+          "input": 547,
+          "output": 266,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 468,
+              "stop": "stop",
+              "input": 547,
+              "output": 266,
+              "cached": 0,
+              "tps": 136,
+              "reused": 0,
+              "prefill": 547,
+              "drafted": 387,
+              "accepted": 222,
+              "prefillMs": 466,
+              "decodeMs": 1944,
+              "ms": 2412,
+              "hash": "e0a611f9eb4ae09e6a20e4f1021a1475dc600ed6f702c364dbe717ee1fc10396"
+            }
+          ]
+        },
+        {
+          "task": "Studio bookings",
+          "passed": false,
+          "detail": "boundary at 63-63",
+          "ms": 2098,
+          "calls": 1,
+          "input": 563,
+          "output": 186,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 501,
+              "stop": "stop",
+              "input": 563,
+              "output": 186,
+              "cached": 0,
+              "tps": 116,
+              "reused": 0,
+              "prefill": 563,
+              "drafted": 324,
+              "accepted": 149,
+              "prefillMs": 499,
+              "decodeMs": 1591,
+              "ms": 2093,
+              "hash": "8042870e581770e0d18a47ebfede2713813ec3a9469f564e8a76270630072e7a"
+            }
+          ]
+        },
+        {
+          "task": "Local audience report",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 2277,
+          "calls": 1,
+          "input": 595,
+          "output": 240,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 494,
+              "stop": "stop",
+              "input": 595,
+              "output": 240,
+              "cached": 0,
+              "tps": 135,
+              "reused": 0,
+              "prefill": 595,
+              "drafted": 360,
+              "accepted": 199,
+              "prefillMs": 492,
+              "decodeMs": 1777,
+              "ms": 2271,
+              "hash": "d5731e9d70bb81b92b2162407b129967cb5da3c954a03753a0589b64ef7d2aff"
+            }
+          ]
+        },
+        {
+          "task": "Article highlights",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 3309,
+          "calls": 1,
+          "input": 544,
+          "output": 381,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 482,
+              "stop": "stop",
+              "input": 544,
+              "output": 381,
+              "cached": 0,
+              "tps": 135,
+              "reused": 0,
+              "prefill": 544,
+              "drafted": 576,
+              "accepted": 316,
+              "prefillMs": 480,
+              "decodeMs": 2821,
+              "ms": 3303,
+              "hash": "17e2ee058fc327bc5291f9645e09234e32db8a73fc4139d429b72c0c874c859f"
+            }
+          ]
+        },
+        {
+          "task": "Autosave races",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 1941,
+          "calls": 1,
+          "input": 567,
+          "output": 179,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 483,
+              "stop": "stop",
+              "input": 567,
+              "output": 179,
+              "cached": 0,
+              "tps": 123,
+              "reused": 0,
+              "prefill": 567,
+              "drafted": 297,
+              "accepted": 145,
+              "prefillMs": 481,
+              "decodeMs": 1453,
+              "ms": 1936,
+              "hash": "557640cc43b630684bb28c76c3126c45da96d57b167cdd486ff52d9b0db727ce"
+            }
+          ]
+        },
+        {
+          "task": "Playback queue",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 2530,
+          "calls": 1,
+          "input": 591,
+          "output": 280,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 498,
+              "stop": "stop",
+              "input": 591,
+              "output": 280,
+              "cached": 0,
+              "tps": 138,
+              "reused": 0,
+              "prefill": 591,
+              "drafted": 414,
+              "accepted": 233,
+              "prefillMs": 496,
+              "decodeMs": 2026,
+              "ms": 2524,
+              "hash": "b26e3e91d1a94b9efa5602a3f9594b1e73bb258bf8e841c226f2d42478824c70"
+            }
+          ]
+        },
+        {
+          "task": "Photo imports",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 3123,
+          "calls": 1,
+          "input": 561,
+          "output": 325,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 481,
+              "stop": "stop",
+              "input": 561,
+              "output": 325,
+              "cached": 0,
+              "tps": 123,
+              "reused": 0,
+              "prefill": 561,
+              "drafted": 540,
+              "accepted": 264,
+              "prefillMs": 479,
+              "decodeMs": 2637,
+              "ms": 3118,
+              "hash": "882f31bb77f6148c5f86486916e25791ff7cb5b5c2dfed7cccc43c0f25dcd798"
+            }
+          ]
+        },
+        {
+          "task": "Parcel quotes",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 2643,
+          "calls": 1,
+          "input": 555,
+          "output": 236,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 480,
+              "stop": "stop",
+              "input": 555,
+              "output": 236,
+              "cached": 0,
+              "tps": 109,
+              "reused": 0,
+              "prefill": 555,
+              "drafted": 441,
+              "accepted": 186,
+              "prefillMs": 478,
+              "decodeMs": 2157,
+              "ms": 2638,
+              "hash": "989979d4bdd69d06d943ab11c67d12881efc2425b4fbfe1502a2c28dea030354"
+            }
+          ]
+        },
+        {
+          "task": "Queue wait times",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 2494,
+          "calls": 1,
+          "input": 571,
+          "output": 272,
+          "tools": 4,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 494,
+              "stop": "stop",
+              "input": 571,
+              "output": 272,
+              "cached": 0,
+              "tps": 136,
+              "reused": 0,
+              "prefill": 571,
+              "drafted": 405,
+              "accepted": 226,
+              "prefillMs": 492,
+              "decodeMs": 1994,
+              "ms": 2489,
+              "hash": "8b55e44070cfc7086b8916d4291bb730d7298620325ae89d5fef6d5fce23745c"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "env": {}
+}

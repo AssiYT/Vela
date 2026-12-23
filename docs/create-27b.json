@@ -1,0 +1,241 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "seed": 271,
+  "suite": "create",
+  "depths": [
+    5
+  ],
+  "runs": [
+    {
+      "depth": 5,
+      "warm": {
+        "loadMs": 6804,
+        "context": 40960,
+        "depth": 5,
+        "firstMs": 209,
+        "stop": "stop",
+        "input": 18,
+        "output": 2,
+        "cached": 0,
+        "decoded": 2,
+        "decodeTime": 68.738,
+        "tps": 15,
+        "reused": 0,
+        "prefill": 18,
+        "drafted": 5,
+        "accepted": 0,
+        "prefillMs": 206,
+        "decodeMs": 69,
+        "ms": 7081
+      },
+      "rows": [
+        {
+          "task": "Warehouse pick lists",
+          "passed": false,
+          "detail": "all-or-nothing orders",
+          "ms": 3832,
+          "calls": 1,
+          "input": 706,
+          "output": 448,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "firstMs": 649,
+              "stop": "stop",
+              "input": 706,
+              "output": 448,
+              "cached": 0,
+              "decoded": 448,
+              "decodeTime": 3146.214,
+              "tps": 142,
+              "reused": 0,
+              "prefill": 706,
+              "drafted": 465,
+              "accepted": 354,
+              "prefillMs": 612,
+              "decodeMs": 3146,
+              "ms": 3795,
+              "hash": "ad8f64aa4e5442a04de7525de0dd5d943120d7c725f0aa8c4c04ab7a43387f6c"
+            }
+          ]
+        },
+        {
+          "task": "Notebook outline",
+          "passed": false,
+          "detail": "append subtree at destination",
+          "ms": 4084,
+          "calls": 1,
+          "input": 714,
+          "output": 496,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "firstMs": 588,
+              "stop": "stop",
+              "input": 714,
+              "output": 496,
+              "cached": 0,
+              "decoded": 496,
+              "decodeTime": 3488.982,
+              "tps": 142,
+              "reused": 0,
+              "prefill": 714,
+              "drafted": 495,
+              "accepted": 396,
+              "prefillMs": 585,
+              "decodeMs": 3489,
+              "ms": 4077,
+              "hash": "25859834d08f2d4fedc772c02b124c4652d135fcc8e1411d2f20a247510affd2"
+            }
+          ]
+        },
+        {
+          "task": "Store credit",
+          "passed": true,
+          "detail": "8 hidden checks passed",
+          "ms": 4220,
+          "calls": 1,
+          "input": 690,
+          "output": 501,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "firstMs": 560,
+              "stop": "stop",
+              "input": 690,
+              "output": 501,
+              "cached": 0,
+              "decoded": 501,
+              "decodeTime": 3651.417,
+              "tps": 137,
+              "reused": 0,
+              "prefill": 690,
+              "drafted": 520,
+              "accepted": 396,
+              "prefillMs": 557,
+              "decodeMs": 3651,
+              "ms": 4212,
+              "hash": "c5bd07855863f497d02585cc7791102c13c6b077d1fa4d8b4eb5dad80b5e6c62"
+            }
+          ]
+        },
+        {
+          "task": "Campaign templates",
+          "passed": false,
+          "detail": "interrupted",
+          "ms": 5700,
+          "calls": 1,
+          "input": 674,
+          "output": 653,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "firstMs": 556,
+              "stop": "stop",
+              "input": 674,
+              "output": 653,
+              "cached": 0,
+              "decoded": 653,
+              "decodeTime": 5134.836,
+              "tps": 127,
+              "reused": 0,
+              "prefill": 674,
+              "drafted": 735,
+              "accepted": 505,
+              "prefillMs": 554,
+              "decodeMs": 5135,
+              "ms": 5692,
+              "hash": "52a8ab859c4d952083ffb94b61875ac66ed17827a1f4052623e74c12ad472832"
+            }
+          ]
+        },
+        {
+          "task": "Release scheduler",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 2999,
+          "calls": 1,
+          "input": 690,
+          "output": 334,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "firstMs": 539,
+              "stop": "stop",
+              "input": 690,
+              "output": 334,
+              "cached": 0,
+              "decoded": 334,
+              "decodeTime": 2451.575,
+              "tps": 136,
+              "reused": 0,
+              "prefill": 690,
+              "drafted": 350,
+              "accepted": 263,
+              "prefillMs": 536,
+              "decodeMs": 2452,
+              "ms": 2991,
+              "hash": "4477af018940eb0bec3358d4f7b69b92d3c2ae1c5af2d9480c3acef1d012d1f3"
+            }
+          ]
+        },
+        {
+          "task": "Editor batch changes",
+          "passed": false,
+          "detail": "caret across edits",
+          "ms": 4225,
+          "calls": 1,
+          "input": 702,
+          "output": 518,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "firstMs": 540,
+              "stop": "stop",
+              "input": 702,
+              "output": 518,
+              "cached": 0,
+              "decoded": 518,
+              "decodeTime": 3678.432,
+              "tps": 141,
+              "reused": 0,
+              "prefill": 702,
+              "drafted": 525,
+              "accepted": 412,
+              "prefillMs": 538,
+              "decodeMs": 3678,
+              "ms": 4219,
+              "hash": "018f587d1f64a87b941fd39efc66522c958f56c15c60e0670c94175cdcb38955"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "env": {},
+  "contextSize": 40960
+}

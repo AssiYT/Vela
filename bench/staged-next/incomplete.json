@@ -1,0 +1,16 @@
+{
+  "study": "varied",
+  "seed": 42,
+  "order": "BAAB",
+  "status": "unscored",
+  "arm": "control",
+  "turn": 16,
+  "project": "harbor",
+  "completedCandidateTurns": 22,
+  "completedControlTurns": 16,
+  "error": "cudaErrorIllegalAddress",
+  "firstReportedAt": "cudaEventRecord(m->prefill_ev, s->st)",
+  "agentSource": "d1218d61ff5aeb5e276ccd2c103bcada20d0467e11476027124c0bf66139a462",
+  "candidate": "8836623f81af244608e2e07c1f983977e203e5eb3ba210797da2ab0bcd8235b9",
+  "control": "1c990c83a95da5e6c99c2f47a50d0b582b46ec28812cb6a09a0d80d3f6132b5b"
+}

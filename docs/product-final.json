@@ -1,0 +1,335 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "tests": [
+    {
+      "prompt": "In calculateAuroraDelay, apply our saved project limit to the result. Keep the existing function name and signature.",
+      "mode": "auto",
+      "web": "auto",
+      "route": "workspace",
+      "tools": [
+        {
+          "type": "tool",
+          "id": "bb66ff7d-572a-45b7-bf8d-b80a7eafcc85",
+          "name": "Recall",
+          "status": "done",
+          "detail": "1 project memories · 1 file matches\nzz-last-module.ts"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "id": "a83bcfc9-1ee7-4a83-91c5-bcdd976e4995",
+          "detail": "zz-last-module.ts",
+          "status": "done"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "id": "665b1d58-8e93-4b80-a595-2589681dbdf6",
+          "detail": "module-0000.ts",
+          "status": "done"
+        },
+        {
+          "type": "tool",
+          "name": "Edit",
+          "id": "b508900f-0982-46b4-8f7f-b8a108b89435",
+          "detail": "zz-last-module.ts",
+          "status": "done"
+        },
+        {
+          "type": "tool",
+          "name": "Check",
+          "id": "e697608d-5f3a-44b6-9cf4-60ab615b3294",
+          "detail": "Static checks passed for 1 staged file.",
+          "status": "done"
+        }
+      ],
+      "stats": [
+        {
+          "loadMs": 7042,
+          "context": 40960,
+          "depth": 5,
+          "engine": "tuned",
+          "firstMs": 738,
+          "stop": "stop",
+          "input": 882,
+          "output": 100,
+          "cached": 0,
+          "decoded": 100,
+          "decodeTime": 610.72,
+          "tps": 162,
+          "reused": 0,
+          "prefill": 882,
+          "drafted": 100,
+          "accepted": 79,
+          "prefillMs": 735,
+          "decodeMs": 611,
+          "ms": 8391
+        }
+      ],
+      "elapsed": 8442,
+      "answer": "Applied the 47-second hard upper limit to calculateAuroraDelay while preserving the function name, signature, and unit conversion."
+    },
+    {
+      "prompt": "explain physics in 100 words",
+      "mode": "auto",
+      "web": "auto",
+      "route": "chat",
+      "tools": [],
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": 5,
+          "engine": "tuned",
+          "firstMs": 223,
+          "stop": "stop",
+          "input": 76,
+          "output": 98,
+          "cached": 0,
+          "decoded": 98,
+          "decodeTime": 1201.677,
+          "tps": 81,
+          "reused": 0,
+          "prefill": 76,
+          "drafted": 205,
+          "accepted": 56,
+          "prefillMs": 221,
+          "decodeMs": 1202,
+          "ms": 1425,
+          "words": 79,
+          "targetWords": 100
+        },
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": 5,
+          "engine": "tuned",
+          "firstMs": 284,
+          "stop": "stop",
+          "input": 251,
+          "output": 98,
+          "cached": 0,
+          "decoded": 98,
+          "decodeTime": 769.397,
+          "tps": 126,
+          "reused": 0,
+          "prefill": 251,
+          "drafted": 120,
+          "accepted": 73,
+          "prefillMs": 282,
+          "decodeMs": 769,
+          "ms": 1054,
+          "words": 100,
+          "targetWords": 100,
+          "correction": true,
+          "acceptedCorrection": true
+        }
+      ],
+      "elapsed": 2482,
+      "answer": "Physics explores the fundamental laws governing matter, energy, space, and time. It investigates how particles interact, how forces shape motion, and how the universe evolved from the Big Bang. From quantum mechanics describing subatomic behavior to general relativity explaining gravity, physics unifies diverse phenomena. It seeks universal principles, revealing connections between the incredibly small and the vast cosmos. Through mathematical models and experimental verification, physics transforms our understanding of reality, enabling technological advancements and satisfying humanity's curiosity about existence. A magnet pulls a steel paperclip across a wooden desk surface without touching it directly at all times ever again now."
+    },
+    {
+      "prompt": "Check https://nodejs.org/api/synopsis.html and tell me what the sample server does. Include a link to the page.",
+      "mode": "ask",
+      "web": "auto",
+      "route": "workspace",
+      "tools": [
+        {
+          "type": "tool",
+          "name": "Open page",
+          "id": "72016397-fef0-4bd3-b7e3-dbfc066d80f6",
+          "detail": "Usage and example | Node.js v26.15.1 Documentation\nhttps://nodejs.org/api/synopsis.html",
+          "status": "done",
+          "sources": [
+            {
+              "title": "Usage and example | Node.js v26.15.1 Documentation",
+              "url": "https://nodejs.org/api/synopsis.html",
+              "read": true
+            }
+          ]
+        }
+      ],
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": 5,
+          "engine": "tuned",
+          "firstMs": 355,
+          "stop": "stop",
+          "input": 310,
+          "output": 15,
+          "cached": 0,
+          "decoded": 15,
+          "decodeTime": 127.431,
+          "tps": 110,
+          "reused": 0,
+          "prefill": 310,
+          "drafted": 20,
+          "accepted": 10,
+          "prefillMs": 353,
+          "decodeMs": 127,
+          "ms": 482
+        },
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": 5,
+          "engine": "tuned",
+          "firstMs": 489,
+          "stop": "stop",
+          "input": 895,
+          "output": 102,
+          "cached": 324,
+          "decoded": 102,
+          "decodeTime": 712.569,
+          "tps": 142,
+          "reused": 324,
+          "prefill": 571,
+          "drafted": 120,
+          "accepted": 77,
+          "prefillMs": 487,
+          "decodeMs": 713,
+          "ms": 1202
+        }
+      ],
+      "elapsed": 1830,
+      "answer": "The sample server is a minimal HTTP server that listens on `127.0.0.1:3000` and responds to every request with a `200` status, `Content-Type: text/plain`, and the body `Hello, World!\\n`. It uses `http.createServer` and `server.listen` from the `node:http` module. See [Node.js Usage and example](https://nodejs.org/api/synopsis.html)."
+    },
+    {
+      "prompt": "React useEffect cleanup official documentation. When is cleanup called? Cite the official source.",
+      "mode": "ask",
+      "web": "on",
+      "route": "workspace",
+      "tools": [
+        {
+          "type": "tool",
+          "name": "Web search",
+          "id": "68774254-1f0c-48ac-91c1-7e1e11baa52f",
+          "detail": "React useEffect cleanup official documentation · 7 results",
+          "status": "done",
+          "sources": [
+            {
+              "url": "https://react.dev/reference/react/useEffect.md",
+              "title": "useEffect",
+              "read": false
+            },
+            {
+              "url": "https://react.dev/reference/react/useEffectEvent.md",
+              "title": "useEffectEvent",
+              "read": false
+            },
+            {
+              "url": "https://blog.logrocket.com/understanding-react-useeffect-cleanup-function/",
+              "title": "Understanding React’s useEffect cleanup function - LogRocket Blo…",
+              "read": false
+            },
+            {
+              "url": "https://stackoverflow.com/questions/72096891/useeffect-cleanup-in-react-18",
+              "title": "reactjs - useEffect cleanup in React 18 - Stack Overflow",
+              "read": false
+            },
+            {
+              "url": "https://stackoverflow.com/q/57481573",
+              "title": "javascript - React useEffect cleanup with current props - Stack …",
+              "read": false
+            },
+            {
+              "url": "https://dev.to/khriztianmoreno/react-useeffect-56g2",
+              "title": "React useEffect - DEV Community",
+              "read": false
+            },
+            {
+              "url": "https://www.dev.to/racheljoyh/a-guide-to-useeffect-cleanup-27dj",
+              "title": "A Guide to useEffect Cleanup - DEV Community",
+              "read": false
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "name": "Open page",
+          "id": "b594ee3b-5c01-4714-8e66-5d217b79702a",
+          "detail": "useEffect\nhttps://react.dev/reference/react/useEffect.md",
+          "status": "done",
+          "sources": [
+            {
+              "title": "useEffect",
+              "url": "https://react.dev/reference/react/useEffect.md",
+              "read": true
+            }
+          ]
+        }
+      ],
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": 5,
+          "engine": "tuned",
+          "firstMs": 431,
+          "stop": "stop",
+          "input": 720,
+          "output": 14,
+          "cached": 256,
+          "decoded": 14,
+          "decodeTime": 101.251,
+          "tps": 128,
+          "reused": 256,
+          "prefill": 464,
+          "drafted": 15,
+          "accepted": 10,
+          "prefillMs": 428,
+          "decodeMs": 101,
+          "ms": 532
+        },
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": 5,
+          "engine": "tuned",
+          "firstMs": 1300,
+          "stop": "stop",
+          "input": 2820,
+          "output": 157,
+          "cached": 733,
+          "decoded": 157,
+          "decodeTime": 1044.211,
+          "tps": 149,
+          "reused": 733,
+          "prefill": 2087,
+          "drafted": 175,
+          "accepted": 121,
+          "prefillMs": 1293,
+          "decodeMs": 1044,
+          "ms": 2344
+        }
+      ],
+      "elapsed": 3560,
+      "answer": "According to the official React documentation, the cleanup function returned by `useEffect` is called in the following situations:\n\n1. **Before the next effect runs:** After every commit where the dependencies have changed, React first runs the cleanup function (with the old values) and then runs the setup function (with the new values).\n2. **When the component unmounts:** React runs the cleanup function one final time after the component is removed from the DOM.\n3. **In development (Strict Mode):** React runs an extra development-only setup+cleanup cycle before the first real setup to stress-test that your cleanup logic correctly mirrors your setup logic.\n\nSource: [React useEffect documentation](https://react.dev/reference/react/useEffect.md)"
+    }
+  ],
+  "listed": 2000,
+  "targetInOrdinaryList": false,
+  "indexed": 2401,
+  "savedNotes": 1,
+  "changes": [
+    {
+      "path": "zz-last-module.ts",
+      "before": "export function calculateAuroraDelay(minutes: number) {\n  return minutes * 60\n}\n",
+      "after": "export function calculateAuroraDelay(minutes: number) {\n  return Math.min(minutes * 60, 47)\n}\n"
+    }
+  ],
+  "originalIntact": true,
+  "correctFile": true,
+  "behavior": {
+    "ok": true,
+    "detail": "5 model examples passed (2 newly passing).\ndelay.js calculateAuroraDelay(0) expected 0, got 0\ndelay.js calculateAuroraDelay(0.5) expected 30, got 30\ndelay.js calculateAuroraDelay(0.7833333333333333) expected 47, got 47\ndelay.js calculateAuroraDelay(1) expected 47, got 47\ndelay.js calculateAuroraDelay(90) expected 47, got 47"
+  },
+  "pass": true,
+  "conversation": {
+    "noTools": true,
+    "words": 100,
+    "draftKept": true
+  }
+}

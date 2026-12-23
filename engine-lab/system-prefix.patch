@@ -1,0 +1,330 @@
+diff --git a/backends/cuda/kernels/gemm_blocks.cu b/backends/cuda/kernels/gemm_blocks.cu
+index dfe26de16acd5fb722973f6d31f7718fadd1ffec..4ecd3d8c5be084a38833dacf49b04ac29a9d4f46 100644
+--- a/backends/cuda/kernels/gemm_blocks.cu
++++ b/backends/cuda/kernels/gemm_blocks.cu
+@@ -16,6 +16,7 @@
+ // at the speed of its waits, whatever its instructions).
+ #include <algorithm>
+ #include <climits>
++#include "core/interfaces/vela_prefill.h"
+ #include <cstddef>
+ #include <cstdio>
+ #include <cstdlib>
+@@ -558,9 +559,13 @@ void gemm_blocks_staged(const BlockMat& W, int K, float* y, int ldy, int rows, b
+     return gemm_q8_0_pass(W, K, y, ldy, rows, accumulate, L, -1, 0, bias);
+   if (rows > 16 && W.q8 && gemm_blocks_decode_once_takes(tuning, W, K, rows, L.scratch))
+     return gemm_blocks_decode_once(W, K, y, ldy, rows, accumulate, L, 0, bias);
+-  if (rows > 16 && W.q8)
+-    ops.q8(default_q8_config(tuning, W.dtype, W.rows, rows), W, K, y, ldy, rows, accumulate, L, -1, 0);
+-  else if (rows > 16) ops.rows(W, K, y, ldy, rows, accumulate, L);
++  if (rows > 16 && W.q8) {
++    // Match the single K accumulation chosen by a full prefill, on a restored small GDN gate.
++    const bool full = W.dtype == FLYX_DT_GGML_Q8_0 && K == 5120 && (W.rows == 48 || W.rows == 96) &&
++                      rows < 512 && !L.round_rows && rows == flyx::vela::restored_rows &&
++                      opts(L).q8_tma && gemm_q8_0_tma_supported();
++    ops.q8(default_q8_config(tuning, W.dtype, W.rows, rows), W, K, y, ldy, rows, accumulate, L, -1, full ? 1 : 0);
++  } else if (rows > 16) ops.rows(W, K, y, ldy, rows, accumulate, L);
+   else if (W.q8) gemm_blocks_round_q8(W, K, y, ldy, rows, accumulate, L);
+   else if (!ops.skinny(default_config(tuning, W.rows, rows), W, K, y, ldy, rows, accumulate, L)) unfit(W.rows, rows);
+   if (bias) add_bias(y, ldy, bias, rows, W.rows, L.st);
+diff --git a/backends/cuda/regions/layers.cpp b/backends/cuda/regions/layers.cpp
+index a4442b4ef5bd1c0ee4e46b884c55b0680d840630..f65f38513bfc52fc4956534ce2e04e66b04eba35 100644
+--- a/backends/cuda/regions/layers.cpp
++++ b/backends/cuda/regions/layers.cpp
+@@ -7,7 +7,7 @@
+ #include <cstdio>
+ 
+ #include "backends/cuda/kernels/attention_prefill.h"
+-#include "ops/vela_profile.h"
++#include "core/interfaces/vela_profile.h"
+ #include "backends/cuda/kernels/expert_groups.h"
+ #include "backends/cuda/kernels/gdn_prefill_fast.cuh"
+ #include "backends/cuda/kernels/gemm_i8_row_tma.cuh"
+diff --git a/backends/cuda/runtime/adaptive_graph.cpp b/backends/cuda/runtime/adaptive_graph.cpp
+index 7b8042201f079969cc0f735645d7fabecadba064..ae0c9e1aab1265956682db9bd6812a17e533d541 100644
+--- a/backends/cuda/runtime/adaptive_graph.cpp
++++ b/backends/cuda/runtime/adaptive_graph.cpp
+@@ -2,7 +2,7 @@
+ // An adaptive round's conditional graph (adaptive_graph.h): its drafting by the plan's stop mode, the device's stop
+ // decision, and the verify branch it names, a session's PLE rows off the device read in the root.
+ #include "backends/cuda/runtime/adaptive_graph.h"
+-#include "ops/vela_profile.h"
++#include "core/interfaces/vela_profile.h"
+ 
+ #include <algorithm>
+ #include <cstddef>
+diff --git a/core/exec/generation.cpp b/core/exec/generation.cpp
+index f4d7cc24cf864bf5d57b4622e638dfca5f5df18c..f62a351263fa504587ffa555beb989722113b2b8 100644
+--- a/core/exec/generation.cpp
++++ b/core/exec/generation.cpp
+@@ -1,7 +1,7 @@
+ // Copyright 2026 The flyx Authors. SPDX-License-Identifier: Apache-2.0
+ #include <cstdio>
+ #include "core/exec/generation.h"
+-#include "ops/vela_profile.h"
++#include "core/interfaces/vela_profile.h"
+ 
+ #include <algorithm>
+ #include <cassert>
+@@ -12,6 +12,8 @@
+ #include "core/exec/fused_batch_launch.h"
+ #include "core/exec/input_prep.h"
+ #include "core/exec/vela_anchor.h"
++#include "core/exec/vela_repeated_system.h"
++#include "core/interfaces/vela_prefill.h"
+ #include "core/exec/unified_session_capacity.h"
+ #include "core/grammar/grammar.h"
+ #include "core/interfaces/options.h"
+@@ -405,6 +407,24 @@ bool Generation::admit(bool wait) {
+       }
+     }
+   }
++  // If two unrelated short requests start with the same instructions,
++  // keep that aligned state instead of the usual end-of-message state.
++  // The backend can snapshot one position inside the existing pass.
++  // Never add a second cut, move a shared boundary or assume a future hit.
++  if (vela::profile() == vela::Profile::spare && vela::shared_system() && align > FLYX_MAX_ROWS && reused == 0 &&
++      n_ < 1536 && api_->prefill_snapshot && e_->model().desc().hidden == 5120 &&
++      e_->tokenizer().n_tokens() == 248320 && req_.prefix_reuse && req_.divergence_checkpoints &&
++      !req_.prefill_only && req_.media_spans.empty() && s_->history_media().empty() && cuts_.size() == 1 &&
++      dynamic_cuts_.empty() && req_.cache_prefixes.empty() && cuts_.front() % align == 0 &&
++      req_.share_system_prefix <= 0 && !s_->disk_cache() && req_.prompt_embed_rows.empty() && !req_.has_mrope) {
++    const int at = vela::repeated_system(align, req_.system_end, prefill_limits().checkpoint_floor, cuts_.front(),
++                                         prompt, s_->history());
++    if (vela::compatible(at, n_) && n_ - at <= prefill_limits().max_snap_lag) {
++      repeat_cut_ = at;
++      cuts_.front() = at;
++      dynamic_cuts_.push_back(at);
++    }
++  }
+   // Only aligned passes can remove a cut without changing the recurrence. A local checkpoint whose
+   // backing expires within this prompt cannot serve the next request. A shared or disk snapshot can.
+   if (align > 1 && !cuts_.empty() && !s_->disk_cache()) {
+@@ -682,6 +702,9 @@ bool Generation::prefill(bool wait) {
+       in.n = end - pos_;
+       in.return_to_decode = use_unified_prefill && return_to_decode ? 1 : 0;
+       set_prev(&in);
++      const bool resumed = pos_ > 0 && pos_ == s_->restored_system() && end == n_ &&
++                           vela::compatible(pos_, n_) && result_.usage.reused_tokens == pos_;
++      const vela::RestoredPass shape(resumed ? in.n : 0);
+       prefill_rc = api_->prefill_ex(active_pf_plan, s_->seq(), &in, sample ? &g_ : nullptr);
+     } else {
+       prefill_rc =
+@@ -878,7 +901,7 @@ bool Generation::checkpoint_prompt_end() {
+   const bool crossed_interval = n_ / kAnchorTokens > result_.usage.reused_tokens / kAnchorTokens;
+   return s_->take_checkpoint(req_.prompt, n_, end_keep_,
+                              s_->disk_cache() && crossed_interval ? Session::Anchor::Prefix : Session::Anchor::None,
+-                             false, media, end_kind);
++                             false, media, end_kind, end_dynamic_ ? repeat_cut_ : 0);
+ }
+ 
+ bool Generation::finish_prefill() {
+diff --git a/core/exec/generation.h b/core/exec/generation.h
+index 6aca45bc7f3df1a18217309f1cff9a7ae36ce7cd..3720a35811630352af7084f0b3dcd0350e230798 100644
+--- a/core/exec/generation.h
++++ b/core/exec/generation.h
+@@ -345,6 +345,7 @@ class Generation {
+   CkptKind due_kind_ = CkptKind::kMessage;  // kind of the pending cut checkpoint
+   bool end_keep_ = false;          // the last pass crossed keep_, or keep_ is the prompt's end: the checkpoint after
+                                    // the first token is the kept one
++  int repeat_cut_ = 0;          // local system cut inside a single prompt pass
+   bool end_dynamic_ = false;       // the last pass crossed a dynamic divergence cut
+   bool replayed_first_ = false;    // prompt was reused whole; first token came from replay_head instead of prefill
+   int saved_prefill_chunk_ = 0;  // A positive width must be restored on completion, failure or destruction.
+diff --git a/core/exec/vela_repeated_system.h b/core/exec/vela_repeated_system.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..85a1f698ebdcfff78d5a69c50279eb13daa4c1c7
+--- /dev/null
++++ b/core/exec/vela_repeated_system.h
+@@ -0,0 +1,25 @@
++// Copyright 2026 The flyx Authors. SPDX-License-Identifier: Apache-2.0
++#pragma once
++
++#include <algorithm>
++#include <cstdint>
++#include <vector>
++
++namespace flyx::vela {
++
++// A substantial shared system message can be the only reusable part of
++// two short, independent turns. The words AFTER it need not repeat. Spend
++// the lone local checkpoint on a demonstrated miss. No extra pass.
++// A future restore still goes through the normal complete token comparison.
++inline int repeated_system(int align, int system_end, int floor, int next_cut,
++                           const std::vector<int32_t>& prompt, const std::vector<int32_t>& history) {
++  if (align <= 1 || system_end <= 0 || system_end >= next_cut || next_cut <= 0 ||
++      size_t(next_cut) >= prompt.size() || size_t(system_end) > history.size())
++    return 0;
++  const int at = system_end / align * align;
++  if (at / align < 2 || at < floor || next_cut - at < align || size_t(at) < prompt.size() - size_t(at)) return 0;
++  if (!std::equal(prompt.begin(), prompt.begin() + system_end, history.begin())) return 0;
++  return at;
++}
++
++}  // namespace flyx::vela
+diff --git a/core/interfaces/vela_prefill.h b/core/interfaces/vela_prefill.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..9c53db5ae05d0f395f87018ae3703e4481716f68
+--- /dev/null
++++ b/core/interfaces/vela_prefill.h
+@@ -0,0 +1,24 @@
++// Copyright 2026 The flyx Authors. SPDX-License-Identifier: Apache-2.0
++#pragma once
++
++namespace flyx::vela {
++
++// A saved system prefix can make a 512+ row prompt look like a short pass.
++// In the standalone binary the host launches its kernels synchronously here.
++// Carry only the logical shape across that call, never a pointer or a token.
++// No hint survives the pass, even on an exception. Decode graphs are unchanged.
++inline thread_local int restored_rows = 0;
++struct RestoredPass {
++  explicit RestoredPass(int rows) : saved(restored_rows) { restored_rows = rows; }
++  ~RestoredPass() { restored_rows = saved; }
++  RestoredPass(const RestoredPass&) = delete;
++  RestoredPass& operator=(const RestoredPass&) = delete;
++ private:
++  int saved;
++};
++
++inline bool compatible(int prefix, int count) {
++  return prefix >= 64 && prefix < 1536 && count >= 512 && count < 1536 && count - prefix >= 64;
++}
++
++}  // namespace flyx::vela
+diff --git a/ops/vela_profile.h b/core/interfaces/vela_profile.h
+similarity index 69%
+rename from ops/vela_profile.h
+rename to core/interfaces/vela_profile.h
+index f65de713ab07e3e8860e2b490935f300dc163195..6ab6b1cc0a1864c2de5d1b8baa3cdb20b745fd20 100644
+--- a/ops/vela_profile.h
++++ b/core/interfaces/vela_profile.h
+@@ -19,4 +19,13 @@ inline Profile profile() {
+   return selected;
+ }
+ 
++// Only the desktop build that requested this host-side optimization opts in.
++inline bool shared_system() {
++  static const bool enabled = [] {
++    const char* flag = std::getenv("VELA_SHARED_PREFIX");
++    return flag && std::strcmp(flag, "1") == 0;
++  }();
++  return enabled;
++}
++
+ }  // namespace flyx::vela
+diff --git a/core/session/session.cpp b/core/session/session.cpp
+index c88ca108c030de373133714ebbfdf7d402e80d8e..6d901f529488f0d8c7170676c7b18d633190e543 100644
+--- a/core/session/session.cpp
++++ b/core/session/session.cpp
+@@ -1,5 +1,6 @@
+ // Copyright 2026 The flyx Authors. SPDX-License-Identifier: Apache-2.0
+ #include "core/session/session.h"
++#include "core/interfaces/vela_prefill.h"
+ 
+ #include <algorithm>
+ 
+@@ -725,7 +726,7 @@ int Session::checkpoint_slot() const {
+ }
+ 
+ bool Session::take_checkpoint(const std::vector<int32_t>& prompt, int pos, bool keep, Anchor anchor, bool share,
+-                              const std::vector<interfaces::MediaSpan>* media, CkptKind kind) {
++                              const std::vector<interfaces::MediaSpan>* media, CkptKind kind, int repeat_cut) {
+   const auto& pm = media ? *media : media_;
+   // An empty slot, else the lowest-value evictable one; kept and system checkpoints stay.
+   const int slot = checkpoint_slot();
+@@ -765,7 +766,7 @@ bool Session::take_checkpoint(const std::vector<int32_t>& prompt, int pos, bool
+                           std::equal(c.prefix.begin(), c.prefix.end(), prompt.begin()));
+   ck_[slot] = {true, {prompt.begin(), prompt.begin() + at}, vision::slice_media_prefix(pm, size_t(at)),
+                ++ck_clock_, keep, anchor == Anchor::System, has_head, tail_from, std::min(canon_, at), in_pass,
+-               eff_kind, false};
++               eff_kind, false, repeat_cut > 0 && at == repeat_cut && in_pass};
+   if (anchor != Anchor::Staging && at > 0) ckpt_stats_->note_created(eff_kind);
+   if (in_pass)
+     for (auto& c : ck_)
+@@ -817,6 +818,9 @@ void Session::share_system_checkpoint(const SnapshotStore::Entry* restore) {
+ }
+ 
+ void Session::share_checkpoint(int slot, bool spare_only, const SnapshotStore::Entry* restore) {
++  // The repeated-system cut carries an in-process reduction hint only.
++  // Never publish it to the shared host cache or a parked session.
++  if (ck_[slot].repeat_cut) return;
+   if (!store_ || !store_->budget() || disk_cache()) return;  // disk anchors were saved during prefill
+   const auto& prefix = ck_[slot].prefix;
+   const auto& media = ck_[slot].media;
+@@ -837,7 +841,7 @@ int Session::save_to(SnapshotStore& store, std::string* why, const SnapshotStore
+   // divergence-signature checkpoint (if distinct), and the newest.
+   auto current = [&](int c) {
+     const Ckpt& k = ck_[c];
+-    return k.valid && k.tail_from < 0 && k.prefix.size() >= kSnapshotWorth &&
++    return k.valid && !k.repeat_cut && k.tail_from < 0 && k.prefix.size() >= kSnapshotWorth &&
+            vision::media_prefix_equal(k.prefix, k.media, tokens_, media_);
+   };
+   int kept = -1, divergence = -1, newest = -1;
+@@ -1005,6 +1009,8 @@ std::pair<int, int> Session::checkpoint_for(const std::vector<int32_t>& prompt,
+   for (int c = 0; c < FLYX_CHECKPOINTS; ++c) {
+     const auto& ck = ck_[c];
+     const int pos = static_cast<int>(ck.prefix.size());
++    if (ck.repeat_cut && (prompt.size() >= 1536 || !media.empty() ||
++                          !vela::compatible(pos, static_cast<int>(prompt.size())))) continue;
+     if (!ck.valid || pos <= 0 || (require_head && !ck.has_head) || pos > limit || pos < best_pos ||
+         !kept_state_serves(ck.in_pass, size_t(pos), prompt.size()) ||
+         !tail_serves(ck.tail_from, pos, prompt.size(), fresh.last) ||
+@@ -1042,6 +1048,7 @@ void Session::park_for(const std::vector<int32_t>& prompt, std::string* why,
+ int Session::prepare(const std::vector<int32_t>& prompt, std::string* how, std::string* err,
+                      const std::vector<interfaces::MediaSpan>* media, bool allow_replay, FreshPasses fresh,
+                      bool allow_reuse, bool allow_divergence) {
++  restored_system_ = 0;
+   static const std::vector<interfaces::MediaSpan> kEmptyMedia;
+   const auto& pm = media ? *media : kEmptyMedia;
+   const auto* api = e_->api();
+@@ -1198,6 +1205,7 @@ int Session::prepare(const std::vector<int32_t>& prompt, std::string* how, std::
+   const bool from_checkpoint = best >= 0 && api->restore(seq_, best, prompt[best_pos]) == best_pos;
+   if (from_checkpoint) {
+     state_pos_ = best_pos;
++    if (ck_[best].repeat_cut) restored_system_ = best_pos;
+     ck_[best].stamp = ++ck_clock_;
+     if (!ck_[best].ever_hit) {
+       ck_[best].ever_hit = true;
+diff --git a/core/session/session.h b/core/session/session.h
+index 14c39857d1aa8eb9d55ca1eb1f131ace275b9c15..27c260c14d82a8d8da1acdfb2bebb35225738135 100644
+--- a/core/session/session.h
++++ b/core/session/session.h
+@@ -244,7 +244,8 @@ class Session {
+   // Returns true when the backend captured the checkpoint.
+   bool take_checkpoint(const std::vector<int32_t>& prompt, int pos, bool keep, Anchor anchor = Anchor::None,
+                        bool share = false, const std::vector<interfaces::MediaSpan>* media = nullptr,
+-                       CkptKind kind = CkptKind::kOther);
++                       CkptKind kind = CkptKind::kOther, int repeat_cut = 0);
++  int restored_system() const { return restored_system_; }
+   // Valid local checkpoints currently held in this session's slots as (position, kind) pairs.
+   std::vector<std::pair<int, CkptKind>> checkpoints() const;
+   // If a local checkpoint already holds prompt[0, pos) (and a prompt-end pre-head vector when `require_head`),
+@@ -351,6 +352,7 @@ class Session {
+   std::vector<int32_t> tokens_;   // every token this session's state has seen or emitted
+   std::vector<interfaces::MediaSpan> media_;  // media spans within tokens_
+   int state_pos_ = 0;             // tokens processed into the device state
++  int restored_system_ = 0;  // position of the local repeated-system snapshot just restored
+   int prompt_len_ = 0;            // prompt tokens at the front of tokens_ (excludes decoded reply tokens)
+   std::vector<int32_t> prev_checkpoints_;  // explicit message boundaries of the previous prompt
+   int32_t prev_system_end_ = 0;
+@@ -390,6 +392,7 @@ class Session {
+     bool in_pass = false;         // kept inside a longer prefill pass, its rows past it that pass's (kept_state_serves)
+     CkptKind kind = CkptKind::kOther;
+     bool ever_hit = false;        // true once this slot has served at least one restore
++    bool repeat_cut = false;  // paired with the large-pass gate reduction in this session only
+   } ck_[FLYX_CHECKPOINTS];
+   uint64_t ck_clock_ = 0;
+ };
+diff --git a/docs/design/numerics.md b/docs/design/numerics.md
+index 21e6e4861b89faa974a283ae701f8149bcdfafbc..31989d1043f04105a1b8e39c6544074944a96407 100644
+--- a/docs/design/numerics.md
++++ b/docs/design/numerics.md
+@@ -452,6 +452,7 @@ against the reference) rather than by a kernel test.
+ | accept, prefill_done | ops/sampling/sampling.h acceptance; the reply's tokens counted for the penalties | exact | - | golden |
+ | accept_tree | ops::accept_tree (a tree's path, or a chain; relaxed rules when the request asks, a wide round's on the logits child_logits gathered; no token past the context's end: a round of more than 16 rows stops there) | exact | - | golden (tree rounds; min-p 1 = plain decoding; trees of 31 drafts, penalties and min-p 1; rounds of 32 and 64 rows at the context's end) |
+ | child_logits | each draft's logit in its parent's row (a copy), for a wide round's relaxed rules | exact | - | golden (trees of 31 drafts, min-p 1 = plain decoding) |
++| stop_route_queued | Vela queued MTP round. The previous graph has finished on the same stream. A nonzero stopped flag enables only the idle branch. Otherwise only the draft branch runs. No floating-point work. | exact | bitwise | Vela paired end-of-sequence trials and host route check |
+ | stop_decide_step, stop_decide_block | ops::stop_decide_step_ref, ops::stop_decide_block_ref (intra-round confidence stopping for step-wise drafters and parallel block drafters, as the round program's `stop_mode` says (ABI 122, the drafter's word: `interfaces::Model::stop_mode`); drafts only. `FLYX_STOP_STEP`: a step that stops verifies the checkpoint it is at: MTP, whose draft steps cost about a verify row each. `FLYX_STOP_STEP_EARLIER` (`earlier_prefix`): it verifies the prefix that pays, any checkpoint up to its own: DSpark's Markov head, whose steps cost little beside a verify row. `FLYX_STOP_BLOCK`: the block is drafted whole, then the checkpoint that pays is verified, the first of which may be 0 (none of it; its cost plain decoding's plus the block already drafted, `ConfidenceStopper::block_none_cost`)) | 1e-5 (survival); exact decision and verify bucket away from ties, in both modes; in a conditional graph the draft bodies up to the stop and the one verify body it names (split around an off-device PLE block via `StopCondHandles::tail[]` so the PLE gather overlaps pre-PLE layers in the graph root); a session whose rounds cannot stop on the device (no graphs, pageable K/V, paged layers, a capture the driver refused) runs no adaptive round: the core asks `seq_stops_on_device` (ABI 122) and launches fixed widths in its place, and a round whose capture fails as it launches runs eagerly, whole | - | test_stop_decide, qwen4exp_e2e_test (PLE stores off the GPU: stops on the device via two-stage split, drafted == plain) |
+ | softcap_rows | ops::softcap (`cap * tanh(z / cap)` on finite logits; leaves `-inf` untouched) | 2e-6 | R | test_inkling2_softcap |
+ | attn_res_mix | ops::attn_res_mix (Block Attention Residuals depth-wise mixing over RMS-normalized states in float32). Each 512-thread block handles one row and query for 1..16 rows and up to four queries in longer passes. Each state keeps its warp and lane order, using `float4` when aligned and `H % 4 == 0`. Option `attn_res_lean` (on by default; longer passes, groups of four queries) loads fewer values at a time in the same order, the same bits. | 1e-5 against float64, exact against the ordered float32 reference and across row counts | R | test_inkling2_attn_res |

@@ -1,0 +1,154 @@
+{
+  "seed": 42,
+  "profiles": [
+    {
+      "strategy": 0,
+      "passed": 28,
+      "tasks": 42,
+      "calls": 46,
+      "steps": 29088,
+      "decodeMs": 138194.63,
+      "tps": 210.49,
+      "seconds": 153.26,
+      "median": 2.88,
+      "suites": {
+        "small": {
+          "passed": 12,
+          "tasks": 13,
+          "calls": 13,
+          "steps": 5108,
+          "decodeMs": 26635.43,
+          "tps": 191.77,
+          "seconds": 30.59,
+          "median": 2.26
+        },
+        "fair": {
+          "passed": 4,
+          "tasks": 6,
+          "calls": 6,
+          "steps": 2623,
+          "decodeMs": 13085.25,
+          "tps": 200.45,
+          "seconds": 15.9,
+          "median": 2.77
+        },
+        "create": {
+          "passed": 3,
+          "tasks": 6,
+          "calls": 6,
+          "steps": 3849,
+          "decodeMs": 19850.35,
+          "tps": 193.9,
+          "seconds": 21.62,
+          "median": 3.62
+        },
+        "fresh": {
+          "passed": 2,
+          "tasks": 9,
+          "calls": 11,
+          "steps": 7640,
+          "decodeMs": 37078.34,
+          "tps": 206.05,
+          "seconds": 41.53,
+          "median": 4.4
+        },
+        "transfer": {
+          "passed": 7,
+          "tasks": 8,
+          "calls": 10,
+          "steps": 9868,
+          "decodeMs": 41545.26,
+          "tps": 237.52,
+          "seconds": 43.62,
+          "median": 2.59
+        }
+      }
+    },
+    {
+      "strategy": 1,
+      "passed": 28,
+      "tasks": 42,
+      "calls": 45,
+      "steps": 29111,
+      "decodeMs": 130837.18,
+      "tps": 222.5,
+      "seconds": 146.05,
+      "median": 2.43,
+      "suites": {
+        "small": {
+          "passed": 12,
+          "tasks": 13,
+          "calls": 13,
+          "steps": 4618,
+          "decodeMs": 21939.63,
+          "tps": 210.49,
+          "seconds": 25.85,
+          "median": 1.82
+        },
+        "fair": {
+          "passed": 4,
+          "tasks": 6,
+          "calls": 6,
+          "steps": 2339,
+          "decodeMs": 10684.14,
+          "tps": 218.92,
+          "seconds": 13.81,
+          "median": 2.34
+        },
+        "create": {
+          "passed": 3,
+          "tasks": 6,
+          "calls": 6,
+          "steps": 3847,
+          "decodeMs": 19259.25,
+          "tps": 199.75,
+          "seconds": 21,
+          "median": 3.15
+        },
+        "fresh": {
+          "passed": 2,
+          "tasks": 9,
+          "calls": 11,
+          "steps": 13662,
+          "decodeMs": 61304.38,
+          "tps": 222.86,
+          "seconds": 65.79,
+          "median": 4.67
+        },
+        "transfer": {
+          "passed": 7,
+          "tasks": 8,
+          "calls": 9,
+          "steps": 4645,
+          "decodeMs": 17649.79,
+          "tps": 263.18,
+          "seconds": 19.6,
+          "median": 2.08
+        }
+      }
+    }
+  ],
+  "gained": [
+    "Studio bookings",
+    "Help disclosure",
+    "Merge imported contacts"
+  ],
+  "lost": [
+    "Focus timer",
+    "Location suggestions",
+    "Event signup waitlist"
+  ],
+  "bothFail": [
+    "Profile bio",
+    "Warehouse pick lists",
+    "Notebook outline",
+    "Editor batch changes",
+    "Canvas drag history",
+    "Dinner split",
+    "SRT subtitle timing editor",
+    "Responsive photo gallery",
+    "Tab strip drop targets",
+    "Markdown outline editor",
+    "Weekly opening hours"
+  ]
+}

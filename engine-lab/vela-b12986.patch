@@ -1,0 +1,211 @@
+diff --git a/common/speculative.cpp b/common/speculative.cpp
+index db54aef53086e233256d48e18463d519776adb4b..683bdde5803851d2da27c9f3237f8fafc79cc257 100644
+--- a/common/speculative.cpp
++++ b/common/speculative.cpp
+@@ -13,6 +13,7 @@
+ #include <algorithm>
+ #include <cassert>
+ #include <cmath>
++#include <cstdlib>
+ #include <cstring>
+ #include <fstream>
+ #include <iomanip>
+@@ -1925,6 +1926,37 @@ public:
+ struct common_speculative_impl_draft_mtp : public common_speculative_impl {
+     common_params_speculative_draft params; // reuses the draft-model params slot (ctx_tgt/ctx_dft)
+ 
++    // Vela experiment. Estimate conditional success per top-two logit margin
++    // during this request only. Later candidates after a rejection are censored.
++    struct horizon {
++        float hits[4] = { 4.8f, 6.4f, 7.4f, 7.92f };
++        float seen[4] = { 8, 8, 8, 8 };
++        int bucket[12] = {};
++        int count = 0;
++        float survival = 1.f;
++        void start() { count = 0; survival = 1.f; }
++        bool stop(const llama_token_data_array & c) {
++            const float margin = c.size < 2 ? 0.f : c.data[0].logit - c.data[1].logit;
++            const int b = (margin > 1.f) + (margin > 3.f) + (margin > 6.f);
++            bucket[count++] = b;
++            survival *= hits[b] / seen[b];
++            // Stop before paying for another GPU step. All tokens already
++            // proposed, including a weak final one, still reach the verifier.
++            return count >= 3 && survival < 0.36f;
++        }
++        void observe(int kept) {
++            for (int i = 0; i < count && i <= kept; ++i) {
++                const int b = bucket[i];
++                if (seen[b] >= 40.f) { seen[b] *= 0.5f; hits[b] *= 0.5f; }
++                seen[b] += 1.f;
++                hits[b] += i < kept ? 1.f : 0.f;
++            }
++            start();
++        }
++    };
++    bool adaptive = false;
++    std::vector<horizon> horizons;
++
+     common_batch batch;
+ 
+     std::vector<common_sampler_ptr> smpls;
+@@ -2019,6 +2051,15 @@ struct common_speculative_impl_draft_mtp : public common_speculative_impl {
+ 
+         is_mem_shared = llama_get_ctx_other(ctx_dft) == ctx_tgt;
+         chain_heads   = n_mtp_layers > 1 && !is_mem_shared;
++        const char * flag = std::getenv("VELA_ADAPTIVE_MTP");
++        adaptive = flag && flag[0] == '1' && flag[1] == '\0' &&
++                   !is_mem_shared && !chain_heads && !this->params.probabilistic &&
++                   this->params.n_max >= 4 && this->params.n_max <= 12 && this->params.n_min <= 3 &&
++                   (int) llama_n_rs_seq(ctx_tgt) >= this->params.n_max;
++        if (adaptive) {
++            horizons.resize(n_seq);
++            SPC_INF("%s", "Vela calibrated MTP horizon enabled\n");
++        }
+ 
+         llama_set_embeddings_nextn(ctx_tgt, true, /*masked*/ is_mem_shared);
+         llama_set_embeddings_nextn(ctx_dft, true, /*masked*/ true);
+@@ -2076,6 +2117,7 @@ struct common_speculative_impl_draft_mtp : public common_speculative_impl {
+ 
+     void begin(llama_seq_id seq_id, const llama_tokens & prompt) override {
+         // reset here rather than per round, or two identical requests differ
++        if (adaptive) { horizons.at(seq_id) = horizon{}; }
+         common_sampler_reset(smpls[seq_id].get());
+ 
+         const int32_t N = (int32_t) prompt.size();
+@@ -2261,6 +2303,7 @@ struct common_speculative_impl_draft_mtp : public common_speculative_impl {
+             n_drafting++;
+             drafting[seq_id] = true;
+             // greedy drafting leaves no candidates behind, so the verifier falls back to sample-and-match
++            if (adaptive) { horizons[seq_id].start(); }
+             if (!params.probabilistic) {
+                 dp.result_q = nullptr;
+             }
+@@ -2355,7 +2398,9 @@ struct common_speculative_impl_draft_mtp : public common_speculative_impl {
+                     dp.result_q->emplace_back(cur_p->data, cur_p->data + cur_p->size);
+                 }
+ 
+-                if (params.n_max <= (int) result.size()) {
++                const bool finish_early = adaptive && (horizons[seq_id].stop(*cur_p) ||
++                    (dp.n_max > 0 && (int) result.size() >= dp.n_max));
++                if (finish_early || params.n_max <= (int) result.size()) {
+                     drafting[seq_id] = false;
+                     n_drafting--;
+                     continue;
+@@ -2408,11 +2453,12 @@ struct common_speculative_impl_draft_mtp : public common_speculative_impl {
+         }
+     }
+ 
+-    void accept(llama_seq_id seq_id, uint16_t n_accepted, bool /*is_other*/) override {
++    void accept(llama_seq_id seq_id, uint16_t n_accepted, bool is_other) override {
+         if (seq_id < 0 || seq_id >= (llama_seq_id) n_seq) {
+             return;
+         }
+ 
++        if (adaptive && !is_other) { horizons[seq_id].observe(n_accepted); }
+         const int32_t n_rows = verify_h_rows[seq_id];
+         if (n_rows <= 0) {
+             return;
+diff --git a/ggml/src/ggml-cuda/mmq-few.cu b/ggml/src/ggml-cuda/mmq-few.cu
+index 632ce4b71a873be36a3aee4632a82f005bc08883..e6bae601f2537b8da79221e2b7b49c67060cb678 100644
+--- a/ggml/src/ggml-cuda/mmq-few.cu
++++ b/ggml/src/ggml-cuda/mmq-few.cu
+@@ -6,6 +6,7 @@
+ #include "vecdotq.cuh"
+ 
+ #include <type_traits>
++#include <cstdlib>
+ 
+ // mul_mat_q_few for NVIDIA uses the int8 MMA fragment layout and cp.async, mul_mat_q_few_wmma for RDNA the WMMA layout. Not on MUSA.
+ #if !defined(GGML_USE_MUSA)
+@@ -1528,6 +1529,17 @@ static int ggml_cuda_mmq_few_min_ncols(const ggml_type type, const int cc, const
+     if (has_ids) { // after MMVQ, which is faster up to its max. batch size
+         return get_mmvq_mmid_max_batch(type, cc) + 1;
+     }
++    // Vela experiment. No arithmetic or layout checks are changed. Only adjust
++    // dispatch for dense SM120 shapes that meet all existing eligibility checks.
++    if (cc == GGML_CUDA_CC_BLACKWELL && (type == GGML_TYPE_IQ3_S || type == GGML_TYPE_IQ4_XS)) {
++        static const auto threshold = [](const char * name, int fallback) {
++            const char * s = std::getenv(name);
++            return s && s[0] >= '3' && s[0] <= '8' && s[1] == '\0' ? s[0] - '0' : fallback;
++        };
++        static const int iq3 = threshold("VELA_CUDA_IQ3_MIN", 5);
++        static const int iq4 = threshold("VELA_CUDA_IQ4_MIN", 6);
++        return type == GGML_TYPE_IQ3_S ? iq3 : iq4;
++    }
+     switch (type) { // all GPUs except DGX Spark, tuned on RTX 5090
+         case GGML_TYPE_Q3_K:   return 3;
+         case GGML_TYPE_Q5_K:   return 3;
+diff --git a/src/models/qwen35.cpp b/src/models/qwen35.cpp
+index 129f6ddc40a8a8a595de10d330247cbf07ae3c97..2933e934bbb3c0dc504099c2baadfeb477fa41d0 100644
+--- a/src/models/qwen35.cpp
++++ b/src/models/qwen35.cpp
+@@ -1,5 +1,6 @@
+ #include "models.h"
+ #include "llama-memory-recurrent.h"
++#include <cstdlib>
+ 
+ void llama_model_qwen35::load_arch_hparams(llama_model_loader & ml) {
+     ml.get_key(LLM_KV_ATTENTION_LAYERNORM_RMS_EPS,       hparams.f_norm_rms_eps);
+@@ -565,8 +566,17 @@ llama_model_qwen35::graph_mtp::graph_mtp(const llm_graph_params & params)
+ 
+     res->add_input(std::move(inp));
+ 
++    // Vela experiment. A masked MTP catch-up pass wants K/V updates only.
++    // Keep the entire attention path and suppress unused output row inputs.
++    static const bool skip_tail = [] {
++        const char * flag = std::getenv("VELA_MTP_SKIP_TAIL");
++        return flag && flag[0] == '1' && flag[1] == '\0';
++    }();
++    const bool kv_only = skip_tail && n_outputs == 0 && cparams.embeddings_nextn &&
++        cparams.embeddings_nextn_masked && !cparams.embeddings && !cparams.training &&
++        !h_nextn_dev && cparams.pooling_type == LLAMA_POOLING_TYPE_NONE;
+     ggml_tensor * inp_pos     = build_inp_pos();
+-    ggml_tensor * inp_out_ids = build_inp_out_ids();
++    ggml_tensor * inp_out_ids = kv_only ? nullptr : build_inp_out_ids();
+ 
+     auto * inp_attn = build_attn_inp_kv();
+ 
+@@ -627,6 +637,9 @@ llama_model_qwen35::graph_mtp::graph_mtp(const llm_graph_params & params)
+             nullptr, nullptr,
+             Qcur, Kcur, Vcur, nullptr, nullptr, nullptr, kq_scale, il);
+     cb(cur, "mtp_attn_pregate", il);
++    if (kv_only) {
++        return;
++    }
+ 
+     cur = ggml_mul(ctx0, cur, ggml_sigmoid(ctx0, gate));
+     cur = build_lora_mm(layer.wo, cur);
+diff --git a/tools/server/server-context.cpp b/tools/server/server-context.cpp
+index d6be6561b03df6099866945530db15653005f941..bdf0f9cd15261c43ca0586f329f132cd1b4818d5 100644
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -4910,7 +4910,16 @@ private:
+ 
+             // verify and try to accept the draft
+             {
+-                common_sampler_ptr smpl_save(common_sampler_clone(slot.smpl.get()));
++                // Vela experiment. Save a sampler only if we can restore it below.
++                // Keep the original eager path as the baseline for same-binary A/B.
++                const bool use_ckpt_tgt =
++                    ctx_tgt_seq_rm_type == COMMON_CONTEXT_SEQ_RM_TYPE_FULL ||
++                    (ctx_tgt_seq_rm_type == COMMON_CONTEXT_SEQ_RM_TYPE_RS && n_draft > llama_n_rs_seq(ctx_tgt));
++                static const bool skip_unused = [] {
++                    const char * flag = std::getenv("VELA_SKIP_UNUSED_SAMPLER");
++                    return flag && flag[0] == '1' && flag[1] == '\0';
++                }();
++                common_sampler_ptr smpl_save((use_ckpt_tgt || !skip_unused) ? common_sampler_clone(slot.smpl.get()) : nullptr);
+ 
+                 GGML_ASSERT(spec_i_batch.size() == n_draft + 1);
+                 GGML_ASSERT(slot.spec_draft_q.empty() || (slot.spec_draft_q.size() == slot.spec_draft.size()));
+@@ -4937,11 +4946,6 @@ private:
+ 
+                 const uint32_t n_rollback = slot.spec_draft.size() + 1 - accepted.size();
+ 
+-                // the recurrent snapshots are only guaranteed for batches of up to n_rs_seq + 1 tokens, so a longer draft uses its checkpoint
+-                const bool use_ckpt_tgt =
+-                    ctx_tgt_seq_rm_type == COMMON_CONTEXT_SEQ_RM_TYPE_FULL ||
+-                    (ctx_tgt_seq_rm_type == COMMON_CONTEXT_SEQ_RM_TYPE_RS && n_draft > llama_n_rs_seq(ctx_tgt));
+-
+                 // check for partial draft acceptance
+                 if (n_rollback > 0) {
+                     if (use_ckpt_tgt) {

@@ -1,0 +1,18 @@
+[
+  {
+    "strategy": 0,
+    "passed": 28,
+    "tasks": 42,
+    "tps": 210.49,
+    "median": 2.88,
+    "seconds": 153.26
+  },
+  {
+    "strategy": 1,
+    "passed": 28,
+    "tasks": 42,
+    "tps": 222.5,
+    "median": 2.43,
+    "seconds": 146.05
+  }
+]

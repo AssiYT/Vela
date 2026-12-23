@@ -1,0 +1,242 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "seed": 271,
+  "suite": "fair",
+  "depths": [
+    "adaptive"
+  ],
+  "runs": [
+    {
+      "depth": "adaptive",
+      "warm": {
+        "loadMs": 10173,
+        "context": 40960,
+        "depth": "adaptive",
+        "engine": "flyx",
+        "firstMs": 168,
+        "stop": "stop",
+        "input": 18,
+        "output": 2,
+        "cached": 0,
+        "decoded": 2,
+        "accepted": 0,
+        "drafted": 15,
+        "decodeTime": 67.01499998569489,
+        "decodeMs": 67,
+        "prefillMs": 163.94229996204376,
+        "tps": 15,
+        "ms": 10439
+      },
+      "rows": [
+        {
+          "task": "Help disclosure",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 2300,
+          "calls": 1,
+          "input": 764,
+          "output": 292,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 3,
+              "context": 40960,
+              "depth": "adaptive",
+              "engine": "flyx",
+              "firstMs": 752,
+              "stop": "stop",
+              "input": 764,
+              "output": 292,
+              "cached": 0,
+              "decoded": 292,
+              "accepted": 232,
+              "drafted": 397,
+              "decodeTime": 1482.2249999642372,
+              "decodeMs": 1482,
+              "prefillMs": 749.293799996376,
+              "tps": 196,
+              "ms": 2266,
+              "promptHash": "d919e35980bc6a9672a00728450658035fd8f7d0309a31c5f7b54222c087e21e",
+              "hash": "e51c2e60d5168206241d2a1623f3d031c7257951b0598fc6b760618799f30ceb"
+            }
+          ]
+        },
+        {
+          "task": "Ticket picker",
+          "passed": false,
+          "detail": "initial amount",
+          "ms": 2753,
+          "calls": 1,
+          "input": 917,
+          "output": 397,
+          "tools": 6,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": "adaptive",
+              "engine": "flyx",
+              "firstMs": 921,
+              "stop": "stop",
+              "input": 917,
+              "output": 397,
+              "cached": 0,
+              "decoded": 397,
+              "accepted": 329,
+              "drafted": 549,
+              "decodeTime": 1788.2295999526978,
+              "decodeMs": 1788,
+              "prefillMs": 887.2406999468803,
+              "tps": 221,
+              "ms": 2736,
+              "promptHash": "7657cc274ed44ba01d88c8f38c7ff0ca67ba46b326871d4d26bb887afd820f08",
+              "hash": "aaaa837a387685f2f17c24d864867c3265566ba0c845b3a2da42081c7c6e63fd"
+            }
+          ]
+        },
+        {
+          "task": "Profile bio",
+          "passed": false,
+          "detail": "blank initial value",
+          "ms": 3561,
+          "calls": 1,
+          "input": 842,
+          "output": 533,
+          "tools": 6,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": "adaptive",
+              "engine": "flyx",
+              "firstMs": 742,
+              "stop": "stop",
+              "input": 842,
+              "output": 533,
+              "cached": 448,
+              "decoded": 533,
+              "accepted": 420,
+              "drafted": 748,
+              "decodeTime": 2795.8165000081062,
+              "decodeMs": 2796,
+              "prefillMs": 709.6227999925613,
+              "tps": 190,
+              "ms": 3544,
+              "promptHash": "74c2ed0b2701d8719f077ff8a4ca70089980b9cdde621f86e83331e34538ef33",
+              "hash": "a7593c03bda14fb9a8c1497b91d15fff638a9c6d126b135db84970256774203f"
+            }
+          ]
+        },
+        {
+          "task": "Quiet mode",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 2781,
+          "calls": 1,
+          "input": 843,
+          "output": 427,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": "adaptive",
+              "engine": "flyx",
+              "firstMs": 697,
+              "stop": "stop",
+              "input": 843,
+              "output": 427,
+              "cached": 448,
+              "decoded": 427,
+              "accepted": 346,
+              "drafted": 574,
+              "decodeTime": 2059.9627999663353,
+              "decodeMs": 2060,
+              "prefillMs": 680.252699971199,
+              "tps": 207,
+              "ms": 2762,
+              "promptHash": "550219de28aa1a7bfcd05d7f59d4f1e46d1fa0472416ab74bc163dc6c9066903",
+              "hash": "f8484d2d6ec8129831204f4c9e6ed27f14628efae38b81cc564a5b4389d10a33"
+            }
+          ]
+        },
+        {
+          "task": "Inline rename",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 3409,
+          "calls": 1,
+          "input": 853,
+          "output": 574,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": "adaptive",
+              "engine": "flyx",
+              "firstMs": 693,
+              "stop": "stop",
+              "input": 853,
+              "output": 574,
+              "cached": 448,
+              "decoded": 574,
+              "accepted": 467,
+              "drafted": 774,
+              "decodeTime": 2701.4542999863625,
+              "decodeMs": 2701,
+              "prefillMs": 684.0217999815941,
+              "tps": 212,
+              "ms": 3400,
+              "promptHash": "aebc5f9c8b30de9ca43060feefe6304bdaf21248e77260f1e41b79055ebca7ec",
+              "hash": "657a43eefa71fb9c96ad954d44404030b5883056617b8396cd06126acc252baf"
+            }
+          ]
+        },
+        {
+          "task": "Location suggestions",
+          "passed": true,
+          "detail": "8 hidden checks passed",
+          "ms": 2267,
+          "calls": 1,
+          "input": 836,
+          "output": 306,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": "adaptive",
+              "engine": "flyx",
+              "firstMs": 903,
+              "stop": "stop",
+              "input": 836,
+              "output": 306,
+              "cached": 448,
+              "decoded": 306,
+              "accepted": 255,
+              "drafted": 388,
+              "decodeTime": 1328.5940999984741,
+              "decodeMs": 1329,
+              "prefillMs": 894.622300028801,
+              "tps": 230,
+              "ms": 2259,
+              "promptHash": "41a5651af28eac2d7a9c96c702f42584ada2519e8310c1bbb2295a0fb8660131",
+              "hash": "ef59637107d77cad27b935114075f243796caeefbd468b305e4c224c302c48a9"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "env": {},
+  "engine": "FLYX",
+  "kv": "fp8",
+  "contextSize": 40960
+}

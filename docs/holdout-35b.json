@@ -1,0 +1,222 @@
+{
+  "model": "Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+  "holdout": true,
+  "warm": {
+    "loadMs": 6568,
+    "firstMs": 201,
+    "stop": "stop",
+    "input": 15,
+    "output": 3,
+    "cached": 0,
+    "tps": 76,
+    "reused": 0,
+    "prefill": 15,
+    "ms": 6795
+  },
+  "mtp": false,
+  "examples": "0",
+  "runs": {
+    "auto": {
+      "rows": [
+        {
+          "task": "Studio bookings",
+          "passed": false,
+          "detail": "room, cancellation, reschedule and order",
+          "ms": 2254,
+          "calls": 1,
+          "input": 563,
+          "output": 334,
+          "tools": 4,
+          "examples": []
+        },
+        {
+          "task": "Local audience report",
+          "passed": false,
+          "detail": "negative offset",
+          "ms": 2687,
+          "calls": 1,
+          "input": 595,
+          "output": 439,
+          "tools": 5,
+          "examples": []
+        },
+        {
+          "task": "Article highlights",
+          "passed": false,
+          "detail": "literal case-insensitive matches",
+          "ms": 1312,
+          "calls": 2,
+          "input": 1136,
+          "output": 184,
+          "tools": 4,
+          "examples": []
+        },
+        {
+          "task": "Autosave races",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 1892,
+          "calls": 1,
+          "input": 567,
+          "output": 305,
+          "tools": 4,
+          "examples": []
+        },
+        {
+          "task": "Playback queue",
+          "passed": false,
+          "detail": "'adjusted' is read-only",
+          "ms": 2698,
+          "calls": 1,
+          "input": 591,
+          "output": 439,
+          "tools": 5,
+          "examples": []
+        },
+        {
+          "task": "Photo imports",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 2217,
+          "calls": 1,
+          "input": 561,
+          "output": 361,
+          "tools": 4,
+          "examples": []
+        },
+        {
+          "task": "Parcel quotes",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 1923,
+          "calls": 1,
+          "input": 555,
+          "output": 312,
+          "tools": 4,
+          "examples": []
+        },
+        {
+          "task": "Queue wait times",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 2024,
+          "calls": 1,
+          "input": 571,
+          "output": 326,
+          "tools": 4,
+          "examples": []
+        }
+      ],
+      "calls": [
+        {
+          "loadMs": 0,
+          "firstMs": 286,
+          "stop": "stop",
+          "input": 563,
+          "output": 334,
+          "cached": 0,
+          "tps": 172,
+          "reused": 0,
+          "prefill": 563,
+          "ms": 2227
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 131,
+          "stop": "stop",
+          "input": 595,
+          "output": 439,
+          "cached": 366,
+          "tps": 172,
+          "reused": 366,
+          "prefill": 229,
+          "ms": 2678
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 134,
+          "stop": "stop",
+          "input": 544,
+          "output": 92,
+          "cached": 366,
+          "tps": 169,
+          "reused": 366,
+          "prefill": 178,
+          "ms": 673
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 102,
+          "stop": "stop",
+          "input": 592,
+          "output": 92,
+          "cached": 540,
+          "tps": 172,
+          "reused": 540,
+          "prefill": 52,
+          "ms": 632
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 118,
+          "stop": "stop",
+          "input": 567,
+          "output": 305,
+          "cached": 366,
+          "tps": 172,
+          "reused": 366,
+          "prefill": 201,
+          "ms": 1886
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 131,
+          "stop": "stop",
+          "input": 591,
+          "output": 439,
+          "cached": 366,
+          "tps": 172,
+          "reused": 366,
+          "prefill": 225,
+          "ms": 2683
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 117,
+          "stop": "stop",
+          "input": 561,
+          "output": 361,
+          "cached": 366,
+          "tps": 172,
+          "reused": 366,
+          "prefill": 195,
+          "ms": 2211
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 114,
+          "stop": "stop",
+          "input": 555,
+          "output": 312,
+          "cached": 366,
+          "tps": 173,
+          "reused": 366,
+          "prefill": 189,
+          "ms": 1917
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 116,
+          "stop": "stop",
+          "input": 571,
+          "output": 326,
+          "cached": 366,
+          "tps": 172,
+          "reused": 366,
+          "prefill": 205,
+          "ms": 2010
+        }
+      ]
+    }
+  }
+}

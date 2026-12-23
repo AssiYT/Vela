@@ -1,0 +1,9 @@
+.vi-related ul { margin: 0; padding: 0 9px; list-style: none }
+.vi-related li { padding: 7px 0; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere }
+.vi-related li + li { border-top: 1px solid var(--line) }
+.vi-related li div { color: var(--muted); font-size: 11px; white-space: pre-wrap }
+.vi-related strong { display: block; font-weight: 500; color: var(--muted) }
+.vi-related strong[data-state="passed"] { color: var(--vs-green) }
+.vi-related strong[data-state="regression"] { color: var(--vs-red) }
+.vi-related strong[data-state="existing"] { color: var(--vs-orange) }
+.vi-related li button { width: auto; min-height: 26px; padding: 3px 7px; margin-top: 4px; background: var(--light) }

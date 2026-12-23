@@ -1,0 +1,23 @@
+.vi-tools{position:relative}
+.vi-pop{position:absolute;top:calc(100% + 6px);right:0;min-width:239px;max-width:90cqw;padding:5px;border:1px solid var(--line);border-radius:13px;background:var(--panel);box-shadow:var(--shadow);z-index:18;color:var(--ink)}
+.vs-studio .vi-pop button{display:flex;width:100%;height:auto;align-items:center;text-align:left;justify-content:flex-start;gap:10px;padding:10px;border-radius:8px;font-size:13px}
+.vi-pop small{color:var(--muted);display:block;font-size:11px;margin-top:3px}
+.vi-pop svg{color:var(--muted)}
+.vi-pop button:last-child{border-top:1px solid var(--line);margin-top:3px}
+.vi-impact{border-bottom:1px solid var(--line);background:var(--panel);padding:4px 8px}
+.vi-impact button{display:flex;align-items:center;gap:7px;min-height:32px;text-align:left;justify-content:flex-start;padding:6px 9px;width:100%;font-size:12px}
+.vi-impact p{font-size:11px;color:var(--muted);margin:3px 9px 6px}
+.vi-impact small,.vi-impact svg{color:var(--muted);flex-shrink:0}
+.vi-impact small{margin-left:auto;max-width:43%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vi-impact span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vi-impact>div{max-height:196px;overflow:auto}
+.vi-impact .vi-risk{align-items:flex-start;line-height:1.45}
+.vi-impact .vi-risk svg{margin-top:2px;color:var(--text);opacity:.7}
+.vi-impact .vi-risk span{white-space:normal;overflow-wrap:anywhere}
+.vi-impact .vi-risk small{display:block;max-width:100%;margin-top:2px;font-size:11px}
+.pins.target .vi-source{font:11px 'JetBrains Mono Variable',monospace;color:var(--accent);max-width:45%;overflow:hidden}
+.vi-version{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;padding:6px 0}
+.turnactions{flex-wrap:wrap}
+.vs-studio .vi-tools button[aria-expanded=true]{background:var(--hover)}
+@container (max-width:406px){.vs-tabs button{font-size:11.5px;padding:0 6px}.vs-tools{gap:0}.vs-head .vs-icon{width:26px}}
+@container (max-width:310px){.vs-tabs span{display:none}.vs-head .vs-icon{width:22px}.vs-tabs button{font-size:11px;padding:0 4px}}

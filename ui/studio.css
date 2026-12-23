@@ -1,0 +1,205 @@
+.vs-studio {
+  --vs-code: 'JetBrains Mono Variable', 'Cascadia Code', Consolas, monospace;
+  --vs-green: #17764a;
+  --vs-red: #b8383f;
+  --vs-purple: #7947aa;
+  --vs-blue: #1b64a4;
+  --vs-orange: #98591a;
+  --vs-tint: color-mix(in srgb, var(--ink) 3%, var(--panel));
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 0 2px 6px #00000004;
+}
+[data-theme="dark"] .vs-studio {
+  --vs-green: #76d598;
+  --vs-red: #ff9090;
+  --vs-purple: #c6a6ff;
+  --vs-blue: #93c9ff;
+  --vs-orange: #ffc687;
+}
+.vs-studio, .vs-studio * { box-sizing: border-box }
+.vs-studio svg { flex: none; stroke-width: 1.8 }
+.vs-studio button, .vs-file, .vs-studio summary {
+  color: inherit;
+  font: inherit;
+  border: 0;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color .13s, color .13s;
+}
+.vs-studio button:hover:not(:disabled), .vs-studio button[aria-pressed=true] { color: var(--ink); background: var(--hover) }
+.vs-studio button:focus-visible, .vs-studio summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px }
+.vs-studio button:disabled { opacity: .43; cursor: default }
+.vs-studio .vs-icon { width: 30px; height: 30px; color: var(--muted); flex: none }
+.vs-head, .vs-tools, .vs-tabs, .vs-bar, .vs-actions, .vs-filter { display: flex; align-items: center; flex: none }
+.vs-head { height: 50px; border-bottom: 1px solid var(--line); padding: 0 10px 0 11px; justify-content: space-between; gap: 4px }
+.vs-tabs, .vs-tools { gap: 2px; color: var(--muted) }
+.vs-tabs button { font-size: 12.5px; font-weight: 500; letter-spacing: -.012em; padding: 0 10px; height: 31px; white-space: nowrap }
+.vs-tabs span { display: inline-grid; place-items: center; font-size: 10px; font-weight: 600; border-radius: 5px; min-width: 16px; height: 16px; padding: 0 4px; background: color-mix(in srgb, var(--ink) 8%, transparent) }
+.vs-tabs i { background: currentColor; width: 5px; height: 5px; border-radius: 50% }
+.vs-pane, .vs-stage { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; overflow: hidden }
+.vs-pane[hidden] { display: none }
+.vs-stage iframe { display: block; border: 0; width: 100%; height: 100%; background: white; color-scheme: light }
+.vs-phone { justify-content: center; align-items: center; padding: 16px; background-color: var(--vs-tint); background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 12px 12px }
+.vs-phone iframe { max-width: 390px; max-height: 844px; border-radius: 21px; box-shadow: 0 0 0 1px var(--line), 0 8px 26px #0001 }
+.vs-loading, .vs-empty { margin: auto; color: var(--muted); font-size: 13px }
+.vs-empty { width: min(94%, 338px); padding: 16px; text-align: center; overflow-wrap: anywhere }
+.vs-empty > span { display: flex; margin: 0 auto 15px; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 14px; background: var(--vs-tint); border: 1px solid var(--line) }
+.vs-empty strong { font-weight: 560; font-size: 15px; color: var(--ink); letter-spacing: -.02em }
+.vs-empty p { margin: 5px 0 18px; line-height: 1.65 }
+.vs-warning { padding: 9px 14px; background: color-mix(in srgb, var(--vs-red) 8%, transparent); color: var(--vs-red); font-size: 12px; overflow-wrap: anywhere }
+.vs-studio .vs-btn { height: 32px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-size: 12px; font-weight: 520; white-space: nowrap; padding: 0 12px }
+.vs-studio .vs-solid { background: var(--ink); color: var(--panel); border-color: transparent }
+.vs-studio .vs-solid:hover:not(:disabled) { color: var(--panel); background: color-mix(in srgb, var(--ink) 86%, var(--panel)) }
+.vs-studio .vs-danger, .vs-studio .vs-danger:hover:not(:disabled) { background: #ba353b; color: white; border-color: transparent }
+
+/* Shown only for errors from the current sandboxed preview. */
+.vs-pane { position: relative }
+.vs-runtime { position: absolute; inset: auto 10px 10px; max-height: 48%; overflow: auto; padding: 6px; border-radius: 12px; background: var(--panel); border: 1px solid color-mix(in srgb, var(--vs-orange) 32%, var(--line)); box-shadow: 0 3px 18px #0002 }
+.vs-runtime > div { display: flex; align-items: center; justify-content: space-between; gap: 5px; flex-wrap: wrap }
+.vs-runtime .vs-issue { padding: 6px 8px; color: var(--vs-orange); font-size: 12px; font-weight: 560 }
+.vs-runtime .vs-issue[aria-expanded=true] svg:last-child { transform: rotate(180deg) }
+.vs-runtime .vs-btn { height: 29px; font-size: 11.5px; padding: 0 9px }
+.vs-runtime ol { list-style: none; margin: 6px 0 0; padding: 0 5px; font: 11.5px/1.6 var(--vs-code) }
+.vs-runtime li { padding: 7px 3px; border-top: 1px solid var(--line); overflow-wrap: anywhere }
+
+/* Project picker */
+.vs-bar { gap: 4px; padding: 7px 12px; border-bottom: 1px solid var(--line) }
+.vs-bar .vs-btn { margin-left: 4px; height: 29px }
+.vs-examples { flex: none; max-height: 40%; overflow-y: auto; padding: 8px; border-bottom: 1px solid var(--line); background: var(--vs-tint) }
+.vs-examples p { margin: 3px 7px 7px; color: var(--muted); font-size: 12px }
+.vs-examples .vs-example { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; width: 100%; gap: 4px 8px; padding: 10px 12px; margin: 3px 0; border-radius: 9px; background: var(--panel); text-align: left; overflow-wrap: anywhere }
+.vs-example .vs-use { display: inline-flex; gap: 4px; align-items: center; color: var(--accent); font-size: 12px; font-weight: 500; justify-self: end; grid-area: 1 / 2 / 3 / 3 }
+.vs-example code { grid-column: 1/-1 }
+.vs-examples .vs-example:hover { background: var(--hover) }
+.vs-example small { color: var(--muted) }
+.vs-example code { margin-top: 2px; font: 12px/1.6 var(--vs-code); white-space: pre-wrap; max-height: 8em; overflow-y: auto; unicode-bidi: plaintext }
+.vs-picker { position: relative; flex: 1; min-width: 0 }
+.vs-picker .vs-file { max-width: 100%; padding: 6px 7px; color: var(--ink); font-size: 12px }
+.vs-file svg { color: var(--muted) }
+.vs-file span, .vs-items span, .vs-diff summary span { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; min-width: 0; text-align: left }
+.vs-menu { position: absolute; top: calc(100% + 6px); left: -3px; z-index: 4; width: min(350px, calc(100cqw - 18px)); border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 0 8px 32px #0002; overflow: hidden }
+.vs-filter { padding: 10px 12px; color: var(--muted); border-bottom: 1px solid var(--line); gap: 9px }
+.vs-filter input { min-width: 0; flex: 1; border: 0; outline: none; background: transparent; color: var(--ink); font: inherit }
+.vs-items { max-height: min(290px, 43vh); overflow-y: auto; padding: 4px }
+.vs-items button { width: 100%; display: flex; justify-content: start; font-size: 12px; padding: 7px; gap: 8px }
+.vs-items span { flex: 1 }
+.vs-items button[aria-current=true] { background: var(--vs-tint) }
+.vs-items small { display: block; color: var(--muted); padding: 8px 10px }
+
+/* One editable text layer over an escaped syntax layer. Keep their metrics identical. */
+.vs-editor { min-height: 0; flex: 1; display: flex; overflow: hidden }
+.vs-lines, .vs-source { position: relative; overflow: hidden }
+.vs-lines { text-align: right; color: var(--muted); opacity: .7; user-select: none }
+.vs-editor pre, .vs-editor textarea, .vs-scroll, .vs-hunk {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 13px 15px;
+  white-space: pre;
+  font: 400 12px/20px var(--vs-code);
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  tab-size: 2;
+  text-align: inherit;
+  text-transform: none;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.vs-lines pre { padding-right: 7px; min-width: 38px }
+.vs-source { flex: 1; min-width: 0; color: var(--ink) }
+.vs-source pre { position: absolute; top: 0; left: 0; pointer-events: none; user-select: none; overflow: visible; width: max-content }
+.vs-source textarea { position: absolute; inset: 0; width: 100%; height: 100%; outline: none; resize: none; overflow: auto; color: inherit; caret-color: var(--ink) }
+.vs-source textarea.vs-highlight { color: transparent }
+.vs-source textarea::selection { background: rgba(96, 142, 255, .26) }
+.vs-source .hljs-comment, .vs-source .hljs-quote { color: var(--muted) }
+.vs-source :is(.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-name) { color: var(--vs-purple) }
+.vs-source :is(.hljs-attr, .hljs-attribute, .hljs-title, .hljs-built_in, .hljs-type) { color: var(--vs-blue) }
+.vs-source :is(.hljs-string, .hljs-regexp, .hljs-template-tag) { color: var(--vs-green) }
+.vs-source :is(.hljs-number, .hljs-meta, .hljs-selector-class) { color: var(--vs-orange) }
+@media (forced-colors: active) {
+  .vs-source pre { display:none }
+  .vs-source textarea.vs-highlight { color: CanvasText }
+}
+
+/* Review */
+.vs-behavior { padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 12px }
+.vs-behavior form { display: flex; align-items: center; gap: 8px }
+.vs-behavior input { flex: 1; min-width: 0; height: 32px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); color: var(--ink); padding: 0 9px; font: 12px var(--vs-code) }
+.vs-diff .vs-behavior p { padding: 8px 0 0; overflow-wrap: anywhere }
+.vs-behavior p[role="alert"] { color: var(--vs-red) }
+.vs-results { margin-top: 7px; max-height: min(355px, 42vh); overflow: auto }
+.vs-results table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 11px; color: var(--muted) }
+.vs-results :is(th,td) { text-align: left; vertical-align: middle; padding: 6px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere }
+.vs-results th { font-weight: 500; width: 40% }
+.vs-results thead th { width: 30%; position: sticky; top: 0; z-index: 1; background: var(--panel) }
+.vs-results thead th:first-child { width: 40% }
+.vs-results code { font: 11px/1.5 var(--vs-code); white-space: pre-wrap; overflow-wrap: anywhere }
+.vs-results button { width: 100%; text-align: left; justify-content: flex-start; color: inherit; height: auto; padding: 2px 3px; border-radius: 4px }
+.vs-results button code { text-decoration: underline dotted color-mix(in srgb, currentColor 50%, transparent); text-underline-offset: 3px }
+.vs-results button:hover code, .vs-results button:focus-visible code { text-decoration: underline; color: var(--vs-blue) }
+.vs-results .vs-changed { background: color-mix(in srgb, var(--vs-blue) 6%, var(--panel)); color: var(--ink) }
+.vs-results .vs-changed th { box-shadow: inset 2px 0 color-mix(in srgb, var(--vs-blue) 60%, transparent) }
+.vs-diffs { flex: 1; overflow: auto; min-height: 0; padding: 13px; overscroll-behavior: contain }
+.vs-diff { border: 1px solid var(--line); border-radius: 10px; overflow: hidden }
+.vs-diff + .vs-diff { margin-top: 12px }
+.vs-diff summary { list-style: none; display: flex; justify-content: start; padding: 5px 6px 5px 10px; border-radius: 0; background: var(--vs-tint); font-size: 12px; font-weight: 500; user-select: none }
+.vs-diff summary::-webkit-details-marker { display:none }
+.vs-diff summary span { flex: 1 }
+.vs-diff summary small { font-size: 10px; color: var(--muted) }
+.vs-diff[open] summary { border-bottom: 1px solid var(--line) }
+.vs-diff[open] summary > svg { transform: rotate(90deg) }
+.vs-diff summary b, .vs-diff summary i { color: var(--vs-green); font: 500 11px var(--vs-code) }
+.vs-diff summary i { color: var(--vs-red) }
+.vs-diff p { color: var(--muted); font-size: 12px; padding: 10px; margin: 0 }
+.vs-scroll { overflow-x: auto; font-size: 11.5px; padding: 0 }
+.vs-patch { width: max-content; min-width: 100% }
+.vs-hunk { font-size: 11px; color: var(--muted); background: var(--vs-tint); padding: 1px 12px }
+.vs-row { padding-right: 12px }
+.vs-row span { display: inline-block; user-select: none; text-align: right; font-size: 10px; opacity: .8; color: var(--muted); min-width: 32px; padding-right: 4px }
+.vs-row b { display: inline-block; text-align: center; width: 22px; user-select: none }
+.vs-add { background: color-mix(in srgb, var(--vs-green) 10%, transparent) }
+.vs-del { background: color-mix(in srgb, var(--vs-red) 10%, transparent) }
+.vs-add b { color: var(--vs-green) }
+.vs-del b { color: var(--vs-red) }
+.vs-actions { border-top: 1px solid var(--line); gap: 8px; padding: 12px 15px }
+.vs-actions > span { flex: 1; font-size: 12px; color: var(--muted) }
+.vs-studio .vs-picker-tool[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+.vs-picktip{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:92%;background:#27242fe6;color:#fff;padding:7px 13px;border-radius:20px;pointer-events:none;box-shadow:0 2px 15px #1a1b3720;font-size:12px}
+.pins.target button{color:var(--accent);max-width:100%;background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.pins.target span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@container (max-width: 460px) {
+  .vs-head { padding: 0 7px }
+  .vs-tabs button { padding: 0 7px; gap: 5px; font-size: 12px }
+  .vs-tabs svg { display: none }
+  .vs-actions { padding: 10px; gap: 6px }
+  .vs-actions .vs-btn { padding: 0 9px }
+}
+@container (max-width: 335px) {
+  .vs-head { padding: 0 4px }
+  .vs-head .vs-icon { width: 26px }
+  .vs-tabs button { padding: 0 5px }
+  .vs-tools, .vs-tabs { gap: 0 }
+  .vs-actions { flex-wrap: wrap; justify-content: end }
+  .vs-actions > span { flex-basis: 100% }
+}

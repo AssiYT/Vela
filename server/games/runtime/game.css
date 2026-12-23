@@ -1,0 +1,90 @@
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#101823;color:white;font:600 16px/1.4 system-ui,sans-serif}
+#world,#panel,.game{position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none}
+#panel{pointer-events:none}
+.game{
+  --pad:clamp(10px,2.4vmin,30px);
+  --glass:#071424d9;
+  --bright:color-mix(in srgb,var(--color),white 54%);
+  font-variant-numeric:tabular-nums
+}
+.watch{font-size:14px;padding:0 12px}
+.game [hidden],.note:empty{display:none!important}
+button,.pad{
+  pointer-events:auto;touch-action:none;background:var(--glass);color:white;
+  border:1px solid #fff4;border-radius:14px;cursor:pointer;font:inherit;
+  min-width:44px;height:44px;padding:0;display:grid;place-items:center
+}
+button{font-size:20px;box-shadow:0 4px 16px #04112430}
+button:hover{border-color:white}
+button:active{transform:translateY(2px)}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+.tools,.hud{position:absolute;top:var(--pad)}
+.tools,.actions,.moves{display:flex;align-items:center;gap:8px}
+.tools{right:var(--pad);z-index:2}
+.tools [aria-pressed=false]{text-decoration:line-through;color:#b9c3cf}
+.hud{
+  left:var(--pad);width:min(310px,100% - 104px - 2*var(--pad));padding:10px 13px;
+  border-radius:14px;border:1px solid #fff3;background:var(--glass);
+  display:grid;grid-template-columns:1fr auto;gap:6px;font-size:clamp(13px,1.9vw,16px)
+}
+.objective{overflow-wrap:anywhere}
+.stats,.meter{grid-column:1/-1}
+.stats{white-space:pre-wrap;color:#e3edf8;font-size:12px}
+.meter{background:#ffffff30;height:4px;border-radius:4px;overflow:hidden}
+.meter div{height:100%;background:var(--bright);transform-origin:left}
+.note{
+  grid-column:1/-1;color:var(--bright);font-size:13px;overflow-wrap:anywhere
+}
+.menu{
+  height:100%;display:flex;flex-direction:column;justify-content:safe center;
+  padding:55px 6vw 25px;overflow:auto;pointer-events:auto;touch-action:pan-y;
+  background:linear-gradient(90deg,#061325ed,#081425a8 36%,transparent 75%);
+  text-shadow:0 2px 10px #06132577
+}
+.menu>*{max-width:min(100%,clamp(270px,40vw,590px));flex:none}
+.label{
+  display:flex;align-items:center;gap:12px;text-transform:uppercase;
+  font-size:12px;letter-spacing:.14em;color:var(--bright)
+}
+.label:before{content:'';width:25px;height:13px;transform:skew(-22deg);
+  background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 9px)}
+h1{
+  font-size:clamp(34px,min(6.6vw,11vh),105px);font-weight:950;line-height:.98;
+  letter-spacing:-.055em;overflow-wrap:anywhere;text-wrap:balance;margin:.27em 0
+}
+.results{font-size:15px;color:var(--bright);overflow-wrap:anywhere}
+p{margin:15px 0 22px;font-size:clamp(14px,1.6vw,18px);text-wrap:pretty}
+.play{
+  display:flex;gap:22px;justify-content:space-between;font-size:16px;
+  height:52px;padding:0 18px;color:#071424;background:var(--bright)
+}
+.play:hover{background:white}
+kbd{font:600 11px system-ui;border:1px solid #07142466;border-bottom-width:2px;border-radius:5px;padding:3px 6px}
+small{font-size:12px;color:#dee8f4;white-space:pre-wrap;margin-top:14px}
+.touch{display:none;position:absolute;inset:auto var(--pad) var(--pad);align-items:end;justify-content:space-between}
+@media(any-pointer:coarse){.touch{display:flex}}
+.pad{
+  width:clamp(116px,30vmin,166px);height:auto;aspect-ratio:1;border-radius:50%;
+  background:#06132580;grid-template:repeat(3,1fr)/repeat(3,1fr)
+}
+.pad span{pointer-events:none}
+.pad span:first-child{grid-area:1/2}
+.pad span:last-child{grid-area:3/2}
+.pad span:nth-child(2){grid-area:2/1}
+.pad span:nth-child(3){grid-area:2/3}
+.moves button{width:clamp(58px,16vmin,80px);height:auto;aspect-ratio:1;border-radius:50%;font-size:14px}
+.moves .jump{background:var(--bright);color:#071424}
+.moves .act{margin-top:-55px}
+@media(max-width:680px) and (orientation:portrait){
+  .menu{justify-content:safe end;padding-bottom:5vh;background:linear-gradient(transparent 15%,#071426c9 60%,#071426f5)}
+  .menu>*{max-width:100%}
+  h1{font-size:clamp(36px,11vw,68px)}
+}
+@media(max-height:460px){
+  .menu{padding-block:14px}
+  .menu>*{max-width:min(100%,clamp(270px,58vw,470px))}
+  h1{font-size:clamp(27px,8vh,38px)}
+  p,small{margin:8px 0;font-size:12px}
+  .play{height:44px}
+}

@@ -1,0 +1,61 @@
+appId: studio.vela.local
+productName: Vela
+directories:
+  output: dist
+asar: true
+asarUnpack:
+  - node_modules/@esbuild/**/*
+  - server/source-worker.mjs
+  - server/source-index.mjs
+  - server/workspace.mjs
+npmRebuild: false
+electronLanguages: [en-US]
+extraResources:
+  - from: build/app-host
+    to: app-host
+    filter: ['App.exe', 'Notices.txt']
+  - from: ${env.VELA_ENGINE}
+    to: engine
+    filter: ['**/*']
+files:
+  - desktop/main.mjs
+  - desktop/model-download.mjs
+  - desktop/save-app.mjs
+  - desktop/bundle-app.mjs
+  - build/app-host.json
+  - build/toolkits.json
+  - desktop/diagnostics.mjs
+  - desktop/renderer-check.mjs
+  - desktop/app-step.mjs
+  - desktop/flow-probe.mjs
+  - desktop/game-probe.mjs
+  - desktop/try-page.mjs
+  - desktop/inspect-changes.mjs
+  - desktop/compare-actions.mjs
+  - desktop/interaction-round.mjs
+  - desktop/variations.mjs
+  - desktop/preview-coverage.mjs
+  - desktop/preload.cjs
+  - build/icon.png
+  - server/**/*
+  - public/**/*
+  - ui/index.html
+  - ui/preview-assets.js
+  - starter/**/*
+  - example.json
+  - docs/third-party.txt
+  - README.md
+  - package.json
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  artifactName: Vela Setup.exe
+  deleteAppDataOnUninstall: false
+  createDesktopShortcut: true
+

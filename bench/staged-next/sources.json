@@ -1,0 +1,36 @@
+{
+  "delta": "067f556b79ca45ff5fc50cf2928cab27ebf3d8e28f003d8c282595bad1454084",
+  "revision": "5595ce5ff910d9738073adb59568f3c9ac1bd2c3",
+  "candidate": {
+    "tree": "8fb799b0e1a7fb28c92247fb66a7c765d60bed43",
+    "patch": "21549f671b67e2f814e35f3573b99ff3cd2b8ad5449b0c3c94fb713889398837",
+    "exe": "8836623f81af244608e2e07c1f983977e203e5eb3ba210797da2ab0bcd8235b9"
+  },
+  "control": {
+    "tree": "001f81832285677eeffd73ee3b39deba0549b0b7",
+    "patch": "5e5dcb9fec84f286b7bfcb3f3a1525f8c15b7f106f5c768b14bad9f80479cd89",
+    "exe": "1c990c83a95da5e6c99c2f47a50d0b582b46ec28812cb6a09a0d80d3f6132b5b"
+  },
+  "notices": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE": "b06d116246ff68a12b7d5e2a2846dff56f7a5a8dc0557cb9950ba96f839427c8",
+    "third_party/ggml/LICENSE": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+    "third_party/ggml/README.flyx.md": "256e1de23fe4a7ba776bcd1817685eb9805605af998e961ce3531ba0447e5558",
+    "third_party/htm/LICENSE": "740725f7252e750af735d0028cc534970772f513331e9f68150fede8fb3ce00f",
+    "third_party/htm/README.flyx.md": "8bb86f468b6c90ebbae5e4c14af94d06539380648541508a23b217935bab7ccf",
+    "third_party/httplib/LICENSE": "4b45cbe16d7b71b89ae6127e26e0d90a029198ca5e958ad8e3d0b8bbed364d8b",
+    "third_party/httplib/README.flyx.md": "f82c8e0d79110c476c361f68759d33c03d11ae8a1d8b3f296708088525dd0955",
+    "third_party/jinja/LICENSE": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+    "third_party/jinja/README.flyx.md": "7ead4dea74ed33b23ae338c3e5ac8fd7edcdc2c33db06a50562b9a51448ba48d",
+    "third_party/nlohmann/LICENSE.MIT": "86b998c792894ccb911a1cb7994f7a9652894e7a094c0b5e45be2f553f45cf14",
+    "third_party/preact/LICENSE": "1fe6958409c8c257a70c587a18b6f7f412b179b456630790d30b2ec9a8e4b7d4",
+    "third_party/preact/README.flyx.md": "7eac4eb95aed4d83b88a22ecb48acbb425b62012dd4d08f0dcdb7a7fd1b643da",
+    "third_party/stb/LICENSE": "eb36e45c704dd0b59730115523e089b051852625b4db0a6fe76c991900af20e7",
+    "third_party/stb/README.flyx.md": "5ac7bae73169e401597767b1a7e011c1720979e9ccc39842805903e161de9f2f",
+    "third_party/utf8proc/LICENSE.md": "3b510150d34f248a221bb88e1d811238d6c6c18b51231822c42974c39bb07256",
+    "third_party/xgrammar/3rdparty/dlpack/LICENSE": "3e8f6bc39276a586d60c8c5aaece2ff989262181cf2b3d2a128db58f97a9300c",
+    "third_party/xgrammar/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "third_party/xgrammar/NOTICE": "769c6907073c65801bfcfe3ce1c0e80bf0ae4e124e2769d4f026c038ad583c0f",
+    "third_party/xgrammar/README.flyx.md": "1c136559d6396de9e178005a2a1cfddf263d216c4dc2f7090bdbd2cbed54bb45"
+  }
+}

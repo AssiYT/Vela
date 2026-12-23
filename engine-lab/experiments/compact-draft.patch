@@ -1,0 +1,243 @@
+diff --git a/backends/cuda/kernels/draft_head.cu b/backends/cuda/kernels/draft_head.cu
+--- a/backends/cuda/kernels/draft_head.cu
++++ b/backends/cuda/kernels/draft_head.cu
+@@ -264,7 +264,7 @@
+ constexpr int kSignTiles1 = 2;
+ constexpr int kSignTilesR = 4;
+ 
+-template <int R, int T, int TILE_G2, bool ACCUM_BIAS = false, int PREFIX = 0>
++template <int R, int T, int TILE_G2, bool ACCUM_BIAS = false, int PREFIX = 0, bool LIVE_ONLY = false>
+ __global__ void __launch_bounds__(kSign1Rows)
+ k_sign_rough_lut(const float* x, int ldx, const uint32_t* __restrict__ bits, const bf16* __restrict__ scales,
+                  const float* __restrict__ bias, int N, int K, float* y, int ldy) {
+@@ -272,7 +272,14 @@
+   __shared__ float tab[R][kTileQ][16];
+ 
+   const int tid = threadIdx.x;
+-  const int n0 = blockIdx.x * T * kSign1Rows + tid;
++  // The compact MTP launch includes the low-ID prefix plus one terminal tile.
++  // Leave the gap untouched. The LIVE_ONLY scanner visits exactly these two ranges.
++  int base = int(blockIdx.x) * T * kSign1Rows;
++  if constexpr (LIVE_ONLY) {
++    static_assert(R == 1 && !ACCUM_BIAS && PREFIX == 0 && T * kSign1Rows == 512);
++    if (blockIdx.x == gridDim.x - 1) base = N - 512;
++  }
++  const int n0 = base + tid;
+   if constexpr (PREFIX > 0) {
+     // Only the MTP proposal's approximate screen. Keep original IDs through
+     // exact rescoring and sampling. Skip whole tiles so all lanes agree.
+@@ -397,6 +404,7 @@
+ static_assert(kSelPartThreads == kPickThreads,
+               "partitioned select must match k_draft_select scanner count for bit-exact candidate sets");
+ 
++template <bool LIVE_ONLY>
+ __device__ __forceinline__ int draft_select_scan_thread(const float* row, int ld_rough, int V, int gtid,
+                                                         uint32_t out_k[kPerThread], int out_i[kPerThread]) {
+   float l0 = -INFINITY, l1 = -INFINITY, l2 = -INFINITY, l3 = -INFINITY;
+@@ -422,6 +430,19 @@
+     insert(a.x, 4 * v4), insert(a.y, 4 * v4 + 1), insert(a.z, 4 * v4 + 2), insert(a.w, 4 * v4 + 3);
+   }
+   for (int v = 4 * V4 + gtid; v < V; v += kPickThreads) insert(row[v], v);
++  if constexpr (LIVE_ONLY) {
++    // V above is the prefix length. Insert the 512 terminal IDs after it, preserving
++    // both the token IDs and their original 4-wide logical scanner assignment.
++    // The omitted scores were -infinity and could never pass insert's strict >.
++    constexpr int first4 = (248320 - 512) / 4, end4 = 248320 / 4;
++    constexpr int tile4 = (first4 / kPickThreads) * kPickThreads;
++    static_assert(end4 - tile4 <= kPickThreads);
++    const int v = tile4 + gtid;
++    if (v >= first4 && v < end4) {
++      const float4 a = row4[v];
++      insert(a.x, 4 * v), insert(a.y, 4 * v + 1), insert(a.z, 4 * v + 2), insert(a.w, 4 * v + 3);
++    }
++  }
+   const float lv[4] = {l0, l1, l2, l3};
+   const int li[4] = {i0, i1, i2, i3};
+   int valid = 0;
+@@ -472,6 +493,7 @@
+   for (int i = count + tid; i < cap; i += kPickThreads) cand_i[i] = 0;  // a row of the head: decodable
+ }
+ 
++template <bool LIVE_ONLY>
+ __global__ void __launch_bounds__(kPickThreads) k_draft_select(float* rough, int ld_rough, int V, int want, int cap) {
+   __shared__ uint32_t keys[kPool];
+   __shared__ int pool_i[kPool];
+@@ -481,7 +503,7 @@
+   pdl_trigger();
+   uint32_t lk[kPerThread];
+   int li[kPerThread];
+-  const int valid = draft_select_scan_thread(row, ld_rough, V, tid, lk, li);
++  const int valid = draft_select_scan_thread<LIVE_ONLY>(row, ld_rough, V, tid, lk, li);
+ #pragma unroll
+   for (int i = 0; i < kPerThread; ++i) {
+     keys[i * kPickThreads + tid] = lk[i];
+@@ -490,6 +512,7 @@
+   draft_select_radix(keys, pool_i, valid, row, want, cap);
+ }
+ 
++template <bool LIVE_ONLY>
+ __global__ void __launch_bounds__(kSelPartBlockThreads)
+ k_draft_select_part(const float* rough, int ld_rough, int V, uint32_t* __restrict__ part_keys,
+                     int* __restrict__ part_idx) {
+@@ -502,7 +525,7 @@
+   pdl_trigger();
+   uint32_t lk[kPerThread];
+   int li[kPerThread];
+-  (void)draft_select_scan_thread(row, ld_rough, V, gtid, lk, li);
++  (void)draft_select_scan_thread<LIVE_ONLY>(row, ld_rough, V, gtid, lk, li);
+ #pragma unroll
+   for (int i = 0; i < kPerThread; ++i) {
+     pk[i * kPickThreads + gtid] = lk[i];
+@@ -532,6 +555,7 @@
+   draft_select_radix(keys, pool_i, valid, rough + size_t(r) * ld_rough, want, cap);
+ }
+ 
++template <bool LIVE_ONLY>
+ void launch_draft_select(float* rough, int ld, int V, int rows, const Launch& L, int want, int cap) {
+   constexpr size_t kRowBytes = size_t(kPool) * (sizeof(uint32_t) + sizeof(int));
+   // Only partition when all rows fit in one Scratch::q8 buffer so CUDA round graphs add at most 1 node and
+@@ -539,13 +563,13 @@
+   if (V >= 16384 && L.scratch && L.scratch->q8 && L.scratch->q8_round_cap >= size_t(rows) * kRowBytes) {
+     uint32_t* part_keys = reinterpret_cast<uint32_t*>(L.scratch->q8);
+     int* part_idx = reinterpret_cast<int*>(part_keys + size_t(rows) * kPool);
+-    launch_dependent(k_draft_select_part, dim3(kSelPartBlocks, rows), dim3(kSelPartBlockThreads), L, rough, ld, V,
++    launch_dependent(k_draft_select_part<LIVE_ONLY>, dim3(kSelPartBlocks, rows), dim3(kSelPartBlockThreads), L, rough, ld, V,
+                      part_keys, part_idx);
+     launch_dependent(k_draft_select_finish, dim3(rows), dim3(kPickThreads), L, rough, ld, part_keys, part_idx, want,
+                      cap);
+     return;
+   }
+-  launch_dependent(k_draft_select, dim3(rows), dim3(kPickThreads), L, rough, ld, V, want, cap);
++  launch_dependent(k_draft_select<LIVE_ONLY>, dim3(rows), dim3(kPickThreads), L, rough, ld, V, want, cap);
+ }
+ 
+ // grid (rows, cap / 8); block 256: warp w scores candidate 8 blockIdx.y + w, the bf16 head row
+@@ -989,7 +1013,7 @@
+   static_assert(2 * kCandCap + 1 <= kDraftPickFloats, "a row's candidates fit where its rough scores were");
+   if (rows <= 0 || V <= 0) return;
+   if (2 * cap + 1 > ld || cap > kSortMax) throw std::runtime_error("draft_select_cands: candidates past the rows' room");
+-  launch_draft_select(rough, ld, V, rows, L, want, cap);
++  launch_draft_select<false>(rough, ld, V, rows, L, want, cap);
+ }
+ 
+ void draft_score_bf16(const float* x, int ldx, const bf16* W, const float* bias, int K, int rows, float* rough, int ld,
+@@ -1059,16 +1083,27 @@
+ template <bool mtp_shortlist>
+ static void draft_pick_blocks_impl(const float* x, int ldx, const SignHead& h, const BlockMat& W, int V, int K,
+                                    int rows, int k, int* idx, float* val, float* rough, const Launch& L,
+-                                   bool exact_1row, float* prob, float* margin) {
++                                   bool exact_1row, float* prob, float* margin, int live_prefix = 0) {
+   const int ld = std::max(V, kDraftPickFloats), cap = draft_pick_cap(k, ld);
+-  if (mtp_shortlist && rows == 1 && V == 248320 && K == 5120) {
+-    const int grid = ceil_div(V, kSignTiles1 * kSign1Rows);
+-    launch_dependent(k_sign_rough_lut<1, kSignTiles1, 10, false, 98304>, dim3(grid), dim3(kSign1Rows), L, x, ldx,
++  constexpr int tile = kSignTiles1 * kSign1Rows;
++  const bool eligible = mtp_shortlist && rows == 1 && V == 248320 && K == 5120;
++  if (eligible && live_prefix >= 16384 && live_prefix <= V - tile && live_prefix % tile == 0 &&
++      k <= kDraftCands && ld == V && 2 * cap + 1 <= live_prefix) {
++    static_assert(tile == 512 && 248320 % tile == 0);
++    const int grid = live_prefix / tile + 1;
++    launch_dependent(k_sign_rough_lut<1, kSignTiles1, 10, false, 0, true>, dim3(grid), dim3(kSign1Rows), L, x, ldx,
+                      h.bits, h.scales, static_cast<const float*>(nullptr), V, K, rough, ld);
++    launch_draft_select<true>(rough, ld, live_prefix, rows, L, kDraftCands, cap);
+   } else {
+-    gemm_sign_rough(x, ldx, h, V, K, rough, ld, rows, L, exact_1row);
+-  }
+-  draft_select_cands(rough, ld, V, rows, L, std::max(k, kDraftCands), cap);
++    if (eligible) {
++      const int grid = ceil_div(V, tile);
++      launch_dependent(k_sign_rough_lut<1, kSignTiles1, 10, false, 98304>, dim3(grid), dim3(kSign1Rows), L, x, ldx,
++                       h.bits, h.scales, static_cast<const float*>(nullptr), V, K, rough, ld);
++    } else {
++      gemm_sign_rough(x, ldx, h, V, K, rough, ld, rows, L, exact_1row);
++    }
++    draft_select_cands(rough, ld, V, rows, L, std::max(k, kDraftCands), cap);
++  }
+   // Every row's candidates from the packed rows at once (a row's candidates decoded to float32 first, a row at a
+   // time, were 7 launch pairs and 141 us a DFlash2 round on the 27B; the same values, in the same order).
+   int* cand = reinterpret_cast<int*>(rough);
+@@ -1083,8 +1118,9 @@
+ }
+ 
+ void draft_pick_mtp_shortlist(const float* x, const SignHead& h, const BlockMat& W, int V, int K, int k,
+-                              int* idx, float* val, float* rough, const Launch& L, float* prob, float* margin) {
+-  draft_pick_blocks_impl<true>(x, K, h, W, V, K, 1, k, idx, val, rough, L, false, prob, margin);
++                              int* idx, float* val, float* rough, const Launch& L, float* prob, float* margin,
++                              int live_prefix) {
++  draft_pick_blocks_impl<true>(x, K, h, W, V, K, 1, k, idx, val, rough, L, false, prob, margin, live_prefix);
+ }
+ 
+ namespace {
+diff --git a/backends/cuda/kernels/mtp_shortlist.h b/backends/cuda/kernels/mtp_shortlist.h
+--- a/backends/cuda/kernels/mtp_shortlist.h
++++ b/backends/cuda/kernels/mtp_shortlist.h
+@@ -7,6 +7,7 @@
+ namespace flyx::cuda {
+ 
+ void draft_pick_mtp_shortlist(const float* x, const SignHead& h, const BlockMat& W, int V, int K, int k,
+-                              int* idx, float* val, float* rough, const Launch& L, float* prob, float* margin);
++                              int* idx, float* val, float* rough, const Launch& L, float* prob, float* margin,
++                              int live_prefix);
+ 
+ }  // namespace flyx::cuda
+diff --git a/backends/cuda/regions/layers.cpp b/backends/cuda/regions/layers.cpp
+--- a/backends/cuda/regions/layers.cpp
++++ b/backends/cuda/regions/layers.cpp
+@@ -621,14 +621,25 @@
+ }
+ 
+ // Vela experiment. Read once before capturing the single-sequence MTP graph.
+-static bool vela_mtp_shortlist() {
+-  static const bool enabled = [] {
++// -1 = no shortlist, 0 = original masked path, positive = compact prefix length.
++static int vela_mtp_shortlist() {
++  static const int mode = [] {
+     const char* value = std::getenv("VELA_MTP_VOCAB");
+-    if (!value || std::strcmp(value, "98304") != 0) return false;
+-    std::fprintf(stderr, "flyx-cuda: Vela MTP draft screening restricted to first 98304 and last 512 IDs\n");
+-    return true;
++    if (!value) return -1;
++    if (std::strcmp(value, "98304") == 0) {
++      std::fprintf(stderr, "flyx-cuda: Vela MTP draft screening restricted to first 98304 and last 512 IDs\n");
++      return 0;
++    }
++    int prefix;
++    if (std::strcmp(value, "compact:98304") == 0) prefix = 98304;
++    else if (std::strcmp(value, "compact:65536") == 0) prefix = 65536;
++    else if (std::strcmp(value, "compact:49152") == 0) prefix = 49152;
++    else if (std::strcmp(value, "compact:32768") == 0) prefix = 32768;
++    else return -1;
++    std::fprintf(stderr, "flyx-cuda: Vela MTP draft screening restricted to first %d and last 512 IDs (compact)\n", prefix);
++    return prefix;
+   }();
+-  return enabled;
++  return mode;
+ }
+ 
+ // MTP: one layer from (target hidden, next token) pairs, see python/reference/flyx_ref/mtp.py.
+@@ -730,10 +741,11 @@
+     return;
+   }
+   const auto& f = block<MlpBlock>(m, b.mlp);
+-  const bool shortlist = H == 5120 && head.hidden == H && head.vocab == 248320 &&
++  const bool eligible = H == 5120 && head.hidden == H && head.vocab == 248320 &&
+                          head.wb.dtype == FLYX_DT_GGML_Q5_K && head.wb.rows == head.vocab &&
+                          head.wb.data && head.wb.scales && head.coarse.bits && head.coarse.scales &&
+-                         !head.lora && head.softcap == 0.f && K <= kDraftCands && vela_mtp_shortlist();
++                         !head.lora && head.softcap == 0.f && K <= kDraftCands;
++  const int shortlist = eligible ? vela_mtp_shortlist() : -1;
+   for (int i = start; i < width; ++i) {
+     if (E.blk.data) embed_blocks(sd.mtok + i, E.blk, H, own.h, 1, st);  // own.h is free until the layer's norm
+     mtp_gather(s->P, kPosPosition, false, i == 0 ? nullptr : sd.mg, s->ring, nullptr, 0, sd.mtok + i, E.table, own.h,
+@@ -748,9 +760,9 @@
+     rmsnorm(own.mx, H, b.norm.w, b.norm.offset, b.norm.eps, sd.mg, H, 1, H, st);
+     // the head's best kMtpCands (at most its vocabulary), then the draft: the best, or sampling the one coupled to the
+     // target's noise
+-    if (shortlist) {
++    if (shortlist >= 0) {
+       draft_pick_mtp_shortlist(sd.mg, head.coarse, head.wb, head.vocab, H, K, sd.mcand, sd.mval, s->logits, L,
+-                               s->draft_prob + i, s->draft_margin + i);
++                               s->draft_prob + i, s->draft_margin + i, shortlist);
+     } else {
+       draft_head_pick(head, sd.mg, 1, K, sd.mcand, sd.mval, s, L, s->draft_prob + i, s->draft_margin + i);
+     }

@@ -1,0 +1,263 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "seed": 271,
+  "suite": "create",
+  "depths": [
+    "adaptive"
+  ],
+  "runs": [
+    {
+      "depth": "adaptive",
+      "warm": {
+        "loadMs": 14665,
+        "context": 40960,
+        "depth": "adaptive",
+        "engine": "flyx",
+        "firstMs": 166,
+        "stop": "stop",
+        "input": 18,
+        "output": 2,
+        "cached": 0,
+        "decoded": 2,
+        "accepted": 0,
+        "drafted": 15,
+        "decodeTime": 66.84009999036789,
+        "decodeMs": 67,
+        "prefillMs": 162.5102999806404,
+        "tps": 15,
+        "ms": 14930
+      },
+      "rows": [
+        {
+          "task": "Warehouse pick lists",
+          "passed": false,
+          "detail": "all-or-nothing orders",
+          "ms": 3914,
+          "calls": 1,
+          "input": 789,
+          "output": 554,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": "adaptive",
+              "engine": "flyx",
+              "firstMs": 775,
+              "stop": "stop",
+              "input": 789,
+              "output": 554,
+              "cached": 0,
+              "decoded": 554,
+              "accepted": 428,
+              "drafted": 777,
+              "decodeTime": 3052.017999947071,
+              "decodeMs": 3052,
+              "prefillMs": 771.777999997139,
+              "tps": 181,
+              "ms": 3854,
+              "promptHash": "8442fbbcd7e4254d4b1b33e914a6fbcc611a5cf166ec23f028e750d1b319ccd0",
+              "hash": "586f0db69613faebf3fea9cdbbba0ac5a2bd4a7b94e9a63b523596520ea50991"
+            }
+          ]
+        },
+        {
+          "task": "Notebook outline",
+          "passed": false,
+          "detail": "append subtree at destination",
+          "ms": 3680,
+          "calls": 1,
+          "input": 797,
+          "output": 600,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": "adaptive",
+              "engine": "flyx",
+              "firstMs": 798,
+              "stop": "stop",
+              "input": 797,
+              "output": 600,
+              "cached": 0,
+              "decoded": 600,
+              "accepted": 488,
+              "drafted": 837,
+              "decodeTime": 2865.73449999094,
+              "decodeMs": 2866,
+              "prefillMs": 762.1891999840736,
+              "tps": 209,
+              "ms": 3669,
+              "promptHash": "08ea8c5ea27824cd37ddb6fa407305229ee2a6882ce0b249c66f188ac0fdeacd",
+              "hash": "bda4c8aef5c408b76b71a0a65661120fa8e58a4eb728bfbf9f4e58ac260b64d5"
+            }
+          ]
+        },
+        {
+          "task": "Store credit",
+          "passed": true,
+          "detail": "8 hidden checks passed",
+          "ms": 3121,
+          "calls": 1,
+          "input": 773,
+          "output": 469,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": "adaptive",
+              "engine": "flyx",
+              "firstMs": 793,
+              "stop": "stop",
+              "input": 773,
+              "output": 469,
+              "cached": 0,
+              "decoded": 469,
+              "accepted": 378,
+              "drafted": 676,
+              "decodeTime": 2312.202799975872,
+              "decodeMs": 2312,
+              "prefillMs": 756.8173000216484,
+              "tps": 202,
+              "ms": 3111,
+              "promptHash": "019dde545742a2a72df3415a24fce60a63806706a2875dad74f0a7e42f7ae1e6",
+              "hash": "97ca7828eb75db1c3aafcf96b5a949c2dfad5824f736972638d5ddfa2ded8c3b"
+            }
+          ]
+        },
+        {
+          "task": "Campaign templates",
+          "passed": true,
+          "detail": "9 hidden checks passed",
+          "ms": 5025,
+          "calls": 1,
+          "input": 757,
+          "output": 879,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": "adaptive",
+              "engine": "flyx",
+              "firstMs": 753,
+              "stop": "stop",
+              "input": 757,
+              "output": 879,
+              "cached": 0,
+              "decoded": 879,
+              "accepted": 710,
+              "drafted": 1202,
+              "decodeTime": 4255.03979998827,
+              "decodeMs": 4255,
+              "prefillMs": 735.4445999860764,
+              "tps": 206,
+              "ms": 5013,
+              "promptHash": "8ed9817ec93b054b414e4491d45093772f236093b01366016ae8d2467cc8725a",
+              "hash": "7da66bc22a244a89d92ded0087aeb4d8c5760d2edad38fde339819f2aed387ee"
+            }
+          ]
+        },
+        {
+          "task": "Release scheduler",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 2035,
+          "calls": 1,
+          "input": 773,
+          "output": 273,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": "adaptive",
+              "engine": "flyx",
+              "firstMs": 766,
+              "stop": "stop",
+              "input": 773,
+              "output": 273,
+              "cached": 0,
+              "decoded": 273,
+              "accepted": 225,
+              "drafted": 367,
+              "decodeTime": 1251.821699976921,
+              "decodeMs": 1252,
+              "prefillMs": 757.014899969101,
+              "tps": 217,
+              "ms": 2023,
+              "promptHash": "b5079146aef7f10a1fa9b95417ba001eaafde2d79f7d6d8fd4bd0ae071b51448",
+              "hash": "981d18abfb3fb810549e11349aefbe91a0966868868b4a864413833f58238c17"
+            }
+          ]
+        },
+        {
+          "task": "Editor batch changes",
+          "passed": false,
+          "detail": "caret across edits",
+          "ms": 8620,
+          "calls": 2,
+          "input": 1618,
+          "output": 1616,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": "adaptive",
+              "engine": "flyx",
+              "firstMs": 770,
+              "stop": "stop",
+              "input": 785,
+              "output": 1122,
+              "cached": 0,
+              "decoded": 1122,
+              "accepted": 930,
+              "drafted": 1529,
+              "decodeTime": 5040.259199976921,
+              "decodeMs": 5040,
+              "prefillMs": 760.5830000042915,
+              "tps": 222,
+              "ms": 5815,
+              "promptHash": "2afbeb712327e0e3c432aa57f28b48332c44656e6eb745f2e8586f9774550375",
+              "hash": "a6ab77ae9c78d2b472cdb746d07eb0adbf88bae70d47d7e3c647aa69494d1d24"
+            },
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": "adaptive",
+              "engine": "flyx",
+              "firstMs": 525,
+              "stop": "stop",
+              "input": 833,
+              "output": 494,
+              "cached": 768,
+              "decoded": 494,
+              "accepted": 407,
+              "drafted": 652,
+              "decodeTime": 2240.091000020504,
+              "decodeMs": 2240,
+              "prefillMs": 523.5657000541687,
+              "tps": 220,
+              "ms": 2793,
+              "promptHash": "4c61041c4b666db04a88c4895336dea3b0a8579b0106727afcde0df6697f65fe",
+              "hash": "2c51bb4f0af5b2e6c538b64f5f2d8216e215d431e55435d2c0a50359ffa16b3e"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "env": {},
+  "engine": "FLYX",
+  "kv": "fp8",
+  "contextSize": 40960
+}

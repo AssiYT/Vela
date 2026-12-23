@@ -1,0 +1,2145 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "seeds": [
+    42,
+    113,
+    271
+  ],
+  "reminder": "Before emitting the patch, check which inputs change branches, what happens at each boundary, and which behaviors must stay unchanged. Return only the usual tool JSON.",
+  "mtp": true,
+  "rows": [
+    {
+      "seed": 42,
+      "arm": "control",
+      "task": "Focus timer",
+      "passed": false,
+      "detail": "stop at zero",
+      "ms": 2318,
+      "calls": 1,
+      "input": 510,
+      "output": 207,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 485,
+          "stop": "stop",
+          "input": 510,
+          "output": 207,
+          "cached": 0,
+          "tps": 114,
+          "reused": 0,
+          "prefill": 510,
+          "ms": 2291
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "hint",
+      "task": "Focus timer",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2286,
+      "calls": 1,
+      "input": 542,
+      "output": 194,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 513,
+          "stop": "stop",
+          "input": 542,
+          "output": 194,
+          "cached": 0,
+          "tps": 109,
+          "reused": 0,
+          "prefill": 542,
+          "ms": 2280
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "hint",
+      "task": "Studio bookings",
+      "passed": false,
+      "detail": "boundary at 63-63",
+      "ms": 2435,
+      "calls": 1,
+      "input": 595,
+      "output": 229,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 494,
+          "stop": "stop",
+          "input": 595,
+          "output": 229,
+          "cached": 0,
+          "tps": 118,
+          "reused": 0,
+          "prefill": 595,
+          "ms": 2429
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "control",
+      "task": "Studio bookings",
+      "passed": false,
+      "detail": "boundary at 63-63",
+      "ms": 2281,
+      "calls": 1,
+      "input": 563,
+      "output": 210,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 478,
+          "stop": "stop",
+          "input": 563,
+          "output": 210,
+          "cached": 0,
+          "tps": 116,
+          "reused": 0,
+          "prefill": 563,
+          "ms": 2274
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "control",
+      "task": "Photo imports",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 3256,
+      "calls": 1,
+      "input": 561,
+      "output": 329,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 471,
+          "stop": "stop",
+          "input": 561,
+          "output": 329,
+          "cached": 0,
+          "tps": 118,
+          "reused": 0,
+          "prefill": 561,
+          "ms": 3250
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "hint",
+      "task": "Photo imports",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 3210,
+      "calls": 1,
+      "input": 593,
+      "output": 306,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 494,
+          "stop": "stop",
+          "input": 593,
+          "output": 306,
+          "cached": 0,
+          "tps": 113,
+          "reused": 0,
+          "prefill": 593,
+          "ms": 3204
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "control",
+      "task": "Saved links",
+      "passed": true,
+      "detail": "7 hidden checks passed",
+      "ms": 2514,
+      "calls": 1,
+      "input": 562,
+      "output": 237,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 474,
+          "stop": "stop",
+          "input": 562,
+          "output": 237,
+          "cached": 0,
+          "tps": 116,
+          "reused": 0,
+          "prefill": 562,
+          "ms": 2508
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "hint",
+      "task": "Saved links",
+      "passed": true,
+      "detail": "7 hidden checks passed",
+      "ms": 2778,
+      "calls": 1,
+      "input": 594,
+      "output": 272,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 477,
+          "stop": "stop",
+          "input": 594,
+          "output": 272,
+          "cached": 0,
+          "tps": 118,
+          "reused": 0,
+          "prefill": 594,
+          "ms": 2772
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "hint",
+      "task": "Article highlights",
+      "passed": true,
+      "detail": "7 hidden checks passed",
+      "ms": 3725,
+      "calls": 1,
+      "input": 576,
+      "output": 396,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 489,
+          "stop": "stop",
+          "input": 576,
+          "output": 396,
+          "cached": 0,
+          "tps": 122,
+          "reused": 0,
+          "prefill": 576,
+          "ms": 3719
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "control",
+      "task": "Article highlights",
+      "passed": true,
+      "detail": "7 hidden checks passed",
+      "ms": 3604,
+      "calls": 1,
+      "input": 544,
+      "output": 371,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 479,
+          "stop": "stop",
+          "input": 544,
+          "output": 371,
+          "cached": 0,
+          "tps": 119,
+          "reused": 0,
+          "prefill": 544,
+          "ms": 3598
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "control",
+      "task": "Queue wait times",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2668,
+      "calls": 1,
+      "input": 571,
+      "output": 270,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 480,
+          "stop": "stop",
+          "input": 571,
+          "output": 270,
+          "cached": 0,
+          "tps": 123,
+          "reused": 0,
+          "prefill": 571,
+          "ms": 2663
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "hint",
+      "task": "Queue wait times",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2433,
+      "calls": 1,
+      "input": 603,
+      "output": 241,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 488,
+          "stop": "stop",
+          "input": 603,
+          "output": 241,
+          "cached": 0,
+          "tps": 124,
+          "reused": 0,
+          "prefill": 603,
+          "ms": 2427
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "control",
+      "task": "Theme migration",
+      "passed": true,
+      "detail": "30 hidden checks passed",
+      "ms": 2472,
+      "calls": 1,
+      "input": 547,
+      "output": 250,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 460,
+          "stop": "stop",
+          "input": 547,
+          "output": 250,
+          "cached": 0,
+          "tps": 124,
+          "reused": 0,
+          "prefill": 547,
+          "ms": 2467
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "hint",
+      "task": "Theme migration",
+      "passed": true,
+      "detail": "30 hidden checks passed",
+      "ms": 2909,
+      "calls": 1,
+      "input": 579,
+      "output": 293,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 473,
+          "stop": "stop",
+          "input": 579,
+          "output": 293,
+          "cached": 0,
+          "tps": 120,
+          "reused": 0,
+          "prefill": 579,
+          "ms": 2903
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "hint",
+      "task": "Playback queue",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 12506,
+      "calls": 2,
+      "input": 1294,
+      "output": 1365,
+      "tools": 5,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 487,
+          "stop": "stop",
+          "input": 623,
+          "output": 1162,
+          "cached": 0,
+          "tps": 117,
+          "reused": 0,
+          "prefill": 623,
+          "ms": 10418
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 234,
+          "stop": "stop",
+          "input": 671,
+          "output": 203,
+          "cached": 619,
+          "tps": 109,
+          "reused": 619,
+          "prefill": 52,
+          "ms": 2082
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "control",
+      "task": "Playback queue",
+      "passed": false,
+      "detail": "interrupted",
+      "ms": 3176,
+      "calls": 1,
+      "input": 591,
+      "output": 307,
+      "tools": 5,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 508,
+          "stop": "stop",
+          "input": 591,
+          "output": 307,
+          "cached": 0,
+          "tps": 115,
+          "reused": 0,
+          "prefill": 591,
+          "ms": 3170
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "hint",
+      "task": "Shop checkout",
+      "passed": true,
+      "detail": "8 hidden checks passed",
+      "ms": 3111,
+      "calls": 1,
+      "input": 650,
+      "output": 312,
+      "tools": 5,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 570,
+          "stop": "stop",
+          "input": 650,
+          "output": 312,
+          "cached": 0,
+          "tps": 123,
+          "reused": 0,
+          "prefill": 650,
+          "ms": 3103
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "control",
+      "task": "Shop checkout",
+      "passed": true,
+      "detail": "8 hidden checks passed",
+      "ms": 3027,
+      "calls": 1,
+      "input": 618,
+      "output": 311,
+      "tools": 5,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 503,
+          "stop": "stop",
+          "input": 618,
+          "output": 311,
+          "cached": 0,
+          "tps": 123,
+          "reused": 0,
+          "prefill": 618,
+          "ms": 3020
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "control",
+      "task": "Local audience report",
+      "passed": false,
+      "detail": "distinct visitors per day",
+      "ms": 2764,
+      "calls": 1,
+      "input": 595,
+      "output": 277,
+      "tools": 5,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 485,
+          "stop": "stop",
+          "input": 595,
+          "output": 277,
+          "cached": 0,
+          "tps": 121,
+          "reused": 0,
+          "prefill": 595,
+          "ms": 2758
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "hint",
+      "task": "Local audience report",
+      "passed": true,
+      "detail": "7 hidden checks passed",
+      "ms": 2583,
+      "calls": 1,
+      "input": 627,
+      "output": 246,
+      "tools": 5,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 498,
+          "stop": "stop",
+          "input": 627,
+          "output": 246,
+          "cached": 0,
+          "tps": 118,
+          "reused": 0,
+          "prefill": 627,
+          "ms": 2577
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "hint",
+      "task": "Parcel quotes",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2475,
+      "calls": 1,
+      "input": 587,
+      "output": 228,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 494,
+          "stop": "stop",
+          "input": 587,
+          "output": 228,
+          "cached": 0,
+          "tps": 115,
+          "reused": 0,
+          "prefill": 587,
+          "ms": 2470
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "control",
+      "task": "Parcel quotes",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2606,
+      "calls": 1,
+      "input": 555,
+      "output": 240,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 469,
+          "stop": "stop",
+          "input": 555,
+          "output": 240,
+          "cached": 0,
+          "tps": 112,
+          "reused": 0,
+          "prefill": 555,
+          "ms": 2601
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "hint",
+      "task": "Contact export",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2270,
+      "calls": 1,
+      "input": 586,
+      "output": 199,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 477,
+          "stop": "stop",
+          "input": 586,
+          "output": 199,
+          "cached": 0,
+          "tps": 111,
+          "reused": 0,
+          "prefill": 586,
+          "ms": 2266
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "control",
+      "task": "Contact export",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2569,
+      "calls": 1,
+      "input": 554,
+      "output": 251,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 459,
+          "stop": "stop",
+          "input": 554,
+          "output": 251,
+          "cached": 0,
+          "tps": 119,
+          "reused": 0,
+          "prefill": 554,
+          "ms": 2564
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "control",
+      "task": "Autosave races",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2001,
+      "calls": 1,
+      "input": 567,
+      "output": 176,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 472,
+          "stop": "stop",
+          "input": 567,
+          "output": 176,
+          "cached": 0,
+          "tps": 115,
+          "reused": 0,
+          "prefill": 567,
+          "ms": 1996
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "arm": "hint",
+      "task": "Autosave races",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2027,
+      "calls": 1,
+      "input": 599,
+      "output": 178,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 496,
+          "stop": "stop",
+          "input": 599,
+          "output": 178,
+          "cached": 0,
+          "tps": 116,
+          "reused": 0,
+          "prefill": 599,
+          "ms": 2022
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "control",
+      "task": "Contact export",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2528,
+      "calls": 1,
+      "input": 554,
+      "output": 245,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 456,
+          "stop": "stop",
+          "input": 554,
+          "output": 245,
+          "cached": 0,
+          "tps": 118,
+          "reused": 0,
+          "prefill": 554,
+          "ms": 2524
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "hint",
+      "task": "Contact export",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2835,
+      "calls": 1,
+      "input": 586,
+      "output": 274,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 505,
+          "stop": "stop",
+          "input": 586,
+          "output": 274,
+          "cached": 0,
+          "tps": 117,
+          "reused": 0,
+          "prefill": 586,
+          "ms": 2829
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "hint",
+      "task": "Autosave races",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2101,
+      "calls": 1,
+      "input": 599,
+      "output": 179,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 501,
+          "stop": "stop",
+          "input": 599,
+          "output": 179,
+          "cached": 0,
+          "tps": 112,
+          "reused": 0,
+          "prefill": 599,
+          "ms": 2096
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "control",
+      "task": "Autosave races",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2074,
+      "calls": 1,
+      "input": 567,
+      "output": 179,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 520,
+          "stop": "stop",
+          "input": 567,
+          "output": 179,
+          "cached": 0,
+          "tps": 115,
+          "reused": 0,
+          "prefill": 567,
+          "ms": 2069
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "hint",
+      "task": "Focus timer",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2285,
+      "calls": 1,
+      "input": 542,
+      "output": 218,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 487,
+          "stop": "stop",
+          "input": 542,
+          "output": 218,
+          "cached": 0,
+          "tps": 121,
+          "reused": 0,
+          "prefill": 542,
+          "ms": 2279
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "control",
+      "task": "Focus timer",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2211,
+      "calls": 1,
+      "input": 510,
+      "output": 218,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 401,
+          "stop": "stop",
+          "input": 510,
+          "output": 218,
+          "cached": 0,
+          "tps": 120,
+          "reused": 0,
+          "prefill": 510,
+          "ms": 2206
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "control",
+      "task": "Studio bookings",
+      "passed": false,
+      "detail": "boundary at 63-63",
+      "ms": 2104,
+      "calls": 1,
+      "input": 563,
+      "output": 188,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 468,
+          "stop": "stop",
+          "input": 563,
+          "output": 188,
+          "cached": 0,
+          "tps": 115,
+          "reused": 0,
+          "prefill": 563,
+          "ms": 2098
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "hint",
+      "task": "Studio bookings",
+      "passed": false,
+      "detail": "boundary at 63-63",
+      "ms": 2260,
+      "calls": 1,
+      "input": 595,
+      "output": 202,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 487,
+          "stop": "stop",
+          "input": 595,
+          "output": 202,
+          "cached": 0,
+          "tps": 114,
+          "reused": 0,
+          "prefill": 595,
+          "ms": 2254
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "hint",
+      "task": "Photo imports",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 3255,
+      "calls": 1,
+      "input": 593,
+      "output": 314,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 487,
+          "stop": "stop",
+          "input": 593,
+          "output": 314,
+          "cached": 0,
+          "tps": 114,
+          "reused": 0,
+          "prefill": 593,
+          "ms": 3243
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "control",
+      "task": "Photo imports",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 3357,
+      "calls": 1,
+      "input": 561,
+      "output": 324,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 487,
+          "stop": "stop",
+          "input": 561,
+          "output": 324,
+          "cached": 0,
+          "tps": 113,
+          "reused": 0,
+          "prefill": 561,
+          "ms": 3351
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "hint",
+      "task": "Saved links",
+      "passed": true,
+      "detail": "7 hidden checks passed",
+      "ms": 2703,
+      "calls": 1,
+      "input": 594,
+      "output": 266,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 472,
+          "stop": "stop",
+          "input": 594,
+          "output": 266,
+          "cached": 0,
+          "tps": 119,
+          "reused": 0,
+          "prefill": 594,
+          "ms": 2697
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "control",
+      "task": "Saved links",
+      "passed": true,
+      "detail": "7 hidden checks passed",
+      "ms": 2371,
+      "calls": 1,
+      "input": 562,
+      "output": 233,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 460,
+          "stop": "stop",
+          "input": 562,
+          "output": 233,
+          "cached": 0,
+          "tps": 122,
+          "reused": 0,
+          "prefill": 562,
+          "ms": 2364
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "control",
+      "task": "Article highlights",
+      "passed": true,
+      "detail": "7 hidden checks passed",
+      "ms": 3964,
+      "calls": 1,
+      "input": 544,
+      "output": 439,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 470,
+          "stop": "stop",
+          "input": 544,
+          "output": 439,
+          "cached": 0,
+          "tps": 126,
+          "reused": 0,
+          "prefill": 544,
+          "ms": 3957
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "hint",
+      "task": "Article highlights",
+      "passed": false,
+      "detail": "literal case-insensitive matches",
+      "ms": 3366,
+      "calls": 1,
+      "input": 576,
+      "output": 346,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 488,
+          "stop": "stop",
+          "input": 576,
+          "output": 346,
+          "cached": 0,
+          "tps": 120,
+          "reused": 0,
+          "prefill": 576,
+          "ms": 3359
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "hint",
+      "task": "Queue wait times",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2483,
+      "calls": 1,
+      "input": 603,
+      "output": 248,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 490,
+          "stop": "stop",
+          "input": 603,
+          "output": 248,
+          "cached": 0,
+          "tps": 124,
+          "reused": 0,
+          "prefill": 603,
+          "ms": 2477
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "control",
+      "task": "Queue wait times",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 7665,
+      "calls": 1,
+      "input": 571,
+      "output": 272,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 1784,
+          "stop": "stop",
+          "input": 571,
+          "output": 272,
+          "cached": 0,
+          "tps": 46,
+          "reused": 0,
+          "prefill": 571,
+          "ms": 7660
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "hint",
+      "task": "Theme migration",
+      "passed": true,
+      "detail": "30 hidden checks passed",
+      "ms": 7540,
+      "calls": 1,
+      "input": 579,
+      "output": 260,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 2216,
+          "stop": "stop",
+          "input": 579,
+          "output": 260,
+          "cached": 0,
+          "tps": 49,
+          "reused": 0,
+          "prefill": 579,
+          "ms": 7536
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "control",
+      "task": "Theme migration",
+      "passed": true,
+      "detail": "30 hidden checks passed",
+      "ms": 7193,
+      "calls": 1,
+      "input": 547,
+      "output": 268,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 530,
+          "stop": "stop",
+          "input": 547,
+          "output": 268,
+          "cached": 0,
+          "tps": 40,
+          "reused": 0,
+          "prefill": 547,
+          "ms": 7187
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "control",
+      "task": "Playback queue",
+      "passed": false,
+      "detail": "interrupted",
+      "ms": 7828,
+      "calls": 1,
+      "input": 591,
+      "output": 345,
+      "tools": 5,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 556,
+          "stop": "stop",
+          "input": 591,
+          "output": 345,
+          "cached": 0,
+          "tps": 47,
+          "reused": 0,
+          "prefill": 591,
+          "ms": 7820
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "hint",
+      "task": "Playback queue",
+      "passed": false,
+      "detail": "cannot read property 'disabled' of undefined",
+      "ms": 6379,
+      "calls": 1,
+      "input": 623,
+      "output": 230,
+      "tools": 5,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 1641,
+          "stop": "stop",
+          "input": 623,
+          "output": 230,
+          "cached": 0,
+          "tps": 48,
+          "reused": 0,
+          "prefill": 623,
+          "ms": 6373
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "control",
+      "task": "Shop checkout",
+      "passed": true,
+      "detail": "8 hidden checks passed",
+      "ms": 6924,
+      "calls": 1,
+      "input": 618,
+      "output": 291,
+      "tools": 5,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 1851,
+          "stop": "stop",
+          "input": 618,
+          "output": 291,
+          "cached": 0,
+          "tps": 57,
+          "reused": 0,
+          "prefill": 618,
+          "ms": 6917
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "hint",
+      "task": "Shop checkout",
+      "passed": true,
+      "detail": "8 hidden checks passed",
+      "ms": 6917,
+      "calls": 1,
+      "input": 650,
+      "output": 292,
+      "tools": 5,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 1870,
+          "stop": "stop",
+          "input": 650,
+          "output": 292,
+          "cached": 0,
+          "tps": 58,
+          "reused": 0,
+          "prefill": 650,
+          "ms": 6909
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "hint",
+      "task": "Local audience report",
+      "passed": true,
+      "detail": "7 hidden checks passed",
+      "ms": 6605,
+      "calls": 1,
+      "input": 627,
+      "output": 244,
+      "tools": 5,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 1877,
+          "stop": "stop",
+          "input": 627,
+          "output": 244,
+          "cached": 0,
+          "tps": 51,
+          "reused": 0,
+          "prefill": 627,
+          "ms": 6598
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "control",
+      "task": "Local audience report",
+      "passed": true,
+      "detail": "7 hidden checks passed",
+      "ms": 6963,
+      "calls": 1,
+      "input": 595,
+      "output": 309,
+      "tools": 5,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 532,
+          "stop": "stop",
+          "input": 595,
+          "output": 309,
+          "cached": 0,
+          "tps": 48,
+          "reused": 0,
+          "prefill": 595,
+          "ms": 6956
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "control",
+      "task": "Parcel quotes",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 5190,
+      "calls": 1,
+      "input": 555,
+      "output": 236,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 517,
+          "stop": "stop",
+          "input": 555,
+          "output": 236,
+          "cached": 0,
+          "tps": 50,
+          "reused": 0,
+          "prefill": 555,
+          "ms": 5185
+        }
+      ]
+    },
+    {
+      "seed": 113,
+      "arm": "hint",
+      "task": "Parcel quotes",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 4001,
+      "calls": 1,
+      "input": 587,
+      "output": 229,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 1874,
+          "stop": "stop",
+          "input": 587,
+          "output": 229,
+          "cached": 0,
+          "tps": 107,
+          "reused": 0,
+          "prefill": 587,
+          "ms": 3995
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "control",
+      "task": "Local audience report",
+      "passed": true,
+      "detail": "7 hidden checks passed",
+      "ms": 3441,
+      "calls": 1,
+      "input": 595,
+      "output": 329,
+      "tools": 5,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 531,
+          "stop": "stop",
+          "input": 595,
+          "output": 329,
+          "cached": 0,
+          "tps": 113,
+          "reused": 0,
+          "prefill": 595,
+          "ms": 3435
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "hint",
+      "task": "Local audience report",
+      "passed": true,
+      "detail": "7 hidden checks passed",
+      "ms": 2948,
+      "calls": 1,
+      "input": 627,
+      "output": 272,
+      "tools": 5,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 534,
+          "stop": "stop",
+          "input": 627,
+          "output": 272,
+          "cached": 0,
+          "tps": 112,
+          "reused": 0,
+          "prefill": 627,
+          "ms": 2943
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "hint",
+      "task": "Parcel quotes",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2400,
+      "calls": 1,
+      "input": 587,
+      "output": 221,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 487,
+          "stop": "stop",
+          "input": 587,
+          "output": 221,
+          "cached": 0,
+          "tps": 115,
+          "reused": 0,
+          "prefill": 587,
+          "ms": 2396
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "control",
+      "task": "Parcel quotes",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2497,
+      "calls": 1,
+      "input": 555,
+      "output": 236,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 468,
+          "stop": "stop",
+          "input": 555,
+          "output": 236,
+          "cached": 0,
+          "tps": 116,
+          "reused": 0,
+          "prefill": 555,
+          "ms": 2491
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "hint",
+      "task": "Contact export",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2951,
+      "calls": 1,
+      "input": 586,
+      "output": 280,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 481,
+          "stop": "stop",
+          "input": 586,
+          "output": 280,
+          "cached": 0,
+          "tps": 113,
+          "reused": 0,
+          "prefill": 586,
+          "ms": 2946
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "control",
+      "task": "Contact export",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2507,
+      "calls": 1,
+      "input": 554,
+      "output": 241,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 455,
+          "stop": "stop",
+          "input": 554,
+          "output": 241,
+          "cached": 0,
+          "tps": 117,
+          "reused": 0,
+          "prefill": 554,
+          "ms": 2502
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "control",
+      "task": "Autosave races",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2093,
+      "calls": 1,
+      "input": 567,
+      "output": 175,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 470,
+          "stop": "stop",
+          "input": 567,
+          "output": 175,
+          "cached": 0,
+          "tps": 108,
+          "reused": 0,
+          "prefill": 567,
+          "ms": 2087
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "hint",
+      "task": "Autosave races",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 1940,
+      "calls": 1,
+      "input": 599,
+      "output": 172,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 499,
+          "stop": "stop",
+          "input": 599,
+          "output": 172,
+          "cached": 0,
+          "tps": 119,
+          "reused": 0,
+          "prefill": 599,
+          "ms": 1935
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "control",
+      "task": "Focus timer",
+      "passed": false,
+      "detail": "stop at zero",
+      "ms": 2316,
+      "calls": 1,
+      "input": 510,
+      "output": 228,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 389,
+          "stop": "stop",
+          "input": 510,
+          "output": 228,
+          "cached": 0,
+          "tps": 118,
+          "reused": 0,
+          "prefill": 510,
+          "ms": 2312
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "hint",
+      "task": "Focus timer",
+      "passed": false,
+      "detail": "stop at zero",
+      "ms": 2070,
+      "calls": 1,
+      "input": 542,
+      "output": 196,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 465,
+          "stop": "stop",
+          "input": 542,
+          "output": 196,
+          "cached": 0,
+          "tps": 122,
+          "reused": 0,
+          "prefill": 542,
+          "ms": 2065
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "hint",
+      "task": "Studio bookings",
+      "passed": false,
+      "detail": "boundary at 63-63",
+      "ms": 2392,
+      "calls": 1,
+      "input": 595,
+      "output": 232,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 476,
+          "stop": "stop",
+          "input": 595,
+          "output": 232,
+          "cached": 0,
+          "tps": 121,
+          "reused": 0,
+          "prefill": 595,
+          "ms": 2386
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "control",
+      "task": "Studio bookings",
+      "passed": false,
+      "detail": "boundary at 63-63",
+      "ms": 2404,
+      "calls": 1,
+      "input": 563,
+      "output": 229,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 466,
+          "stop": "stop",
+          "input": 563,
+          "output": 229,
+          "cached": 0,
+          "tps": 118,
+          "reused": 0,
+          "prefill": 563,
+          "ms": 2398
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "control",
+      "task": "Photo imports",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 3143,
+      "calls": 1,
+      "input": 561,
+      "output": 319,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 465,
+          "stop": "stop",
+          "input": 561,
+          "output": 319,
+          "cached": 0,
+          "tps": 119,
+          "reused": 0,
+          "prefill": 561,
+          "ms": 3137
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "hint",
+      "task": "Photo imports",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 3088,
+      "calls": 1,
+      "input": 593,
+      "output": 306,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 478,
+          "stop": "stop",
+          "input": 593,
+          "output": 306,
+          "cached": 0,
+          "tps": 117,
+          "reused": 0,
+          "prefill": 593,
+          "ms": 3083
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "control",
+      "task": "Saved links",
+      "passed": true,
+      "detail": "7 hidden checks passed",
+      "ms": 2844,
+      "calls": 1,
+      "input": 562,
+      "output": 288,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 457,
+          "stop": "stop",
+          "input": 562,
+          "output": 288,
+          "cached": 0,
+          "tps": 121,
+          "reused": 0,
+          "prefill": 562,
+          "ms": 2839
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "hint",
+      "task": "Saved links",
+      "passed": true,
+      "detail": "7 hidden checks passed",
+      "ms": 2709,
+      "calls": 1,
+      "input": 594,
+      "output": 269,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 468,
+          "stop": "stop",
+          "input": 594,
+          "output": 269,
+          "cached": 0,
+          "tps": 120,
+          "reused": 0,
+          "prefill": 594,
+          "ms": 2702
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "hint",
+      "task": "Article highlights",
+      "passed": true,
+      "detail": "7 hidden checks passed",
+      "ms": 4133,
+      "calls": 1,
+      "input": 576,
+      "output": 434,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 483,
+          "stop": "stop",
+          "input": 576,
+          "output": 434,
+          "cached": 0,
+          "tps": 119,
+          "reused": 0,
+          "prefill": 576,
+          "ms": 4128
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "control",
+      "task": "Article highlights",
+      "passed": true,
+      "detail": "7 hidden checks passed",
+      "ms": 3468,
+      "calls": 1,
+      "input": 544,
+      "output": 364,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 469,
+          "stop": "stop",
+          "input": 544,
+          "output": 364,
+          "cached": 0,
+          "tps": 121,
+          "reused": 0,
+          "prefill": 544,
+          "ms": 3463
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "control",
+      "task": "Queue wait times",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2729,
+      "calls": 1,
+      "input": 571,
+      "output": 262,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 482,
+          "stop": "stop",
+          "input": 571,
+          "output": 262,
+          "cached": 0,
+          "tps": 116,
+          "reused": 0,
+          "prefill": 571,
+          "ms": 2723
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "hint",
+      "task": "Queue wait times",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2711,
+      "calls": 1,
+      "input": 603,
+      "output": 259,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 485,
+          "stop": "stop",
+          "input": 603,
+          "output": 259,
+          "cached": 0,
+          "tps": 116,
+          "reused": 0,
+          "prefill": 603,
+          "ms": 2706
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "control",
+      "task": "Theme migration",
+      "passed": true,
+      "detail": "30 hidden checks passed",
+      "ms": 2761,
+      "calls": 1,
+      "input": 547,
+      "output": 271,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 460,
+          "stop": "stop",
+          "input": 547,
+          "output": 271,
+          "cached": 0,
+          "tps": 118,
+          "reused": 0,
+          "prefill": 547,
+          "ms": 2756
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "hint",
+      "task": "Theme migration",
+      "passed": true,
+      "detail": "30 hidden checks passed",
+      "ms": 2746,
+      "calls": 1,
+      "input": 579,
+      "output": 262,
+      "tools": 4,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 476,
+          "stop": "stop",
+          "input": 579,
+          "output": 262,
+          "cached": 0,
+          "tps": 115,
+          "reused": 0,
+          "prefill": 579,
+          "ms": 2741
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "hint",
+      "task": "Playback queue",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 3270,
+      "calls": 1,
+      "input": 623,
+      "output": 323,
+      "tools": 5,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 497,
+          "stop": "stop",
+          "input": 623,
+          "output": 323,
+          "cached": 0,
+          "tps": 116,
+          "reused": 0,
+          "prefill": 623,
+          "ms": 3263
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "control",
+      "task": "Playback queue",
+      "passed": true,
+      "detail": "6 hidden checks passed",
+      "ms": 2839,
+      "calls": 1,
+      "input": 591,
+      "output": 281,
+      "tools": 5,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 478,
+          "stop": "stop",
+          "input": 591,
+          "output": 281,
+          "cached": 0,
+          "tps": 119,
+          "reused": 0,
+          "prefill": 591,
+          "ms": 2833
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "hint",
+      "task": "Shop checkout",
+      "passed": true,
+      "detail": "8 hidden checks passed",
+      "ms": 3230,
+      "calls": 1,
+      "input": 650,
+      "output": 291,
+      "tools": 5,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 1,
+          "firstMs": 703,
+          "stop": "stop",
+          "input": 650,
+          "output": 291,
+          "cached": 0,
+          "tps": 116,
+          "reused": 0,
+          "prefill": 650,
+          "ms": 3200
+        }
+      ]
+    },
+    {
+      "seed": 271,
+      "arm": "control",
+      "task": "Shop checkout",
+      "passed": true,
+      "detail": "8 hidden checks passed",
+      "ms": 3026,
+      "calls": 1,
+      "input": 618,
+      "output": 291,
+      "tools": 5,
+      "examples": [],
+      "timings": [
+        {
+          "loadMs": 0,
+          "firstMs": 549,
+          "stop": "stop",
+          "input": 618,
+          "output": 291,
+          "cached": 0,
+          "tps": 117,
+          "reused": 0,
+          "prefill": 618,
+          "ms": 3019
+        }
+      ]
+    }
+  ],
+  "warm": {
+    "loadMs": 5523,
+    "firstMs": 220,
+    "stop": "stop",
+    "input": 15,
+    "output": 3,
+    "cached": 0,
+    "tps": 23,
+    "reused": 0,
+    "prefill": 15,
+    "ms": 5829
+  },
+  "restarts": [
+    76
+  ]
+}

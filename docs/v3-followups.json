@@ -1,0 +1,97 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "rows": [
+    {
+      "prompt": "explain physics in 100 words",
+      "route": "chat",
+      "tools": [],
+      "answer": "Physics studies matter, energy, and their interactions. It explains how objects move through space. Gravity pulls planets into orbit. Electromagnetism governs light and electricity. Quantum mechanics describes subatomic particles. Thermodynamics tracks heat and work. Relativity connects space and time. Physicists use math to model reality. They test theories with experiments. Laws like conservation of energy hold true. Forces shape the universe’s structure. Atoms build all visible matter. Waves carry information across distances. Fields influence particle behavior. Symmetries underpin fundamental laws. Physics bridges the microscopic and cosmic scales. It reveals nature’s hidden rules. Understanding physics improves technology. It powers modern engineering.",
+      "elapsed": 12706,
+      "stats": [
+        {
+          "loadMs": 10464,
+          "context": 40960,
+          "depth": "adaptive",
+          "engine": "flyx",
+          "firstMs": 578,
+          "stop": "stop",
+          "input": 116,
+          "output": 150,
+          "cached": 0,
+          "decoded": 150,
+          "perRound": 2.0694444444444446,
+          "accepted": 77,
+          "drafted": 254,
+          "decodeTime": 1620.0670999884605,
+          "decodeMs": 1620,
+          "prefillMs": 574.0297999978065,
+          "tps": 92,
+          "ms": 12697,
+          "words": 100,
+          "targetWords": 100,
+          "draftWords": 109
+        }
+      ]
+    },
+    {
+      "prompt": "why?",
+      "route": "chat",
+      "tools": [],
+      "answer": "Physics exists to explain *why* the universe behaves the way it does. It seeks the fundamental rules governing matter and energy. By understanding these laws, we can predict natural phenomena. This knowledge allows us to build technology, from computers to rockets. It satisfies our curiosity about reality. Physics provides a framework for understanding existence.",
+      "elapsed": 1723,
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": "adaptive",
+          "engine": "flyx",
+          "firstMs": 819,
+          "stop": "stop",
+          "input": 246,
+          "output": 65,
+          "cached": 0,
+          "decoded": 65,
+          "perRound": 2.56,
+          "accepted": 39,
+          "drafted": 131,
+          "decodeTime": 640.8123000264168,
+          "decodeMs": 641,
+          "prefillMs": 815.1527000069618,
+          "tps": 100,
+          "ms": 1723,
+          "words": 54
+        }
+      ]
+    },
+    {
+      "prompt": "why not",
+      "route": "chat",
+      "tools": [],
+      "answer": "Physics is not a choice; it is the reality we inhabit. The laws of physics do not exist because we study them; they exist independently. We cannot choose \"not\" to have gravity, electromagnetism, or quantum mechanics. These principles are inherent to the structure of the universe. If they did not exist, matter, energy, and space-time as we know them would not exist. Therefore, physics is not something we can opt out of; it is the fundamental operating system of existence.",
+      "elapsed": 982,
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": "adaptive",
+          "engine": "flyx",
+          "firstMs": 51,
+          "stop": "stop",
+          "input": 326,
+          "output": 101,
+          "cached": 310,
+          "decoded": 101,
+          "perRound": 2.6315789473684212,
+          "accepted": 62,
+          "drafted": 178,
+          "decodeTime": 902.0776999592781,
+          "decodeMs": 902,
+          "prefillMs": 49.41930001974106,
+          "tps": 111,
+          "ms": 982,
+          "words": 80
+        }
+      ]
+    }
+  ]
+}

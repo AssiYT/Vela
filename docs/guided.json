@@ -1,0 +1,182 @@
+{
+  "model": "Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+  "warm": {
+    "loadMs": 6590,
+    "firstMs": 164,
+    "stop": "stop",
+    "input": 15,
+    "output": 3,
+    "cached": 0,
+    "tps": 89,
+    "reused": 0,
+    "prefill": 15,
+    "ms": 6776
+  },
+  "mtp": false,
+  "examples": "2",
+  "runs": {
+    "auto": {
+      "rows": [
+        {
+          "task": "Focus timer",
+          "passed": false,
+          "detail": "No staged edits",
+          "ms": 6728,
+          "calls": 2,
+          "input": 1410,
+          "output": 748,
+          "tools": 2,
+          "examples": []
+        },
+        {
+          "task": "Shop checkout",
+          "passed": false,
+          "detail": "round half a cent up",
+          "ms": 11016,
+          "calls": 2,
+          "input": 1626,
+          "output": 1105,
+          "tools": 6,
+          "examples": [
+            "Examples unavailable. Only static checks ran."
+          ]
+        },
+        {
+          "task": "Saved links",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 3002,
+          "calls": 1,
+          "input": 733,
+          "output": 479,
+          "tools": 5,
+          "examples": [
+            "Examples unavailable. Only static checks ran."
+          ]
+        },
+        {
+          "task": "Contact export",
+          "passed": false,
+          "detail": "No staged edits",
+          "ms": 6144,
+          "calls": 2,
+          "input": 1498,
+          "output": 976,
+          "tools": 2,
+          "examples": []
+        },
+        {
+          "task": "Theme migration",
+          "passed": false,
+          "detail": "parse null",
+          "ms": 5207,
+          "calls": 1,
+          "input": 718,
+          "output": 849,
+          "tools": 5,
+          "examples": [
+            "Examples unavailable. Only static checks ran."
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "loadMs": 0,
+          "firstMs": 283,
+          "stop": "stop",
+          "input": 681,
+          "output": 345,
+          "cached": 0,
+          "tps": 137,
+          "reused": 0,
+          "prefill": 681,
+          "ms": 2796
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 115,
+          "stop": "stop",
+          "input": 729,
+          "output": 403,
+          "cached": 677,
+          "tps": 106,
+          "reused": 677,
+          "prefill": 52,
+          "ms": 3919
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 2216,
+          "stop": "stop",
+          "input": 789,
+          "output": 717,
+          "cached": 476,
+          "tps": 114,
+          "reused": 476,
+          "prefill": 313,
+          "ms": 8513
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 113,
+          "stop": "stop",
+          "input": 837,
+          "output": 388,
+          "cached": 785,
+          "tps": 164,
+          "reused": 785,
+          "prefill": 52,
+          "ms": 2476
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 160,
+          "stop": "stop",
+          "input": 733,
+          "output": 479,
+          "cached": 476,
+          "tps": 169,
+          "reused": 476,
+          "prefill": 257,
+          "ms": 2996
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 135,
+          "stop": "stop",
+          "input": 725,
+          "output": 539,
+          "cached": 476,
+          "tps": 164,
+          "reused": 476,
+          "prefill": 249,
+          "ms": 3406
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 100,
+          "stop": "stop",
+          "input": 773,
+          "output": 437,
+          "cached": 721,
+          "tps": 166,
+          "reused": 721,
+          "prefill": 52,
+          "ms": 2735
+        },
+        {
+          "loadMs": 0,
+          "firstMs": 130,
+          "stop": "stop",
+          "input": 718,
+          "output": 849,
+          "cached": 476,
+          "tps": 167,
+          "reused": 476,
+          "prefill": 242,
+          "ms": 5201
+        }
+      ]
+    }
+  }
+}

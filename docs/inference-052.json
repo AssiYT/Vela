@@ -1,0 +1,4387 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "context": 40960,
+  "draftSha256": "1a25c56858e1ebe93f2718ac1d49d1151f9323325c1bbfd6209370f4db131ebd",
+  "portfolio": [
+    {
+      "seed": 42,
+      "version": "0.5.1",
+      "chunk": "auto",
+      "rows": [
+        {
+          "task": "Focus timer",
+          "ms": 2284,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "649a045d9831b8f795ab89f8a39ed004dc8b7792e78b489b5bd89749ce31bce4",
+              "hash": "67ad7c73132af471af1d5ea649706088a23312a637bd703828700932d8aff2d4",
+              "decoded": 379,
+              "prefillMs": 344.7897999994457,
+              "decodeTime": 1850.3812000006437,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Shop checkout",
+          "ms": 2752,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "44ddaccb033c4ac68108f127a1c50e3ed55ff449da84fd0cf45b2fe0d942f7b4",
+              "hash": "f989d8897558095476cbed32398fccc255f0e88251146296d0a85f3743901ac4",
+              "decoded": 488,
+              "prefillMs": 412.923900000751,
+              "decodeTime": 2280.701500002295,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Saved links",
+          "ms": 2459,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "47d3d40c2a04c538c549d2bbb259672390f5c04b1d05e431f3febc163e483ac5",
+              "hash": "ff78732aeaa065ec9939c24eaa2ef7b40b153cb04237c84442a1f07cfcddbfd2",
+              "decoded": 354,
+              "prefillMs": 391.0806999988854,
+              "decodeTime": 2011.3892999999225,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Contact export",
+          "ms": 2073,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "fc8202745c30b59f237969b3d74eccd3d88c0c078c12bfd6edfd4ebc6ef4a3d0",
+              "hash": "6dc1db887214eebdd41cf15ef714372967aa4e909674fcb9457b5a0d6f68d026",
+              "decoded": 333,
+              "prefillMs": 367.1367999985814,
+              "decodeTime": 1672.6479000002146,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Theme migration",
+          "ms": 1617,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "f9d6efb5554fc6a6b3fcd423c02ed69e31c36dab8b42e08e44d030cc567a4a5a",
+              "hash": "b44b58f8601a3f3651edc32677448e83682504859527a3bac68cf45a41a1c410",
+              "decoded": 240,
+              "prefillMs": 382.757500000298,
+              "decodeTime": 1209.7444000020623,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Studio bookings",
+          "ms": 1944,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "ddf9c9b0a69939721b3ef73ea49eb87fd187a5249bcbe0dffb841f60c4b0b03d",
+              "hash": "6d3dfc871172dd73010bdfd3219ccdfb6a25e7e3d955d61b1a3629dbe04b3be4",
+              "decoded": 305,
+              "prefillMs": 433.1246000006795,
+              "decodeTime": 1482.5901000015438,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Local audience report",
+          "ms": 1864,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "3c36558a4f0da5e46eb956ccbb405662b3965df98dc2dd0809aafb8d6cb0897a",
+              "hash": "798b15d6c67133c628e63042b4a71be2c8d4e14db630e6a91d607dc613d8578d",
+              "decoded": 328,
+              "prefillMs": 389.1156999990344,
+              "decodeTime": 1442.8211999982595,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Article highlights",
+          "ms": 3944,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "02d9f118c173795331b896cc133b5a3f522776ccea2abdf6143c28d7341cf0a7",
+              "hash": "b0d5bdecb454c29c2321b875be80317bc2cae8a239f0bfedbc02b21dcfd2d80e",
+              "decoded": 492,
+              "prefillMs": 356.24509999901056,
+              "decodeTime": 1938.0144000016153,
+              "cached": 0
+            },
+            {
+              "promptHash": "7920e4646bdc946dc02110376b7021c837b588996dc75abf25bdeb460da55675",
+              "hash": "d7fcb1d05179c3fbef79f33bbfef362075106577c391701fe530833d711bbded",
+              "decoded": 289,
+              "prefillMs": 126.3779999986291,
+              "decodeTime": 1458.4048000015318,
+              "cached": 608
+            }
+          ]
+        },
+        {
+          "task": "Autosave races",
+          "ms": 2183,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "9f9b5792bd65b54d93b31d783ab4f6b1140a278ccf3c87241574383978abeb12",
+              "hash": "45e34e8bb7766029e410cd7dae0ff320c766325a952dcaf0c830d6e8275e2e75",
+              "decoded": 313,
+              "prefillMs": 414.90469999983907,
+              "decodeTime": 1742.1592999994755,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Playback queue",
+          "ms": 2796,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "cc3013809f5563247a160842be79ab451f839712f80bca11bb4ae1a10275c787",
+              "hash": "a36112f0e8dcd5902ca740ce43159f0a016b6be7904351c2b1e2930c74c5abf7",
+              "decoded": 458,
+              "prefillMs": 397.2870999984443,
+              "decodeTime": 2372.269500002265,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Photo imports",
+          "ms": 1809,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "a7bf99e1941a20728808c9d9921b85d93e41ecdb19b29a1fdc364ab7ff567451",
+              "hash": "34bf5003386aa3e5167fdcbfa841467dab4f8416fc7440dd1fe271d580417a42",
+              "decoded": 305,
+              "prefillMs": 385.7538999989629,
+              "decodeTime": 1397.7494999989867,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Parcel quotes",
+          "ms": 2756,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "bb74406b83adb19b70104297ddcf6f952a276748b33d9c799e3b3d7c9b5ee5b9",
+              "hash": "265fffdd0292ceb26a7573d03dbd3c3b242a490f6b431ecae8ff078975e9f193",
+              "decoded": 448,
+              "prefillMs": 362.0388999991119,
+              "decodeTime": 2369.4846000000834,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Queue wait times",
+          "ms": 3826,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "3a680c46fa2b6163821d6d553b96a00e52f612b3dd2135d6e231e03b9c549bda",
+              "hash": "2f5bde0925311791a3c4f4c53d52ee130bf47f557801b86d37677e22ad8d506e",
+              "decoded": 650,
+              "prefillMs": 399.3750999979675,
+              "decodeTime": 3400.7498000003397,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Help disclosure",
+          "ms": 2133,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "d919e35980bc6a9672a00728450658035fd8f7d0309a31c5f7b54222c087e21e",
+              "hash": "9553a838ad157b43725af6bb35dffa477e8f9268c7d7e26d3e4d94bffed412ca",
+              "decoded": 300,
+              "prefillMs": 439.17540000006557,
+              "decodeTime": 1662.8925999999046,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Ticket picker",
+          "ms": 2203,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "7657cc274ed44ba01d88c8f38c7ff0ca67ba46b326871d4d26bb887afd820f08",
+              "hash": "17c5ac8cec13e19fbeb0c3f589b1be001efcd68de74903d050e99d0f2f438419",
+              "decoded": 387,
+              "prefillMs": 606.0207000002265,
+              "decodeTime": 1564.5644000023603,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Profile bio",
+          "ms": 3190,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "74c2ed0b2701d8719f077ff8a4ca70089980b9cdde621f86e83331e34538ef33",
+              "hash": "c3ffea12661def2157368fb25ff4bdab42378a92f2d2383bbb45411930c21571",
+              "decoded": 433,
+              "prefillMs": 705.4402000010014,
+              "decodeTime": 2454.251599997282,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Quiet mode",
+          "ms": 3335,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "550219de28aa1a7bfcd05d7f59d4f1e46d1fa0472416ab74bc163dc6c9066903",
+              "hash": "dc363e55e5a7162073b426f431c7e5d24e27813d12aad2ef507e8498c8890347",
+              "decoded": 508,
+              "prefillMs": 703.8193000033498,
+              "decodeTime": 2601.635499998927,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Inline rename",
+          "ms": 3311,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "aebc5f9c8b30de9ca43060feefe6304bdaf21248e77260f1e41b79055ebca7ec",
+              "hash": "14ee3bb0c8d8f23031d2a3cc70221f220d8455ef3310780a5218be873b21899f",
+              "decoded": 568,
+              "prefillMs": 716.4820000007749,
+              "decodeTime": 2570.271700002253,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Location suggestions",
+          "ms": 2387,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "41a5651af28eac2d7a9c96c702f42584ada2519e8310c1bbb2295a0fb8660131",
+              "hash": "e0f9604d5b823592568d733eaba1bbc5af65b3b369456e7b6ac6e626641d0ad1",
+              "decoded": 325,
+              "prefillMs": 936.478900000453,
+              "decodeTime": 1405.8822000026703,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Warehouse pick lists",
+          "ms": 3266,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "8442fbbcd7e4254d4b1b33e914a6fbcc611a5cf166ec23f028e750d1b319ccd0",
+              "hash": "4223daad4e420825902eaf866764da8fb89bdbea526f0a2b7e5e31843641a924",
+              "decoded": 560,
+              "prefillMs": 236.87510000169277,
+              "decodeTime": 2993.3933999985456,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Notebook outline",
+          "ms": 3097,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "08ea8c5ea27824cd37ddb6fa407305229ee2a6882ce0b249c66f188ac0fdeacd",
+              "hash": "efb06847bf6740946acf9b4558128d9559ae6d4cc1027dbd4ecf0511b7eecc3e",
+              "decoded": 573,
+              "prefillMs": 232.26230000331998,
+              "decodeTime": 2830.8222999982536,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Store credit",
+          "ms": 4049,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "019dde545742a2a72df3415a24fce60a63806706a2875dad74f0a7e42f7ae1e6",
+              "hash": "5ae82fce0bfb9480cea591488912bb306aba7202f61e23f62abd10d619e92a8e",
+              "decoded": 718,
+              "prefillMs": 229.8808999992907,
+              "decodeTime": 3788.799699999392,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Campaign templates",
+          "ms": 3898,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "8ed9817ec93b054b414e4491d45093772f236093b01366016ae8d2467cc8725a",
+              "hash": "7bab6dbd8d0c51d81bb724ad513531f34e14eeae6031461633d7924174e8bba5",
+              "decoded": 693,
+              "prefillMs": 221.93890000134706,
+              "decodeTime": 3645.7089000009,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Release scheduler",
+          "ms": 3156,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "b5079146aef7f10a1fa9b95417ba001eaafde2d79f7d6d8fd4bd0ae071b51448",
+              "hash": "f318fd4dd614cb08f02287a26547c6082b132457dd2803486997ce01e47f84a0",
+              "decoded": 522,
+              "prefillMs": 231.9915999993682,
+              "decodeTime": 2889.564099997282,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Editor batch changes",
+          "ms": 3946,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "2afbeb712327e0e3c432aa57f28b48332c44656e6eb745f2e8586f9774550375",
+              "hash": "396cf1c902d962844c6caed43eb0533ffbc7a9a3ae299a17be6eba55c61e39fe",
+              "decoded": 789,
+              "prefillMs": 243.16789999976754,
+              "decodeTime": 3674.6297999992967,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Merge imported contacts",
+          "ms": 4732,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "429616a0f359bc30f7dea945c757d311c9d0d11d6cce70e4e310ad8d0f0dd27a",
+              "hash": "15b24d1d4dd8a1639180a284e33450e5debcd006e324da17e5b53e766e20bfe7",
+              "decoded": 871,
+              "prefillMs": 247.62870000302792,
+              "decodeTime": 4456.344799999148,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Canvas drag history",
+          "ms": 3071,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "81b699864ba1415ba3e2cf09193e67d1b296e005401b266afdbde7bfb40ef412",
+              "hash": "1a025d64f3440f0cb10501d58eb81133be304811cea2fa6364c69cf0153ec59f",
+              "decoded": 480,
+              "prefillMs": 217.78940000012517,
+              "decodeTime": 2261.897799998522,
+              "cached": 448
+            },
+            {
+              "promptHash": "e747afe7b398125ce0b5a1555c9c6af122321696004c8df9e200b655762ada24",
+              "hash": "601c0a103ec47888df414407144e9821fb72d2b08a8d5dbdb27219f635808e3b",
+              "decoded": 66,
+              "prefillMs": 103.04959999769926,
+              "decodeTime": 452.8163000009954,
+              "cached": 1209
+            }
+          ]
+        },
+        {
+          "task": "Dinner split",
+          "ms": 2928,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "2b5d60daac3bdeb58077064cfa41041f3a758f6f8538893eeb767bbfb2996407",
+              "hash": "c7a7d805b2830c81bfd3c0dd7e310816e1fb47634b2838cc0a85b5d52debefd0",
+              "decoded": 569,
+              "prefillMs": 233.26460000127554,
+              "decodeTime": 2663.78579999879,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Event signup waitlist",
+          "ms": 3986,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "60393055fa3e6f5ec006fd4daf0114f672f2039c1d0dc6f0658301d0ba47a729",
+              "hash": "026b1440eb2563687d5d50e70969ab230a168910d12bfc7da12c19f36e79c3e2",
+              "decoded": 802,
+              "prefillMs": 219.55079999938607,
+              "decodeTime": 3739.2569000013173,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "SRT subtitle timing editor",
+          "ms": 3515,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "b599a68a488982c46d81fdb08a602f2f2af5b9c1a1363abd8c292f3bd1ca9844",
+              "hash": "785a2288a230964bcd78dc889af6921535edf9797db3f72f1752ce8a86ee467e",
+              "decoded": 693,
+              "prefillMs": 717.6651000007987,
+              "decodeTime": 2775.755800001323,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Responsive photo gallery",
+          "ms": 5473,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "52f4857ace3f1ffa97d404299a75306b269cbc30b3b341232de139e4475d4278",
+              "hash": "560baa496b78e17524c339451db94936e065e1c043c531a5040f9937a94dcb5e",
+              "decoded": 1010,
+              "prefillMs": 712.8722999989986,
+              "decodeTime": 4733.859400000423,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Live swatch contrast",
+          "ms": 4294,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "4fe5453f58107cee9a376c935d6b9b3161be9cec7021c49146f6ccf18e6bf86e",
+              "hash": "8546b41d5f1a1ce65234bf183a315b4a85052c4befc2a7116c364c57b6626d93",
+              "decoded": 741,
+              "prefillMs": 743.1140000000596,
+              "decodeTime": 3522.3343000002205,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Tab strip drop targets",
+          "ms": 5592,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "e634db1d9475beaaccdb2aec21af95fb3a3beb3817893077d8ce69131e12ed56",
+              "hash": "de45caf86f6eef867e8b40dc48ddfad97fd02f628cb7966a69489b14f185d939",
+              "decoded": 638,
+              "prefillMs": 234.94290000200272,
+              "decodeTime": 3433.452300000936,
+              "cached": 448
+            },
+            {
+              "promptHash": "2b0c02b568ba28c0460a281afcb775709ca94fa3253b541761e84895957c105a",
+              "hash": "d1b0e5ddb951ed2b8a9a6c16ac387a06f53e87305ff84f2eb508d771baddd2b2",
+              "decoded": 354,
+              "prefillMs": 99.27689999714494,
+              "decodeTime": 1799.5883999988437,
+              "cached": 736
+            }
+          ]
+        },
+        {
+          "task": "Markdown outline editor",
+          "ms": 8899,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "ec1bd11aaec66be0e3ab9613585cf74626e9bfc0e3d4f9e3086a2895c96d10b8",
+              "hash": "68e3173050bdf7c70c9f654f33c55d5467f9313e46504a488098e7d4533195f3",
+              "decoded": 1632,
+              "prefillMs": 681.0087999999523,
+              "decodeTime": 8188.534800000489,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Unread inbox cards",
+          "ms": 1740,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "c1a3223c3cca62ce02978253825314457c5c1eca6a72aafd9aaced5aa8a55df8",
+              "hash": "6e6be2ad36b52f45b09f08888e5fc157cb2b506d33c338fd690cd51f66657939",
+              "decoded": 347,
+              "prefillMs": 186.1350999996066,
+              "decodeTime": 1526.0570000000298,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Profile banner crop",
+          "ms": 1474,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "e393b0e0e9643bcc85a936f599553bf5f6e02b1be99eb7e1b0ba3ac8cd79abc2",
+              "hash": "eff50a059bde995defa63e4999968643770d8bb6e7db6a0218c94c29a8a2fbf2",
+              "decoded": 297,
+              "prefillMs": 170.61419999971986,
+              "decodeTime": 1281.908900000155,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Word game feedback",
+          "ms": 2848,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "5d734531ab79c494cb2dbb24e2f77a1dad4369290259470e149796c6e1120cac",
+              "hash": "1884251e396b4f0d5d691305c885f4af0d6e846800f9aa3d14951d6b1914e722",
+              "decoded": 547,
+              "prefillMs": 157.29910000041127,
+              "decodeTime": 2671.4100999981165,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Bulk selection",
+          "ms": 2837,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "09ae2909b40ab71340a71a35303b229c3b16c1e09e0213a7b28812ea79142f14",
+              "hash": "98d48b8a722665c573aa1b3f61521bd2aa9274e762de6a0db02eb4cd8562527d",
+              "decoded": 474,
+              "prefillMs": 160.05389999970794,
+              "decodeTime": 2654.4149000011384,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Podcast cuts",
+          "ms": 20926,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "b13efb33585ce3974e9fdbc0966322a8557ee9c419cccdad8f764fbbffd0546e",
+              "hash": "7537e2c985c4d65f4922f1297e2b750142c856976172c4e8f99d69d565209648",
+              "decoded": 4608,
+              "prefillMs": 175.73560000211,
+              "decodeTime": 18887.20060000196,
+              "cached": 448
+            },
+            {
+              "promptHash": "b1774134d4f5108023f39261e116b0e19253f026bae383e80b31cb38e8e86e8a",
+              "hash": "35a6a12e334de436bb7656fd73825699734350462252d562da4a20c5c09a35e2",
+              "decoded": 337,
+              "prefillMs": 151.7694000005722,
+              "decodeTime": 1669.4171000011265,
+              "cached": 640
+            }
+          ]
+        },
+        {
+          "task": "Weekly opening hours",
+          "ms": 7749,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "34089fb51debafe9ffc57faab2d152e087a907a6b48015f226958eb2d67f2db9",
+              "hash": "80ca406b397075c748fbf75a4f6fdf3d93a43690208bd89c57aaf3fe4db7dc5e",
+              "decoded": 1422,
+              "prefillMs": 192.98809999972582,
+              "decodeTime": 4951.8038000017405,
+              "cached": 448
+            },
+            {
+              "promptHash": "fae3f3dab3e1e5ef96fff673dd706e4115765f626259cb4047d9af74e2047326",
+              "hash": "fe09f1ec53b5e8725684cdda3806c6001e2858955548a04c70551415096b3b31",
+              "decoded": 453,
+              "prefillMs": 100.94870000332594,
+              "decodeTime": 2475.13580000028,
+              "cached": 672
+            }
+          ]
+        },
+        {
+          "task": "Upload name collisions",
+          "ms": 1305,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "2adfe43a8c5ec5bdde6c6c5eb36f89343e185649153ac71a37e2290c65408ac2",
+              "hash": "70c87d6e5270faacdf11aade3fbf1eb1513d1638703f1d182dd96594d705408d",
+              "decoded": 223,
+              "prefillMs": 164.78370000049472,
+              "decodeTime": 1120.2916000001132,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Results pagination",
+          "ms": 2249,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "77a51ac043d668a71a46845c52930a0af2fbe8046cc12791b4066da27a0a1c9b",
+              "hash": "f3245cd75f7bc35d9c2ac038969b9f92753c38e6db0bee78b113c0075f01c77d",
+              "decoded": 447,
+              "prefillMs": 204.10710000246763,
+              "decodeTime": 2022.3130999989808,
+              "cached": 448
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "version": "0.5.1",
+      "chunk": 192,
+      "rows": [
+        {
+          "task": "Focus timer",
+          "ms": 2354,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "649a045d9831b8f795ab89f8a39ed004dc8b7792e78b489b5bd89749ce31bce4",
+              "hash": "5c68506dd9248d35b97e75de2e9a4da506dd69034f63fbbcffafd8e2293f79d9",
+              "decoded": 317,
+              "prefillMs": 566.3223999999464,
+              "decodeTime": 1707.0084000006318,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Shop checkout",
+          "ms": 2643,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "44ddaccb033c4ac68108f127a1c50e3ed55ff449da84fd0cf45b2fe0d942f7b4",
+              "hash": "7fedf08e899689da752f2bc2fda3a16c5cb8cfb340c04fd2f920026980c2ef0b",
+              "decoded": 481,
+              "prefillMs": 275.2045000009239,
+              "decodeTime": 2326.0518000014126,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Saved links",
+          "ms": 2362,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "47d3d40c2a04c538c549d2bbb259672390f5c04b1d05e431f3febc163e483ac5",
+              "hash": "ff78732aeaa065ec9939c24eaa2ef7b40b153cb04237c84442a1f07cfcddbfd2",
+              "decoded": 354,
+              "prefillMs": 246.36600000038743,
+              "decodeTime": 2064.6950999982655,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Contact export",
+          "ms": 1877,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "fc8202745c30b59f237969b3d74eccd3d88c0c078c12bfd6edfd4ebc6ef4a3d0",
+              "hash": "01360446e03d5d16cee256f70eef95177e6f86cba309f20631227b966071725e",
+              "decoded": 311,
+              "prefillMs": 216.99169999733567,
+              "decodeTime": 1620.0423000007868,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Theme migration",
+          "ms": 1935,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "f9d6efb5554fc6a6b3fcd423c02ed69e31c36dab8b42e08e44d030cc567a4a5a",
+              "hash": "b44b58f8601a3f3651edc32677448e83682504859527a3bac68cf45a41a1c410",
+              "decoded": 240,
+              "prefillMs": 749.4027999974787,
+              "decodeTime": 1162.2983999997377,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Studio bookings",
+          "ms": 2508,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "ddf9c9b0a69939721b3ef73ea49eb87fd187a5249bcbe0dffb841f60c4b0b03d",
+              "hash": "4f1e6b556a3f4382a3268a0164464657780698d88995db057c13e6f09338b5d2",
+              "decoded": 334,
+              "prefillMs": 769.2729999981821,
+              "decodeTime": 1714.1944999992847,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Local audience report",
+          "ms": 2218,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "3c36558a4f0da5e46eb956ccbb405662b3965df98dc2dd0809aafb8d6cb0897a",
+              "hash": "bde3905044458ae80b9e5398b0b1380fb886756749a5e99203fe48368a9b63bc",
+              "decoded": 339,
+              "prefillMs": 771.8821000009775,
+              "decodeTime": 1410.5082000009716,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Article highlights",
+          "ms": 4177,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "02d9f118c173795331b896cc133b5a3f522776ccea2abdf6143c28d7341cf0a7",
+              "hash": "f09f7ec34a797967d3c7e02224921fdf670d13f199cd5cdecbf3345bb2745d71",
+              "decoded": 619,
+              "prefillMs": 733.1916000023484,
+              "decodeTime": 3418.9945999979973,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Autosave races",
+          "ms": 2743,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "9f9b5792bd65b54d93b31d783ab4f6b1140a278ccf3c87241574383978abeb12",
+              "hash": "d196ecda1a9bc580ce117dc766614a534ffcc59cecdfa458dbbf5133909bfa55",
+              "decoded": 351,
+              "prefillMs": 777.3288000002503,
+              "decodeTime": 1941.243299998343,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Playback queue",
+          "ms": 2614,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "cc3013809f5563247a160842be79ab451f839712f80bca11bb4ae1a10275c787",
+              "hash": "f3cc5455293d19c26e6bce3660acb17dec54e3114cce50cac54c70b33c9b8ef9",
+              "decoded": 379,
+              "prefillMs": 591.6576000005007,
+              "decodeTime": 1997.6101999990642,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Photo imports",
+          "ms": 3040,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "a7bf99e1941a20728808c9d9921b85d93e41ecdb19b29a1fdc364ab7ff567451",
+              "hash": "5590fc1ee0a7fec6d1d749b8960d843ee825d6a27465337f56eb52087e080cc4",
+              "decoded": 418,
+              "prefillMs": 761.7820999994874,
+              "decodeTime": 2249.9785999991,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Parcel quotes",
+          "ms": 2747,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "bb74406b83adb19b70104297ddcf6f952a276748b33d9c799e3b3d7c9b5ee5b9",
+              "hash": "265fffdd0292ceb26a7573d03dbd3c3b242a490f6b431ecae8ff078975e9f193",
+              "decoded": 448,
+              "prefillMs": 221.53730000182986,
+              "decodeTime": 2499.5925999991596,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Queue wait times",
+          "ms": 3224,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "3a680c46fa2b6163821d6d553b96a00e52f612b3dd2135d6e231e03b9c549bda",
+              "hash": "311fe16785f83cbcf29f83e15575991d8a976e158d37e914ca82b40a21f35fc9",
+              "decoded": 468,
+              "prefillMs": 599.1986999996006,
+              "decodeTime": 2598.763499997556,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Help disclosure",
+          "ms": 3218,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "d919e35980bc6a9672a00728450658035fd8f7d0309a31c5f7b54222c087e21e",
+              "hash": "1ddf14be313a34ea2d91219c86a2a1987a1c93f2bbff6565ffb706857c6ab880",
+              "decoded": 408,
+              "prefillMs": 821.5744000002742,
+              "decodeTime": 2363.218100000173,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Ticket picker",
+          "ms": 2026,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "7657cc274ed44ba01d88c8f38c7ff0ca67ba46b326871d4d26bb887afd820f08",
+              "hash": "17c5ac8cec13e19fbeb0c3f589b1be001efcd68de74903d050e99d0f2f438419",
+              "decoded": 387,
+              "prefillMs": 446.92079999670386,
+              "decodeTime": 1550.2534999996424,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Profile bio",
+          "ms": 2603,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "74c2ed0b2701d8719f077ff8a4ca70089980b9cdde621f86e83331e34538ef33",
+              "hash": "41862fc5c955eea3136531c9fb76f787dca8d9d5bfb9702f92447f802f0200f4",
+              "decoded": 411,
+              "prefillMs": 348.1419999971986,
+              "decodeTime": 2221.231899999082,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Quiet mode",
+          "ms": 2865,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "550219de28aa1a7bfcd05d7f59d4f1e46d1fa0472416ab74bc163dc6c9066903",
+              "hash": "06afea73d13ddeef0326670528acb21c887e272421193f4a22963f9623925461",
+              "decoded": 507,
+              "prefillMs": 343.0088999979198,
+              "decodeTime": 2487.17669999972,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Inline rename",
+          "ms": 2972,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "aebc5f9c8b30de9ca43060feefe6304bdaf21248e77260f1e41b79055ebca7ec",
+              "hash": "14ee3bb0c8d8f23031d2a3cc70221f220d8455ef3310780a5218be873b21899f",
+              "decoded": 568,
+              "prefillMs": 360.783400002867,
+              "decodeTime": 2581.1057000011206,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Location suggestions",
+          "ms": 1870,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "41a5651af28eac2d7a9c96c702f42584ada2519e8310c1bbb2295a0fb8660131",
+              "hash": "e0f9604d5b823592568d733eaba1bbc5af65b3b369456e7b6ac6e626641d0ad1",
+              "decoded": 325,
+              "prefillMs": 343.8064999990165,
+              "decodeTime": 1497.2331999987364,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Warehouse pick lists",
+          "ms": 3388,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "8442fbbcd7e4254d4b1b33e914a6fbcc611a5cf166ec23f028e750d1b319ccd0",
+              "hash": "4223daad4e420825902eaf866764da8fb89bdbea526f0a2b7e5e31843641a924",
+              "decoded": 560,
+              "prefillMs": 296.8361000008881,
+              "decodeTime": 3050.8317999988794,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Notebook outline",
+          "ms": 3185,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "08ea8c5ea27824cd37ddb6fa407305229ee2a6882ce0b249c66f188ac0fdeacd",
+              "hash": "efb06847bf6740946acf9b4558128d9559ae6d4cc1027dbd4ecf0511b7eecc3e",
+              "decoded": 573,
+              "prefillMs": 304.51619999855757,
+              "decodeTime": 2856.3267999999225,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Store credit",
+          "ms": 4125,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "019dde545742a2a72df3415a24fce60a63806706a2875dad74f0a7e42f7ae1e6",
+              "hash": "5ae82fce0bfb9480cea591488912bb306aba7202f61e23f62abd10d619e92a8e",
+              "decoded": 718,
+              "prefillMs": 299.1562000028789,
+              "decodeTime": 3796.713300000876,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Campaign templates",
+          "ms": 3999,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "8ed9817ec93b054b414e4491d45093772f236093b01366016ae8d2467cc8725a",
+              "hash": "7bab6dbd8d0c51d81bb724ad513531f34e14eeae6031461633d7924174e8bba5",
+              "decoded": 693,
+              "prefillMs": 262.01370000094175,
+              "decodeTime": 3699.6370999999344,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Release scheduler",
+          "ms": 3273,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "b5079146aef7f10a1fa9b95417ba001eaafde2d79f7d6d8fd4bd0ae071b51448",
+              "hash": "f318fd4dd614cb08f02287a26547c6082b132457dd2803486997ce01e47f84a0",
+              "decoded": 522,
+              "prefillMs": 296.65149999782443,
+              "decodeTime": 2947.0098999999464,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Editor batch changes",
+          "ms": 4235,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "2afbeb712327e0e3c432aa57f28b48332c44656e6eb745f2e8586f9774550375",
+              "hash": "396cf1c902d962844c6caed43eb0533ffbc7a9a3ae299a17be6eba55c61e39fe",
+              "decoded": 789,
+              "prefillMs": 298.7017999999225,
+              "decodeTime": 3911.4545999988914,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Merge imported contacts",
+          "ms": 4789,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "429616a0f359bc30f7dea945c757d311c9d0d11d6cce70e4e310ad8d0f0dd27a",
+              "hash": "15b24d1d4dd8a1639180a284e33450e5debcd006e324da17e5b53e766e20bfe7",
+              "decoded": 871,
+              "prefillMs": 287.7677999995649,
+              "decodeTime": 4475.698399998248,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Canvas drag history",
+          "ms": 3184,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "81b699864ba1415ba3e2cf09193e67d1b296e005401b266afdbde7bfb40ef412",
+              "hash": "1a025d64f3440f0cb10501d58eb81133be304811cea2fa6364c69cf0153ec59f",
+              "decoded": 480,
+              "prefillMs": 258.83179999887943,
+              "decodeTime": 2282.4444000013173,
+              "cached": 448
+            },
+            {
+              "promptHash": "e747afe7b398125ce0b5a1555c9c6af122321696004c8df9e200b655762ada24",
+              "hash": "601c0a103ec47888df414407144e9821fb72d2b08a8d5dbdb27219f635808e3b",
+              "decoded": 66,
+              "prefillMs": 111.76329999789596,
+              "decodeTime": 503.65170000121,
+              "cached": 1209
+            }
+          ]
+        },
+        {
+          "task": "Dinner split",
+          "ms": 3011,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "2b5d60daac3bdeb58077064cfa41041f3a758f6f8538893eeb767bbfb2996407",
+              "hash": "c7a7d805b2830c81bfd3c0dd7e310816e1fb47634b2838cc0a85b5d52debefd0",
+              "decoded": 569,
+              "prefillMs": 275.1186999976635,
+              "decodeTime": 2707.544199999422,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Event signup waitlist",
+          "ms": 3948,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "60393055fa3e6f5ec006fd4daf0114f672f2039c1d0dc6f0658301d0ba47a729",
+              "hash": "026b1440eb2563687d5d50e70969ab230a168910d12bfc7da12c19f36e79c3e2",
+              "decoded": 802,
+              "prefillMs": 249.98179999738932,
+              "decodeTime": 3675.7846000008285,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "SRT subtitle timing editor",
+          "ms": 3160,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "b599a68a488982c46d81fdb08a602f2f2af5b9c1a1363abd8c292f3bd1ca9844",
+              "hash": "785a2288a230964bcd78dc889af6921535edf9797db3f72f1752ce8a86ee467e",
+              "decoded": 693,
+              "prefillMs": 354.56480000168085,
+              "decodeTime": 2782.4789999984205,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Responsive photo gallery",
+          "ms": 9834,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "52f4857ace3f1ffa97d404299a75306b269cbc30b3b341232de139e4475d4278",
+              "hash": "57fcb90a74e309f2e4a664361b012fea32a7a8d03798e0bd23399fd4c5b5d0cf",
+              "decoded": 2036,
+              "prefillMs": 332.4283000007272,
+              "decodeTime": 6941.831000000238,
+              "cached": 448
+            },
+            {
+              "promptHash": "e1409df2e425177cb7e5cdd632250d6ce6ca09829abc5527910e865298c80610",
+              "hash": "d9f09644311b2c218076a75f868ff5de895445fb6ad1a8729623be247c8db673",
+              "decoded": 513,
+              "prefillMs": 111.28869999945164,
+              "decodeTime": 2410.13730000332,
+              "cached": 832
+            }
+          ]
+        },
+        {
+          "task": "Live swatch contrast",
+          "ms": 3959,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "4fe5453f58107cee9a376c935d6b9b3161be9cec7021c49146f6ccf18e6bf86e",
+              "hash": "8546b41d5f1a1ce65234bf183a315b4a85052c4befc2a7116c364c57b6626d93",
+              "decoded": 741,
+              "prefillMs": 398.367499999702,
+              "decodeTime": 3535.1708999983966,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Tab strip drop targets",
+          "ms": 5720,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "e634db1d9475beaaccdb2aec21af95fb3a3beb3817893077d8ce69131e12ed56",
+              "hash": "de45caf86f6eef867e8b40dc48ddfad97fd02f628cb7966a69489b14f185d939",
+              "decoded": 638,
+              "prefillMs": 246.99880000203848,
+              "decodeTime": 3521.794999998063,
+              "cached": 448
+            },
+            {
+              "promptHash": "2b0c02b568ba28c0460a281afcb775709ca94fa3253b541761e84895957c105a",
+              "hash": "d1b0e5ddb951ed2b8a9a6c16ac387a06f53e87305ff84f2eb508d771baddd2b2",
+              "decoded": 354,
+              "prefillMs": 108.84989999979734,
+              "decodeTime": 1818.0619999989867,
+              "cached": 736
+            }
+          ]
+        },
+        {
+          "task": "Markdown outline editor",
+          "ms": 8459,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "ec1bd11aaec66be0e3ab9613585cf74626e9bfc0e3d4f9e3086a2895c96d10b8",
+              "hash": "68e3173050bdf7c70c9f654f33c55d5467f9313e46504a488098e7d4533195f3",
+              "decoded": 1632,
+              "prefillMs": 325.5250000022352,
+              "decodeTime": 8114.092500001192,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Unread inbox cards",
+          "ms": 1784,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "c1a3223c3cca62ce02978253825314457c5c1eca6a72aafd9aaced5aa8a55df8",
+              "hash": "6e6be2ad36b52f45b09f08888e5fc157cb2b506d33c338fd690cd51f66657939",
+              "decoded": 347,
+              "prefillMs": 218.11649999767542,
+              "decodeTime": 1541.4858999997377,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Profile banner crop",
+          "ms": 1515,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "e393b0e0e9643bcc85a936f599553bf5f6e02b1be99eb7e1b0ba3ac8cd79abc2",
+              "hash": "eff50a059bde995defa63e4999968643770d8bb6e7db6a0218c94c29a8a2fbf2",
+              "decoded": 297,
+              "prefillMs": 192.6359999999404,
+              "decodeTime": 1302.964699998498,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Word game feedback",
+          "ms": 3217,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "5d734531ab79c494cb2dbb24e2f77a1dad4369290259470e149796c6e1120cac",
+              "hash": "1884251e396b4f0d5d691305c885f4af0d6e846800f9aa3d14951d6b1914e722",
+              "decoded": 547,
+              "prefillMs": 575.3078000023961,
+              "decodeTime": 2615.419500000775,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Bulk selection",
+          "ms": 3247,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "09ae2909b40ab71340a71a35303b229c3b16c1e09e0213a7b28812ea79142f14",
+              "hash": "98d48b8a722665c573aa1b3f61521bd2aa9274e762de6a0db02eb4cd8562527d",
+              "decoded": 474,
+              "prefillMs": 573.3125,
+              "decodeTime": 2651.637499999255,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Podcast cuts",
+          "ms": 20953,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "b13efb33585ce3974e9fdbc0966322a8557ee9c419cccdad8f764fbbffd0546e",
+              "hash": "7537e2c985c4d65f4922f1297e2b750142c856976172c4e8f99d69d565209648",
+              "decoded": 4608,
+              "prefillMs": 223.69289999827743,
+              "decodeTime": 18731.27809999883,
+              "cached": 448
+            },
+            {
+              "promptHash": "b1774134d4f5108023f39261e116b0e19253f026bae383e80b31cb38e8e86e8a",
+              "hash": "35a6a12e334de436bb7656fd73825699734350462252d562da4a20c5c09a35e2",
+              "decoded": 337,
+              "prefillMs": 273.47779999673367,
+              "decodeTime": 1693.514699999243,
+              "cached": 640
+            }
+          ]
+        },
+        {
+          "task": "Weekly opening hours",
+          "ms": 8228,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "34089fb51debafe9ffc57faab2d152e087a907a6b48015f226958eb2d67f2db9",
+              "hash": "80ca406b397075c748fbf75a4f6fdf3d93a43690208bd89c57aaf3fe4db7dc5e",
+              "decoded": 1422,
+              "prefillMs": 484.86040000244975,
+              "decodeTime": 5098.122400000691,
+              "cached": 448
+            },
+            {
+              "promptHash": "fae3f3dab3e1e5ef96fff673dd706e4115765f626259cb4047d9af74e2047326",
+              "hash": "fe09f1ec53b5e8725684cdda3806c6001e2858955548a04c70551415096b3b31",
+              "decoded": 453,
+              "prefillMs": 111.07690000161529,
+              "decodeTime": 2506.027900002897,
+              "cached": 672
+            }
+          ]
+        },
+        {
+          "task": "Upload name collisions",
+          "ms": 1739,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "2adfe43a8c5ec5bdde6c6c5eb36f89343e185649153ac71a37e2290c65408ac2",
+              "hash": "70c87d6e5270faacdf11aade3fbf1eb1513d1638703f1d182dd96594d705408d",
+              "decoded": 223,
+              "prefillMs": 578.4131000004709,
+              "decodeTime": 1142.601399999112,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Results pagination",
+          "ms": 2391,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "77a51ac043d668a71a46845c52930a0af2fbe8046cc12791b4066da27a0a1c9b",
+              "hash": "f3245cd75f7bc35d9c2ac038969b9f92753c38e6db0bee78b113c0075f01c77d",
+              "decoded": 447,
+              "prefillMs": 255.31810000166297,
+              "decodeTime": 2113.449200000614,
+              "cached": 448
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "version": "0.5.2",
+      "chunk": "auto",
+      "rows": [
+        {
+          "task": "Focus timer",
+          "ms": 2661,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "649a045d9831b8f795ab89f8a39ed004dc8b7792e78b489b5bd89749ce31bce4",
+              "hash": "67ad7c73132af471af1d5ea649706088a23312a637bd703828700932d8aff2d4",
+              "decoded": 379,
+              "prefillMs": 725.9255999997258,
+              "decodeTime": 1842.9109000004828,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Shop checkout",
+          "ms": 3166,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "44ddaccb033c4ac68108f127a1c50e3ed55ff449da84fd0cf45b2fe0d942f7b4",
+              "hash": "f989d8897558095476cbed32398fccc255f0e88251146296d0a85f3743901ac4",
+              "decoded": 488,
+              "prefillMs": 758.7593000009656,
+              "decodeTime": 2349.208599999547,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Saved links",
+          "ms": 2870,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "47d3d40c2a04c538c549d2bbb259672390f5c04b1d05e431f3febc163e483ac5",
+              "hash": "ff78732aeaa065ec9939c24eaa2ef7b40b153cb04237c84442a1f07cfcddbfd2",
+              "decoded": 354,
+              "prefillMs": 739.1892000027001,
+              "decodeTime": 2074.3205000013113,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Contact export",
+          "ms": 2461,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "fc8202745c30b59f237969b3d74eccd3d88c0c078c12bfd6edfd4ebc6ef4a3d0",
+              "hash": "6dc1db887214eebdd41cf15ef714372967aa4e909674fcb9457b5a0d6f68d026",
+              "decoded": 333,
+              "prefillMs": 715.132199998945,
+              "decodeTime": 1710.4482000023127,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Theme migration",
+          "ms": 1914,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "f9d6efb5554fc6a6b3fcd423c02ed69e31c36dab8b42e08e44d030cc567a4a5a",
+              "hash": "b44b58f8601a3f3651edc32677448e83682504859527a3bac68cf45a41a1c410",
+              "decoded": 240,
+              "prefillMs": 706.5275999978185,
+              "decodeTime": 1183.6405999995768,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Studio bookings",
+          "ms": 2339,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "ddf9c9b0a69939721b3ef73ea49eb87fd187a5249bcbe0dffb841f60c4b0b03d",
+              "hash": "6d3dfc871172dd73010bdfd3219ccdfb6a25e7e3d955d61b1a3629dbe04b3be4",
+              "decoded": 305,
+              "prefillMs": 748.9926999993622,
+              "decodeTime": 1557.2118000015616,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Local audience report",
+          "ms": 2216,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "3c36558a4f0da5e46eb956ccbb405662b3965df98dc2dd0809aafb8d6cb0897a",
+              "hash": "798b15d6c67133c628e63042b4a71be2c8d4e14db630e6a91d607dc613d8578d",
+              "decoded": 328,
+              "prefillMs": 745.1798000000417,
+              "decodeTime": 1435.6576000005007,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Article highlights",
+          "ms": 4308,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "02d9f118c173795331b896cc133b5a3f522776ccea2abdf6143c28d7341cf0a7",
+              "hash": "b0d5bdecb454c29c2321b875be80317bc2cae8a239f0bfedbc02b21dcfd2d80e",
+              "decoded": 492,
+              "prefillMs": 707.257500000298,
+              "decodeTime": 1955.763100001961,
+              "cached": 0
+            },
+            {
+              "promptHash": "7920e4646bdc946dc02110376b7021c837b588996dc75abf25bdeb460da55675",
+              "hash": "d7fcb1d05179c3fbef79f33bbfef362075106577c391701fe530833d711bbded",
+              "decoded": 289,
+              "prefillMs": 130.8247999995947,
+              "decodeTime": 1455.4024000018835,
+              "cached": 608
+            }
+          ]
+        },
+        {
+          "task": "Autosave races",
+          "ms": 2587,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "9f9b5792bd65b54d93b31d783ab4f6b1140a278ccf3c87241574383978abeb12",
+              "hash": "45e34e8bb7766029e410cd7dae0ff320c766325a952dcaf0c830d6e8275e2e75",
+              "decoded": 313,
+              "prefillMs": 743.2855000011623,
+              "decodeTime": 1817.4796000011265,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Playback queue",
+          "ms": 2935,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "cc3013809f5563247a160842be79ab451f839712f80bca11bb4ae1a10275c787",
+              "hash": "a36112f0e8dcd5902ca740ce43159f0a016b6be7904351c2b1e2930c74c5abf7",
+              "decoded": 458,
+              "prefillMs": 762.8166999965906,
+              "decodeTime": 2146.4174000024796,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Photo imports",
+          "ms": 2200,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "a7bf99e1941a20728808c9d9921b85d93e41ecdb19b29a1fdc364ab7ff567451",
+              "hash": "34bf5003386aa3e5167fdcbfa841467dab4f8416fc7440dd1fe271d580417a42",
+              "decoded": 305,
+              "prefillMs": 740.9047999978065,
+              "decodeTime": 1423.9199999980628,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Parcel quotes",
+          "ms": 3093,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "bb74406b83adb19b70104297ddcf6f952a276748b33d9c799e3b3d7c9b5ee5b9",
+              "hash": "265fffdd0292ceb26a7573d03dbd3c3b242a490f6b431ecae8ff078975e9f193",
+              "decoded": 448,
+              "prefillMs": 711.890000000596,
+              "decodeTime": 2356.193400003016,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Queue wait times",
+          "ms": 4266,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "3a680c46fa2b6163821d6d553b96a00e52f612b3dd2135d6e231e03b9c549bda",
+              "hash": "2f5bde0925311791a3c4f4c53d52ee130bf47f557801b86d37677e22ad8d506e",
+              "decoded": 650,
+              "prefillMs": 755.4289999976754,
+              "decodeTime": 3484.178300000727,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Help disclosure",
+          "ms": 2473,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "d919e35980bc6a9672a00728450658035fd8f7d0309a31c5f7b54222c087e21e",
+              "hash": "9553a838ad157b43725af6bb35dffa477e8f9268c7d7e26d3e4d94bffed412ca",
+              "decoded": 300,
+              "prefillMs": 759.6595999971032,
+              "decodeTime": 1678.965499997139,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Ticket picker",
+          "ms": 2593,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "7657cc274ed44ba01d88c8f38c7ff0ca67ba46b326871d4d26bb887afd820f08",
+              "hash": "17c5ac8cec13e19fbeb0c3f589b1be001efcd68de74903d050e99d0f2f438419",
+              "decoded": 387,
+              "prefillMs": 944.3535999991,
+              "decodeTime": 1611.8847999982536,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Profile bio",
+          "ms": 3201,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "74c2ed0b2701d8719f077ff8a4ca70089980b9cdde621f86e83331e34538ef33",
+              "hash": "c3ffea12661def2157368fb25ff4bdab42378a92f2d2383bbb45411930c21571",
+              "decoded": 433,
+              "prefillMs": 707.3565999977291,
+              "decodeTime": 2465.464899998158,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Quiet mode",
+          "ms": 3347,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "550219de28aa1a7bfcd05d7f59d4f1e46d1fa0472416ab74bc163dc6c9066903",
+              "hash": "dc363e55e5a7162073b426f431c7e5d24e27813d12aad2ef507e8498c8890347",
+              "decoded": 508,
+              "prefillMs": 701.4726000018418,
+              "decodeTime": 2623.625300001353,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Inline rename",
+          "ms": 3303,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "aebc5f9c8b30de9ca43060feefe6304bdaf21248e77260f1e41b79055ebca7ec",
+              "hash": "14ee3bb0c8d8f23031d2a3cc70221f220d8455ef3310780a5218be873b21899f",
+              "decoded": 568,
+              "prefillMs": 710.8869000002742,
+              "decodeTime": 2569.6576000005007,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Location suggestions",
+          "ms": 2400,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "41a5651af28eac2d7a9c96c702f42584ada2519e8310c1bbb2295a0fb8660131",
+              "hash": "e0f9604d5b823592568d733eaba1bbc5af65b3b369456e7b6ac6e626641d0ad1",
+              "decoded": 325,
+              "prefillMs": 904.6847000010312,
+              "decodeTime": 1448.7691000029445,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Warehouse pick lists",
+          "ms": 3726,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "8442fbbcd7e4254d4b1b33e914a6fbcc611a5cf166ec23f028e750d1b319ccd0",
+              "hash": "4223daad4e420825902eaf866764da8fb89bdbea526f0a2b7e5e31843641a924",
+              "decoded": 560,
+              "prefillMs": 654.2413999997079,
+              "decodeTime": 3028.4866999983788,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Notebook outline",
+          "ms": 3605,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "08ea8c5ea27824cd37ddb6fa407305229ee2a6882ce0b249c66f188ac0fdeacd",
+              "hash": "efb06847bf6740946acf9b4558128d9559ae6d4cc1027dbd4ecf0511b7eecc3e",
+              "decoded": 573,
+              "prefillMs": 650.9674999974668,
+              "decodeTime": 2920.06780000031,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Store credit",
+          "ms": 4491,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "019dde545742a2a72df3415a24fce60a63806706a2875dad74f0a7e42f7ae1e6",
+              "hash": "5ae82fce0bfb9480cea591488912bb306aba7202f61e23f62abd10d619e92a8e",
+              "decoded": 718,
+              "prefillMs": 637.9960000030696,
+              "decodeTime": 3826.76080000028,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Campaign templates",
+          "ms": 4355,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "8ed9817ec93b054b414e4491d45093772f236093b01366016ae8d2467cc8725a",
+              "hash": "7bab6dbd8d0c51d81bb724ad513531f34e14eeae6031461633d7924174e8bba5",
+              "decoded": 693,
+              "prefillMs": 645.1090000011027,
+              "decodeTime": 3681.1781999990344,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Release scheduler",
+          "ms": 3625,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "b5079146aef7f10a1fa9b95417ba001eaafde2d79f7d6d8fd4bd0ae071b51448",
+              "hash": "f318fd4dd614cb08f02287a26547c6082b132457dd2803486997ce01e47f84a0",
+              "decoded": 522,
+              "prefillMs": 641.5887000001967,
+              "decodeTime": 2943.3394999988377,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Editor batch changes",
+          "ms": 4595,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "2afbeb712327e0e3c432aa57f28b48332c44656e6eb745f2e8586f9774550375",
+              "hash": "396cf1c902d962844c6caed43eb0533ffbc7a9a3ae299a17be6eba55c61e39fe",
+              "decoded": 789,
+              "prefillMs": 649.4206000007689,
+              "decodeTime": 3918.0315000005066,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Merge imported contacts",
+          "ms": 5174,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "429616a0f359bc30f7dea945c757d311c9d0d11d6cce70e4e310ad8d0f0dd27a",
+              "hash": "15b24d1d4dd8a1639180a284e33450e5debcd006e324da17e5b53e766e20bfe7",
+              "decoded": 871,
+              "prefillMs": 641.7764999978244,
+              "decodeTime": 4498.925599999726,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Canvas drag history",
+          "ms": 4293,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "81b699864ba1415ba3e2cf09193e67d1b296e005401b266afdbde7bfb40ef412",
+              "hash": "1a025d64f3440f0cb10501d58eb81133be304811cea2fa6364c69cf0153ec59f",
+              "decoded": 480,
+              "prefillMs": 641.3941000029445,
+              "decodeTime": 2315.732999999076,
+              "cached": 448
+            },
+            {
+              "promptHash": "5ffdb1d2f591e77a46577797646b96cc5a1354052cfee498759f1760a6ff2d97",
+              "hash": "a0487ce6b47e7c18f402572653e1cb1e5887edeee78ccd3d357df314b94a9f15",
+              "decoded": 229,
+              "prefillMs": 383.80470000207424,
+              "decodeTime": 909.264200001955,
+              "cached": 1209
+            }
+          ]
+        },
+        {
+          "task": "Dinner split",
+          "ms": 3395,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "2b5d60daac3bdeb58077064cfa41041f3a758f6f8538893eeb767bbfb2996407",
+              "hash": "c7a7d805b2830c81bfd3c0dd7e310816e1fb47634b2838cc0a85b5d52debefd0",
+              "decoded": 569,
+              "prefillMs": 640.8709999993443,
+              "decodeTime": 2718.635499998927,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Event signup waitlist",
+          "ms": 4489,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "60393055fa3e6f5ec006fd4daf0114f672f2039c1d0dc6f0658301d0ba47a729",
+              "hash": "026b1440eb2563687d5d50e70969ab230a168910d12bfc7da12c19f36e79c3e2",
+              "decoded": 802,
+              "prefillMs": 630.908599998802,
+              "decodeTime": 3834.0107000023127,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "SRT subtitle timing editor",
+          "ms": 3550,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "b599a68a488982c46d81fdb08a602f2f2af5b9c1a1363abd8c292f3bd1ca9844",
+              "hash": "785a2288a230964bcd78dc889af6921535edf9797db3f72f1752ce8a86ee467e",
+              "decoded": 693,
+              "prefillMs": 722.2705999985337,
+              "decodeTime": 2803.189099997282,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Responsive photo gallery",
+          "ms": 5581,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "52f4857ace3f1ffa97d404299a75306b269cbc30b3b341232de139e4475d4278",
+              "hash": "560baa496b78e17524c339451db94936e065e1c043c531a5040f9937a94dcb5e",
+              "decoded": 1010,
+              "prefillMs": 704.7820000015199,
+              "decodeTime": 4850.819699998945,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Live swatch contrast",
+          "ms": 4312,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "4fe5453f58107cee9a376c935d6b9b3161be9cec7021c49146f6ccf18e6bf86e",
+              "hash": "8546b41d5f1a1ce65234bf183a315b4a85052c4befc2a7116c364c57b6626d93",
+              "decoded": 741,
+              "prefillMs": 715.3905999995768,
+              "decodeTime": 3570.7065000012517,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Tab strip drop targets",
+          "ms": 6098,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "e634db1d9475beaaccdb2aec21af95fb3a3beb3817893077d8ce69131e12ed56",
+              "hash": "de45caf86f6eef867e8b40dc48ddfad97fd02f628cb7966a69489b14f185d939",
+              "decoded": 638,
+              "prefillMs": 638.3903999999166,
+              "decodeTime": 3492.279699999839,
+              "cached": 448
+            },
+            {
+              "promptHash": "2b0c02b568ba28c0460a281afcb775709ca94fa3253b541761e84895957c105a",
+              "hash": "d1b0e5ddb951ed2b8a9a6c16ac387a06f53e87305ff84f2eb508d771baddd2b2",
+              "decoded": 354,
+              "prefillMs": 104.86490000039339,
+              "decodeTime": 1839.7179000005126,
+              "cached": 736
+            }
+          ]
+        },
+        {
+          "task": "Markdown outline editor",
+          "ms": 9013,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "ec1bd11aaec66be0e3ab9613585cf74626e9bfc0e3d4f9e3086a2895c96d10b8",
+              "hash": "68e3173050bdf7c70c9f654f33c55d5467f9313e46504a488098e7d4533195f3",
+              "decoded": 1632,
+              "prefillMs": 666.5326999984682,
+              "decodeTime": 8316.901499997824,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Unread inbox cards",
+          "ms": 2129,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "c1a3223c3cca62ce02978253825314457c5c1eca6a72aafd9aaced5aa8a55df8",
+              "hash": "6e6be2ad36b52f45b09f08888e5fc157cb2b506d33c338fd690cd51f66657939",
+              "decoded": 347,
+              "prefillMs": 597.7423000000417,
+              "decodeTime": 1506.265000000596,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Profile banner crop",
+          "ms": 1891,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "e393b0e0e9643bcc85a936f599553bf5f6e02b1be99eb7e1b0ba3ac8cd79abc2",
+              "hash": "eff50a059bde995defa63e4999968643770d8bb6e7db6a0218c94c29a8a2fbf2",
+              "decoded": 297,
+              "prefillMs": 567.4930999986827,
+              "decodeTime": 1302.7674999982119,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Word game feedback",
+          "ms": 3252,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "5d734531ab79c494cb2dbb24e2f77a1dad4369290259470e149796c6e1120cac",
+              "hash": "1884251e396b4f0d5d691305c885f4af0d6e846800f9aa3d14951d6b1914e722",
+              "decoded": 547,
+              "prefillMs": 563.4626000002027,
+              "decodeTime": 2668.922800000757,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Bulk selection",
+          "ms": 3333,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "09ae2909b40ab71340a71a35303b229c3b16c1e09e0213a7b28812ea79142f14",
+              "hash": "98d48b8a722665c573aa1b3f61521bd2aa9274e762de6a0db02eb4cd8562527d",
+              "decoded": 474,
+              "prefillMs": 580.6777000017464,
+              "decodeTime": 2730.1112000010908,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Podcast cuts",
+          "ms": 21549,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "b13efb33585ce3974e9fdbc0966322a8557ee9c419cccdad8f764fbbffd0546e",
+              "hash": "7537e2c985c4d65f4922f1297e2b750142c856976172c4e8f99d69d565209648",
+              "decoded": 4608,
+              "prefillMs": 580.2644999995828,
+              "decodeTime": 19116.10869999975,
+              "cached": 448
+            },
+            {
+              "promptHash": "b1774134d4f5108023f39261e116b0e19253f026bae383e80b31cb38e8e86e8a",
+              "hash": "35a6a12e334de436bb7656fd73825699734350462252d562da4a20c5c09a35e2",
+              "decoded": 337,
+              "prefillMs": 130.7017999999225,
+              "decodeTime": 1691.3088999986649,
+              "cached": 640
+            }
+          ]
+        },
+        {
+          "task": "Weekly opening hours",
+          "ms": 7667,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "34089fb51debafe9ffc57faab2d152e087a907a6b48015f226958eb2d67f2db9",
+              "hash": "80ca406b397075c748fbf75a4f6fdf3d93a43690208bd89c57aaf3fe4db7dc5e",
+              "decoded": 1422,
+              "prefillMs": 592.5292000025511,
+              "decodeTime": 4468.198400001973,
+              "cached": 448
+            },
+            {
+              "promptHash": "fae3f3dab3e1e5ef96fff673dd706e4115765f626259cb4047d9af74e2047326",
+              "hash": "fe09f1ec53b5e8725684cdda3806c6001e2858955548a04c70551415096b3b31",
+              "decoded": 453,
+              "prefillMs": 110.2609999999404,
+              "decodeTime": 2470.7836000025272,
+              "cached": 672
+            }
+          ]
+        },
+        {
+          "task": "Upload name collisions",
+          "ms": 1732,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "2adfe43a8c5ec5bdde6c6c5eb36f89343e185649153ac71a37e2290c65408ac2",
+              "hash": "70c87d6e5270faacdf11aade3fbf1eb1513d1638703f1d182dd96594d705408d",
+              "decoded": 223,
+              "prefillMs": 569.8434999994934,
+              "decodeTime": 1143.9068000018597,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Results pagination",
+          "ms": 2766,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "77a51ac043d668a71a46845c52930a0af2fbe8046cc12791b4066da27a0a1c9b",
+              "hash": "f3245cd75f7bc35d9c2ac038969b9f92753c38e6db0bee78b113c0075f01c77d",
+              "decoded": 447,
+              "prefillMs": 626.7266000024974,
+              "decodeTime": 2116.6898999996483,
+              "cached": 448
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 733,
+      "version": "0.5.1",
+      "chunk": "auto",
+      "rows": [
+        {
+          "task": "Focus timer",
+          "ms": 2641,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "649a045d9831b8f795ab89f8a39ed004dc8b7792e78b489b5bd89749ce31bce4",
+              "hash": "7df7de1e7ccf7d43e3b1251480fee3bb37cfffd856250329e72011d03a7b2f43",
+              "decoded": 361,
+              "prefillMs": 705.4778999984264,
+              "decodeTime": 1846.7723999992013,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Shop checkout",
+          "ms": 3856,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "44ddaccb033c4ac68108f127a1c50e3ed55ff449da84fd0cf45b2fe0d942f7b4",
+              "hash": "b93d6bfbc706c3089524d62f076ca584e4daa569f9c6f865c21581e40932819c",
+              "decoded": 622,
+              "prefillMs": 736.7648999989033,
+              "decodeTime": 3053.6541000008583,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Saved links",
+          "ms": 3449,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "47d3d40c2a04c538c549d2bbb259672390f5c04b1d05e431f3febc163e483ac5",
+              "hash": "9d7ad882d7830af3d5d81a5093c9e77f18de9435eefd59a0e844b7a41765e632",
+              "decoded": 461,
+              "prefillMs": 727.2617999985814,
+              "decodeTime": 2656.6743000000715,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Contact export",
+          "ms": 2387,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "fc8202745c30b59f237969b3d74eccd3d88c0c078c12bfd6edfd4ebc6ef4a3d0",
+              "hash": "177709d9ae4477ebbfa9c768bc8a942e03a711c4506ec030d34e756b1df5a719",
+              "decoded": 334,
+              "prefillMs": 708.583299998194,
+              "decodeTime": 1638.930600002408,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Theme migration",
+          "ms": 2012,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "f9d6efb5554fc6a6b3fcd423c02ed69e31c36dab8b42e08e44d030cc567a4a5a",
+              "hash": "941d443c02e45fcdd2267a00f70492687f2f2114edb845fbb979c257e26e0f6c",
+              "decoded": 255,
+              "prefillMs": 694.6363000012934,
+              "decodeTime": 1290.3530999980867,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Studio bookings",
+          "ms": 2264,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "ddf9c9b0a69939721b3ef73ea49eb87fd187a5249bcbe0dffb841f60c4b0b03d",
+              "hash": "e3da8f169cabdc43e300edbbf681575c1447d12caf9b622bb6821252be603b48",
+              "decoded": 300,
+              "prefillMs": 739.0173000022769,
+              "decodeTime": 1498.1898000016809,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Local audience report",
+          "ms": 2097,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "3c36558a4f0da5e46eb956ccbb405662b3965df98dc2dd0809aafb8d6cb0897a",
+              "hash": "78e1d62af8c4db56f30799c2c71db5bd8130ebd7d015bf2e313f895698d2244c",
+              "decoded": 312,
+              "prefillMs": 745.8655999973416,
+              "decodeTime": 1322.2928999997675,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Article highlights",
+          "ms": 2580,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "02d9f118c173795331b896cc133b5a3f522776ccea2abdf6143c28d7341cf0a7",
+              "hash": "5d2fab9c920c40e0b98f10ac51be1d1ebd46d20aeed0f263ebfd9bddec5c70df",
+              "decoded": 349,
+              "prefillMs": 698.2000999972224,
+              "decodeTime": 1853.0034999996424,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Autosave races",
+          "ms": 2730,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "9f9b5792bd65b54d93b31d783ab4f6b1140a278ccf3c87241574383978abeb12",
+              "hash": "38fa20108799ff0c58f3abfae967803f2f7a8b56c92a37257dedf16d9d37bfae",
+              "decoded": 313,
+              "prefillMs": 739.2073999978602,
+              "decodeTime": 1963.9983999989927,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Playback queue",
+          "ms": 3056,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "cc3013809f5563247a160842be79ab451f839712f80bca11bb4ae1a10275c787",
+              "hash": "79a7bf21bfdfb74366f56b9f3448c62669f5090a179f90ccd2cfad14901034ee",
+              "decoded": 454,
+              "prefillMs": 734.5688000023365,
+              "decodeTime": 2294.410900000483,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Photo imports",
+          "ms": 2324,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "a7bf99e1941a20728808c9d9921b85d93e41ecdb19b29a1fdc364ab7ff567451",
+              "hash": "806884fccd1bcf8ce72ddce0d9691faf943f7e692b96e94cf4b005417eb509c2",
+              "decoded": 307,
+              "prefillMs": 747.0676999986172,
+              "decodeTime": 1546.9619999974966,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Parcel quotes",
+          "ms": 2950,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "bb74406b83adb19b70104297ddcf6f952a276748b33d9c799e3b3d7c9b5ee5b9",
+              "hash": "b96eb3f9b191f98e7d60a1a82b3888927a142c35e98c4b9a2fdb97eea19e8d9d",
+              "decoded": 368,
+              "prefillMs": 714.5827999971807,
+              "decodeTime": 2210.2127000018954,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Queue wait times",
+          "ms": 5380,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "3a680c46fa2b6163821d6d553b96a00e52f612b3dd2135d6e231e03b9c549bda",
+              "hash": "db2ca11a5d78ecf36f5ba30360b0f860138c7cb5c335b8128ed94cc57175413a",
+              "decoded": 784,
+              "prefillMs": 729.6939999982715,
+              "decodeTime": 3611.9424000009894,
+              "cached": 0
+            },
+            {
+              "promptHash": "b390d8257884508f26693d844cd9363d90a2f5a6f5a84069def4e0558e1c7f2b",
+              "hash": "c1d418439fe804060006c33c78480627dcdf78924917b76ace55523556287636",
+              "decoded": 205,
+              "prefillMs": 126.1140000000596,
+              "decodeTime": 860.5763000026345,
+              "cached": 640
+            }
+          ]
+        },
+        {
+          "task": "Help disclosure",
+          "ms": 2343,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "d919e35980bc6a9672a00728450658035fd8f7d0309a31c5f7b54222c087e21e",
+              "hash": "5bc0388af42bd29bdc850844ad0a7f1b68a60236d7e7d7183a2e1321c1284df9",
+              "decoded": 299,
+              "prefillMs": 780.8611000031233,
+              "decodeTime": 1532.7612999975681,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Ticket picker",
+          "ms": 2576,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "7657cc274ed44ba01d88c8f38c7ff0ca67ba46b326871d4d26bb887afd820f08",
+              "hash": "5fce16a5c2fb793f5f78bb8716ee8f49510318ef5a656791e22f5ab1396072b0",
+              "decoded": 395,
+              "prefillMs": 928.8406999967992,
+              "decodeTime": 1614.0911999978125,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Profile bio",
+          "ms": 2927,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "74c2ed0b2701d8719f077ff8a4ca70089980b9cdde621f86e83331e34538ef33",
+              "hash": "951fa1883917bbed3d90c810d41d335495cce83752418e8209426f50e2b3aa4f",
+              "decoded": 450,
+              "prefillMs": 699.9815999977291,
+              "decodeTime": 2194.840900000185,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Quiet mode",
+          "ms": 3214,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "550219de28aa1a7bfcd05d7f59d4f1e46d1fa0472416ab74bc163dc6c9066903",
+              "hash": "36127016aaaeba38e970121403f85b712625ccee968353b0c95e541783fba07c",
+              "decoded": 475,
+              "prefillMs": 700.9677999988198,
+              "decodeTime": 2487.802300002426,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Inline rename",
+          "ms": 3609,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "aebc5f9c8b30de9ca43060feefe6304bdaf21248e77260f1e41b79055ebca7ec",
+              "hash": "78143d44835bfe5e3ab8c37383c4dfe635413a72e4ed6a0e2806bf3fa24ae613",
+              "decoded": 611,
+              "prefillMs": 696.0161000005901,
+              "decodeTime": 2888.526399999857,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Location suggestions",
+          "ms": 2292,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "41a5651af28eac2d7a9c96c702f42584ada2519e8310c1bbb2295a0fb8660131",
+              "hash": "74693293edfbdadd70e5309a8c3ff3de795b9244f2d926d9252683fb21bad3aa",
+              "decoded": 313,
+              "prefillMs": 896.1840000003576,
+              "decodeTime": 1358.394999999553,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Warehouse pick lists",
+          "ms": 3013,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "8442fbbcd7e4254d4b1b33e914a6fbcc611a5cf166ec23f028e750d1b319ccd0",
+              "hash": "1277942f7a7f5ef824d4d22c997fe7ca809780afdcbb5b9ca7d0f5bc73513517",
+              "decoded": 491,
+              "prefillMs": 642.4331000000238,
+              "decodeTime": 2332.5742999985814,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Notebook outline",
+          "ms": 3671,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "08ea8c5ea27824cd37ddb6fa407305229ee2a6882ce0b249c66f188ac0fdeacd",
+              "hash": "cb7a865db6d1efb694a76eb8cca6939577a67b37075bd2631ec84eae22c7d7b3",
+              "decoded": 570,
+              "prefillMs": 658.3441000021994,
+              "decodeTime": 2985.86439999938,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Store credit",
+          "ms": 2831,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "019dde545742a2a72df3415a24fce60a63806706a2875dad74f0a7e42f7ae1e6",
+              "hash": "1b84a9067dd5350a0cc68209ee19317a6a06e056c39daac0d311beaa65caee5a",
+              "decoded": 503,
+              "prefillMs": 648.1171000003815,
+              "decodeTime": 2153.6151000000536,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Campaign templates",
+          "ms": 4331,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "8ed9817ec93b054b414e4491d45093772f236093b01366016ae8d2467cc8725a",
+              "hash": "57c5866d224789be2c15482c85cd597b98fdc7c59cd5412201fc50e30d1f559d",
+              "decoded": 711,
+              "prefillMs": 629.8751999996603,
+              "decodeTime": 3670.156700000167,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Release scheduler",
+          "ms": 2151,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "b5079146aef7f10a1fa9b95417ba001eaafde2d79f7d6d8fd4bd0ae071b51448",
+              "hash": "5a27e74fa631386cc7e64ad302b79a70a6d9b67774813f12159579d05f4eac67",
+              "decoded": 300,
+              "prefillMs": 646.8562000021338,
+              "decodeTime": 1474.92689999938,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Editor batch changes",
+          "ms": 5070,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "2afbeb712327e0e3c432aa57f28b48332c44656e6eb745f2e8586f9774550375",
+              "hash": "c6a1658ff4917f957c637dfb8cf6ea2b796f1c1fb2bc740412b8b5c0c0a22d7a",
+              "decoded": 904,
+              "prefillMs": 642.4957000017166,
+              "decodeTime": 4400.746199999005,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Merge imported contacts",
+          "ms": 6363,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "429616a0f359bc30f7dea945c757d311c9d0d11d6cce70e4e310ad8d0f0dd27a",
+              "hash": "9706e051db2167ab0e7a679d2a77974778c79df13916815a697dccd390aabe96",
+              "decoded": 1069,
+              "prefillMs": 639.650900002569,
+              "decodeTime": 5692.765399999917,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Canvas drag history",
+          "ms": 4720,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "81b699864ba1415ba3e2cf09193e67d1b296e005401b266afdbde7bfb40ef412",
+              "hash": "83be1ccde66e472396846a5d864595d9fdc4119410dab5925c36ae72635433b4",
+              "decoded": 585,
+              "prefillMs": 635.409399997443,
+              "decodeTime": 3477.987199999392,
+              "cached": 448
+            },
+            {
+              "promptHash": "919f5df5f836d67cb7515cbe4ea56d5b9b314e4eb2162bb2c06a0a6190182f30",
+              "hash": "fcc2f9108f18cee8b28d40e766d72917b7468c41f769d60f60905c5dd46bde2b",
+              "decoded": 65,
+              "prefillMs": 111.06890000030398,
+              "decodeTime": 467.65989999845624,
+              "cached": 1314
+            }
+          ]
+        },
+        {
+          "task": "Dinner split",
+          "ms": 3283,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "2b5d60daac3bdeb58077064cfa41041f3a758f6f8538893eeb767bbfb2996407",
+              "hash": "b22616405a36ce32d2272a3d9f66c773172c4fe34da2ab87bd438accc7d037ca",
+              "decoded": 521,
+              "prefillMs": 638.5450000017881,
+              "decodeTime": 2614.4025999978185,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Event signup waitlist",
+          "ms": 4607,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "60393055fa3e6f5ec006fd4daf0114f672f2039c1d0dc6f0658301d0ba47a729",
+              "hash": "6ff8f7bbd663d5e8daec2de47a946c67c46fcb70387d4f4a2bbdd92edf1f65cd",
+              "decoded": 848,
+              "prefillMs": 640.272199999541,
+              "decodeTime": 3942.229800000787,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "SRT subtitle timing editor",
+          "ms": 3575,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "b599a68a488982c46d81fdb08a602f2f2af5b9c1a1363abd8c292f3bd1ca9844",
+              "hash": "62146096e30e7f47e7fa70dde4860f7eaf8d8491da4b287bdc7e3055e5e2ca58",
+              "decoded": 675,
+              "prefillMs": 697.9468999989331,
+              "decodeTime": 2857.5157000012696,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Responsive photo gallery",
+          "ms": 3271,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "52f4857ace3f1ffa97d404299a75306b269cbc30b3b341232de139e4475d4278",
+              "hash": "3b55ee4db3185a2ecb52b6608e01c2b8cee2d81716423b7eccb177db7149b64f",
+              "decoded": 537,
+              "prefillMs": 693.2063999995589,
+              "decodeTime": 2550.544199999422,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Live swatch contrast",
+          "ms": 5126,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "4fe5453f58107cee9a376c935d6b9b3161be9cec7021c49146f6ccf18e6bf86e",
+              "hash": "51bcc001369a25df2a46d19165a35bd092d792157844c2f69244a806a3142f1d",
+              "decoded": 841,
+              "prefillMs": 724.3081000000238,
+              "decodeTime": 4374.128600001335,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Tab strip drop targets",
+          "ms": 4764,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "e634db1d9475beaaccdb2aec21af95fb3a3beb3817893077d8ce69131e12ed56",
+              "hash": "ebbbdfe641d45049558512663ae5e612ff87f568586ef9b3456b627844e70e08",
+              "decoded": 884,
+              "prefillMs": 631.334399998188,
+              "decodeTime": 4109.1242999993265,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Markdown outline editor",
+          "ms": 4203,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "ec1bd11aaec66be0e3ab9613585cf74626e9bfc0e3d4f9e3086a2895c96d10b8",
+              "hash": "190474574d6a8354259a96444f6696e436cf2a27b3a40313ceb72c83ceb38c29",
+              "decoded": 747,
+              "prefillMs": 660.0428999997675,
+              "decodeTime": 3522.404500000179,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Unread inbox cards",
+          "ms": 2735,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "c1a3223c3cca62ce02978253825314457c5c1eca6a72aafd9aaced5aa8a55df8",
+              "hash": "cfd21ba248176d1cd0f0830fc2ffcc6052e63111cb353d6cbef1a3220269d30a",
+              "decoded": 398,
+              "prefillMs": 586.8553000018001,
+              "decodeTime": 2121.138100001961,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Profile banner crop",
+          "ms": 1483,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "e393b0e0e9643bcc85a936f599553bf5f6e02b1be99eb7e1b0ba3ac8cd79abc2",
+              "hash": "eff50a059bde995defa63e4999968643770d8bb6e7db6a0218c94c29a8a2fbf2",
+              "decoded": 297,
+              "prefillMs": 170.8231000006199,
+              "decodeTime": 1291.8571999967098,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Word game feedback",
+          "ms": 2407,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "5d734531ab79c494cb2dbb24e2f77a1dad4369290259470e149796c6e1120cac",
+              "hash": "482768b2384156563a424efa65afc7368f4fc47647de1c9fba8c06c13dabaccc",
+              "decoded": 417,
+              "prefillMs": 159.43930000066757,
+              "decodeTime": 2228.708100002259,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Bulk selection",
+          "ms": 1723,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "09ae2909b40ab71340a71a35303b229c3b16c1e09e0213a7b28812ea79142f14",
+              "hash": "e94ae7ac402c05d5a2fcbc78dacd05db5753b66508685bf9e513cc0759b5c02e",
+              "decoded": 335,
+              "prefillMs": 173.69539999961853,
+              "decodeTime": 1529.181899998337,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Podcast cuts",
+          "ms": 3957,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "b13efb33585ce3974e9fdbc0966322a8557ee9c419cccdad8f764fbbffd0546e",
+              "hash": "00cfebdf85775883f32395d6c8c142ee2c50c4f368db675fc87bf758278516df",
+              "decoded": 570,
+              "prefillMs": 569.7945000007749,
+              "decodeTime": 3363.4426000006497,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Weekly opening hours",
+          "ms": 6586,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "34089fb51debafe9ffc57faab2d152e087a907a6b48015f226958eb2d67f2db9",
+              "hash": "b665f0b48f21e01a26edbda787d8311d34b4eaeb9d3d44c7d7022b427c89fbc8",
+              "decoded": 1163,
+              "prefillMs": 588.6885000020266,
+              "decodeTime": 5976.621899999678,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Upload name collisions",
+          "ms": 1326,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "2adfe43a8c5ec5bdde6c6c5eb36f89343e185649153ac71a37e2290c65408ac2",
+              "hash": "b304115633287d670899ea24ab245b97bb1dcd0ced7ea85e00d0608dce1b0bcc",
+              "decoded": 221,
+              "prefillMs": 166.0802999995649,
+              "decodeTime": 1141.211100000888,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Results pagination",
+          "ms": 2658,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "77a51ac043d668a71a46845c52930a0af2fbe8046cc12791b4066da27a0a1c9b",
+              "hash": "177833c3e17cd8095619a81c606e82bbd44e507a84efa84010edbf37fbea7ddf",
+              "decoded": 453,
+              "prefillMs": 617.6491999998689,
+              "decodeTime": 2018.2044999971986,
+              "cached": 448
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 733,
+      "version": "0.5.1",
+      "chunk": 192,
+      "rows": [
+        {
+          "task": "Focus timer",
+          "ms": 2408,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "649a045d9831b8f795ab89f8a39ed004dc8b7792e78b489b5bd89749ce31bce4",
+              "hash": "efbc9980c281c79a6afcf876dcd8eb28014d39c4d503a94ebb843b6091acebd2",
+              "decoded": 348,
+              "prefillMs": 549.2685999982059,
+              "decodeTime": 1779.1288000009954,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Shop checkout",
+          "ms": 3106,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "44ddaccb033c4ac68108f127a1c50e3ed55ff449da84fd0cf45b2fe0d942f7b4",
+              "hash": "5b1656de75e103c75cdc24a8e110f1daf08c2ec17e4bcf73a5d1a57d5ccba4e1",
+              "decoded": 544,
+              "prefillMs": 277.64629999920726,
+              "decodeTime": 2783.022800002247,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Saved links",
+          "ms": 2955,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "47d3d40c2a04c538c549d2bbb259672390f5c04b1d05e431f3febc163e483ac5",
+              "hash": "11b9000993e0b0e2757b80574353964b925f3bbe509ac87ecc347abb0114f4ee",
+              "decoded": 426,
+              "prefillMs": 247.7529999986291,
+              "decodeTime": 2660.8859999999404,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Contact export",
+          "ms": 1962,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "fc8202745c30b59f237969b3d74eccd3d88c0c078c12bfd6edfd4ebc6ef4a3d0",
+              "hash": "06ceeca9f11c38e5061367f35773df9685b190515e810f9ab8cf551fc7355672",
+              "decoded": 322,
+              "prefillMs": 216.58960000053048,
+              "decodeTime": 1716.414500001818,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Theme migration",
+          "ms": 1437,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "f9d6efb5554fc6a6b3fcd423c02ed69e31c36dab8b42e08e44d030cc567a4a5a",
+              "hash": "ef8ff9b697c7164114d6a76ca73654c6b9db544c58c0cb472c8baadf9e1b8c66",
+              "decoded": 255,
+              "prefillMs": 216.95919999852777,
+              "decodeTime": 1197.2146000005305,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Studio bookings",
+          "ms": 1312,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "ddf9c9b0a69939721b3ef73ea49eb87fd187a5249bcbe0dffb841f60c4b0b03d",
+              "hash": "76ba7ee13f6da8070f55e0514d1dbb951c010cb0254cb07e9abf12de1a5d02fc",
+              "decoded": 213,
+              "prefillMs": 243.2943999990821,
+              "decodeTime": 1044.1937999986112,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Local audience report",
+          "ms": 1372,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "3c36558a4f0da5e46eb956ccbb405662b3965df98dc2dd0809aafb8d6cb0897a",
+              "hash": "987497a76d90ed12d97e27f50c63668e86187738e40e7b6ed6ecec8cb0777eab",
+              "decoded": 214,
+              "prefillMs": 261.7043000012636,
+              "decodeTime": 1083.3423000015318,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Article highlights",
+          "ms": 2129,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "02d9f118c173795331b896cc133b5a3f522776ccea2abdf6143c28d7341cf0a7",
+              "hash": "c267b0eb223d6d7d4633f2d3407dcd605a26e4b55681f8682a959f600be69207",
+              "decoded": 374,
+              "prefillMs": 219.22949999943376,
+              "decodeTime": 1883.631400000304,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Autosave races",
+          "ms": 2191,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "9f9b5792bd65b54d93b31d783ab4f6b1140a278ccf3c87241574383978abeb12",
+              "hash": "7072ace9d9cb194e47e06e54e7ef21dda2984053386a32bc9060a6a375c88b97",
+              "decoded": 307,
+              "prefillMs": 241.10370000079274,
+              "decodeTime": 1927.9813000001013,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Playback queue",
+          "ms": 2579,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "cc3013809f5563247a160842be79ab451f839712f80bca11bb4ae1a10275c787",
+              "hash": "e34a3636ac7c6cbc11123a9916a1bea391732b8395e621c23b14fed10e8c17a1",
+              "decoded": 488,
+              "prefillMs": 247.9033000022173,
+              "decodeTime": 2304.790600001812,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Photo imports",
+          "ms": 1825,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "a7bf99e1941a20728808c9d9921b85d93e41ecdb19b29a1fdc364ab7ff567451",
+              "hash": "c5bd2b69d789ff42b57ece6707af96792b9c479fd12bb1be61add1cfa7d3c937",
+              "decoded": 307,
+              "prefillMs": 256.75099999830127,
+              "decodeTime": 1540.9673999994993,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Parcel quotes",
+          "ms": 2133,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "bb74406b83adb19b70104297ddcf6f952a276748b33d9c799e3b3d7c9b5ee5b9",
+              "hash": "f6df845198d84b2256e7f2f7cddcf541c17d93e62f2908e11b1a83fceebb28f4",
+              "decoded": 349,
+              "prefillMs": 227.6684999987483,
+              "decodeTime": 1879.5670999996364,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Queue wait times",
+          "ms": 8770,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "3a680c46fa2b6163821d6d553b96a00e52f612b3dd2135d6e231e03b9c549bda",
+              "hash": "17eb20a2278e1210f23c327e09898e6249b0852dc2c0208da862ad3a1f975f91",
+              "decoded": 1953,
+              "prefillMs": 250.82299999892712,
+              "decodeTime": 7407.411400001496,
+              "cached": 384
+            },
+            {
+              "promptHash": "b390d8257884508f26693d844cd9363d90a2f5a6f5a84069def4e0558e1c7f2b",
+              "hash": "c1d418439fe804060006c33c78480627dcdf78924917b76ace55523556287636",
+              "decoded": 205,
+              "prefillMs": 224.47700000181794,
+              "decodeTime": 851.0295000001788,
+              "cached": 640
+            }
+          ]
+        },
+        {
+          "task": "Help disclosure",
+          "ms": 2171,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "d919e35980bc6a9672a00728450658035fd8f7d0309a31c5f7b54222c087e21e",
+              "hash": "6e22fe5107cb70dc140a400a61bc5358df51d5161873c1b5906a59d5c52c7a83",
+              "decoded": 303,
+              "prefillMs": 506.9458999969065,
+              "decodeTime": 1629.063599999994,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Ticket picker",
+          "ms": 2167,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "7657cc274ed44ba01d88c8f38c7ff0ca67ba46b326871d4d26bb887afd820f08",
+              "hash": "5fce16a5c2fb793f5f78bb8716ee8f49510318ef5a656791e22f5ab1396072b0",
+              "decoded": 395,
+              "prefillMs": 455.55250000208616,
+              "decodeTime": 1679.3565000034869,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Profile bio",
+          "ms": 2696,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "74c2ed0b2701d8719f077ff8a4ca70089980b9cdde621f86e83331e34538ef33",
+              "hash": "9147c15ff786101d8ed21f4956468b49ae66a278befe26aaf9fce792a8fbd50a",
+              "decoded": 450,
+              "prefillMs": 342.9869999997318,
+              "decodeTime": 2313.8101000003517,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Quiet mode",
+          "ms": 2915,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "550219de28aa1a7bfcd05d7f59d4f1e46d1fa0472416ab74bc163dc6c9066903",
+              "hash": "960483d6bb6b1e869dbe1cdf2f154a9f76f026a5a9538eb78d481c1b037972d6",
+              "decoded": 456,
+              "prefillMs": 358.6655000001192,
+              "decodeTime": 2517.871899999678,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Inline rename",
+          "ms": 3328,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "aebc5f9c8b30de9ca43060feefe6304bdaf21248e77260f1e41b79055ebca7ec",
+              "hash": "78143d44835bfe5e3ab8c37383c4dfe635413a72e4ed6a0e2806bf3fa24ae613",
+              "decoded": 611,
+              "prefillMs": 353.72690000012517,
+              "decodeTime": 2942.997000001371,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Location suggestions",
+          "ms": 1755,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "41a5651af28eac2d7a9c96c702f42584ada2519e8310c1bbb2295a0fb8660131",
+              "hash": "74693293edfbdadd70e5309a8c3ff3de795b9244f2d926d9252683fb21bad3aa",
+              "decoded": 313,
+              "prefillMs": 347.11079999804497,
+              "decodeTime": 1375.3040000014007,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Warehouse pick lists",
+          "ms": 2740,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "8442fbbcd7e4254d4b1b33e914a6fbcc611a5cf166ec23f028e750d1b319ccd0",
+              "hash": "1277942f7a7f5ef824d4d22c997fe7ca809780afdcbb5b9ca7d0f5bc73513517",
+              "decoded": 491,
+              "prefillMs": 314.8725000023842,
+              "decodeTime": 2376.728499997407,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Notebook outline",
+          "ms": 3384,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "08ea8c5ea27824cd37ddb6fa407305229ee2a6882ce0b249c66f188ac0fdeacd",
+              "hash": "cb7a865db6d1efb694a76eb8cca6939577a67b37075bd2631ec84eae22c7d7b3",
+              "decoded": 570,
+              "prefillMs": 295.0865000002086,
+              "decodeTime": 3062.709499999881,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Store credit",
+          "ms": 2570,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "019dde545742a2a72df3415a24fce60a63806706a2875dad74f0a7e42f7ae1e6",
+              "hash": "1b84a9067dd5350a0cc68209ee19317a6a06e056c39daac0d311beaa65caee5a",
+              "decoded": 503,
+              "prefillMs": 291.7011000029743,
+              "decodeTime": 2250.393400002271,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Campaign templates",
+          "ms": 4092,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "8ed9817ec93b054b414e4491d45093772f236093b01366016ae8d2467cc8725a",
+              "hash": "57c5866d224789be2c15482c85cd597b98fdc7c59cd5412201fc50e30d1f559d",
+              "decoded": 711,
+              "prefillMs": 264.472199998796,
+              "decodeTime": 3795.182300001383,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Release scheduler",
+          "ms": 1800,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "b5079146aef7f10a1fa9b95417ba001eaafde2d79f7d6d8fd4bd0ae071b51448",
+              "hash": "5a27e74fa631386cc7e64ad302b79a70a6d9b67774813f12159579d05f4eac67",
+              "decoded": 300,
+              "prefillMs": 289.87990000098944,
+              "decodeTime": 1481.6819999963045,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Editor batch changes",
+          "ms": 4823,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "2afbeb712327e0e3c432aa57f28b48332c44656e6eb745f2e8586f9774550375",
+              "hash": "c6a1658ff4917f957c637dfb8cf6ea2b796f1c1fb2bc740412b8b5c0c0a22d7a",
+              "decoded": 904,
+              "prefillMs": 296.7314000017941,
+              "decodeTime": 4501.398199997842,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Merge imported contacts",
+          "ms": 6124,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "429616a0f359bc30f7dea945c757d311c9d0d11d6cce70e4e310ad8d0f0dd27a",
+              "hash": "9706e051db2167ab0e7a679d2a77974778c79df13916815a697dccd390aabe96",
+              "decoded": 1069,
+              "prefillMs": 299.4772999994457,
+              "decodeTime": 5799.059699997306,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Canvas drag history",
+          "ms": 4436,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "81b699864ba1415ba3e2cf09193e67d1b296e005401b266afdbde7bfb40ef412",
+              "hash": "83be1ccde66e472396846a5d864595d9fdc4119410dab5925c36ae72635433b4",
+              "decoded": 585,
+              "prefillMs": 254.66620000079274,
+              "decodeTime": 3581.840600002557,
+              "cached": 448
+            },
+            {
+              "promptHash": "919f5df5f836d67cb7515cbe4ea56d5b9b314e4eb2162bb2c06a0a6190182f30",
+              "hash": "fcc2f9108f18cee8b28d40e766d72917b7468c41f769d60f60905c5dd46bde2b",
+              "decoded": 65,
+              "prefillMs": 109.11040000244975,
+              "decodeTime": 463.3698999993503,
+              "cached": 1314
+            }
+          ]
+        },
+        {
+          "task": "Dinner split",
+          "ms": 3007,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "2b5d60daac3bdeb58077064cfa41041f3a758f6f8538893eeb767bbfb2996407",
+              "hash": "b22616405a36ce32d2272a3d9f66c773172c4fe34da2ab87bd438accc7d037ca",
+              "decoded": 521,
+              "prefillMs": 271.7800999991596,
+              "decodeTime": 2706.515499997884,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Event signup waitlist",
+          "ms": 4345,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "60393055fa3e6f5ec006fd4daf0114f672f2039c1d0dc6f0658301d0ba47a729",
+              "hash": "6ff8f7bbd663d5e8daec2de47a946c67c46fcb70387d4f4a2bbdd92edf1f65cd",
+              "decoded": 848,
+              "prefillMs": 245.93520000204444,
+              "decodeTime": 4074.0925999991596,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "SRT subtitle timing editor",
+          "ms": 3233,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "b599a68a488982c46d81fdb08a602f2f2af5b9c1a1363abd8c292f3bd1ca9844",
+              "hash": "62146096e30e7f47e7fa70dde4860f7eaf8d8491da4b287bdc7e3055e5e2ca58",
+              "decoded": 675,
+              "prefillMs": 356.38529999926686,
+              "decodeTime": 2843.8208000026643,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Responsive photo gallery",
+          "ms": 8304,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "52f4857ace3f1ffa97d404299a75306b269cbc30b3b341232de139e4475d4278",
+              "hash": "6faaeb7c38c1fead8078a8869e1edcda391f6c3c4f8bb3e96fd7699ce86d75cd",
+              "decoded": 1541,
+              "prefillMs": 349.18010000139475,
+              "decodeTime": 7862.219499997795,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Live swatch contrast",
+          "ms": 4859,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "4fe5453f58107cee9a376c935d6b9b3161be9cec7021c49146f6ccf18e6bf86e",
+              "hash": "51bcc001369a25df2a46d19165a35bd092d792157844c2f69244a806a3142f1d",
+              "decoded": 841,
+              "prefillMs": 397.67370000109076,
+              "decodeTime": 4429.41419999674,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Tab strip drop targets",
+          "ms": 4385,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "e634db1d9475beaaccdb2aec21af95fb3a3beb3817893077d8ce69131e12ed56",
+              "hash": "ebbbdfe641d45049558512663ae5e612ff87f568586ef9b3456b627844e70e08",
+              "decoded": 884,
+              "prefillMs": 256.3163000009954,
+              "decodeTime": 4106.331499997526,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Markdown outline editor",
+          "ms": 3939,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "ec1bd11aaec66be0e3ab9613585cf74626e9bfc0e3d4f9e3086a2895c96d10b8",
+              "hash": "190474574d6a8354259a96444f6696e436cf2a27b3a40313ceb72c83ceb38c29",
+              "decoded": 747,
+              "prefillMs": 308.1971000023186,
+              "decodeTime": 3612.454200003296,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Unread inbox cards",
+          "ms": 2303,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "c1a3223c3cca62ce02978253825314457c5c1eca6a72aafd9aaced5aa8a55df8",
+              "hash": "cfd21ba248176d1cd0f0830fc2ffcc6052e63111cb353d6cbef1a3220269d30a",
+              "decoded": 398,
+              "prefillMs": 227.79959999769926,
+              "decodeTime": 2050.7965000011027,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Profile banner crop",
+          "ms": 1555,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "e393b0e0e9643bcc85a936f599553bf5f6e02b1be99eb7e1b0ba3ac8cd79abc2",
+              "hash": "f718896a8efb5d0e25f9518c090a894140a12596b34de9a1df2588606680d9bb",
+              "decoded": 295,
+              "prefillMs": 200.97199999913573,
+              "decodeTime": 1335.2923999987543,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Word game feedback",
+          "ms": 2865,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "5d734531ab79c494cb2dbb24e2f77a1dad4369290259470e149796c6e1120cac",
+              "hash": "482768b2384156563a424efa65afc7368f4fc47647de1c9fba8c06c13dabaccc",
+              "decoded": 417,
+              "prefillMs": 570.1013000011444,
+              "decodeTime": 2270.934399999678,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Bulk selection",
+          "ms": 2142,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "09ae2909b40ab71340a71a35303b229c3b16c1e09e0213a7b28812ea79142f14",
+              "hash": "e94ae7ac402c05d5a2fcbc78dacd05db5753b66508685bf9e513cc0759b5c02e",
+              "decoded": 335,
+              "prefillMs": 562.59829999879,
+              "decodeTime": 1559.7749000005424,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Podcast cuts",
+          "ms": 3650,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "b13efb33585ce3974e9fdbc0966322a8557ee9c419cccdad8f764fbbffd0546e",
+              "hash": "00cfebdf85775883f32395d6c8c142ee2c50c4f368db675fc87bf758278516df",
+              "decoded": 570,
+              "prefillMs": 227.5186000019312,
+              "decodeTime": 3398.0234999991953,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Weekly opening hours",
+          "ms": 6189,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "34089fb51debafe9ffc57faab2d152e087a907a6b48015f226958eb2d67f2db9",
+              "hash": "b665f0b48f21e01a26edbda787d8311d34b4eaeb9d3d44c7d7022b427c89fbc8",
+              "decoded": 1163,
+              "prefillMs": 223.0161000005901,
+              "decodeTime": 5943.496500000358,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Upload name collisions",
+          "ms": 1726,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "2adfe43a8c5ec5bdde6c6c5eb36f89343e185649153ac71a37e2290c65408ac2",
+              "hash": "b304115633287d670899ea24ab245b97bb1dcd0ced7ea85e00d0608dce1b0bcc",
+              "decoded": 221,
+              "prefillMs": 570.3473000004888,
+              "decodeTime": 1138.17139999941,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Results pagination",
+          "ms": 2204,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "77a51ac043d668a71a46845c52930a0af2fbe8046cc12791b4066da27a0a1c9b",
+              "hash": "177833c3e17cd8095619a81c606e82bbd44e507a84efa84010edbf37fbea7ddf",
+              "decoded": 453,
+              "prefillMs": 250.60330000147223,
+              "decodeTime": 1929.3105999976397,
+              "cached": 448
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 733,
+      "version": "0.5.2",
+      "chunk": "auto",
+      "rows": [
+        {
+          "task": "Focus timer",
+          "ms": 2645,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "649a045d9831b8f795ab89f8a39ed004dc8b7792e78b489b5bd89749ce31bce4",
+              "hash": "7df7de1e7ccf7d43e3b1251480fee3bb37cfffd856250329e72011d03a7b2f43",
+              "decoded": 361,
+              "prefillMs": 716.2401999980211,
+              "decodeTime": 1824.8913000002503,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Shop checkout",
+          "ms": 3930,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "44ddaccb033c4ac68108f127a1c50e3ed55ff449da84fd0cf45b2fe0d942f7b4",
+              "hash": "b93d6bfbc706c3089524d62f076ca584e4daa569f9c6f865c21581e40932819c",
+              "decoded": 622,
+              "prefillMs": 747.2837999984622,
+              "decodeTime": 3124.318400003016,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Saved links",
+          "ms": 3501,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "47d3d40c2a04c538c549d2bbb259672390f5c04b1d05e431f3febc163e483ac5",
+              "hash": "9d7ad882d7830af3d5d81a5093c9e77f18de9435eefd59a0e844b7a41765e632",
+              "decoded": 461,
+              "prefillMs": 738.6955999992788,
+              "decodeTime": 2717.112300001085,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Contact export",
+          "ms": 2400,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "fc8202745c30b59f237969b3d74eccd3d88c0c078c12bfd6edfd4ebc6ef4a3d0",
+              "hash": "177709d9ae4477ebbfa9c768bc8a942e03a711c4506ec030d34e756b1df5a719",
+              "decoded": 334,
+              "prefillMs": 704.0332999974489,
+              "decodeTime": 1658.2766999974847,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Theme migration",
+          "ms": 1959,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "f9d6efb5554fc6a6b3fcd423c02ed69e31c36dab8b42e08e44d030cc567a4a5a",
+              "hash": "941d443c02e45fcdd2267a00f70492687f2f2114edb845fbb979c257e26e0f6c",
+              "decoded": 255,
+              "prefillMs": 706.1020000018179,
+              "decodeTime": 1228.7952999994159,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Studio bookings",
+          "ms": 2267,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "ddf9c9b0a69939721b3ef73ea49eb87fd187a5249bcbe0dffb841f60c4b0b03d",
+              "hash": "e3da8f169cabdc43e300edbbf681575c1447d12caf9b622bb6821252be603b48",
+              "decoded": 300,
+              "prefillMs": 742.2760000005364,
+              "decodeTime": 1492.0300999991596,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Local audience report",
+          "ms": 2078,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "3c36558a4f0da5e46eb956ccbb405662b3965df98dc2dd0809aafb8d6cb0897a",
+              "hash": "78e1d62af8c4db56f30799c2c71db5bd8130ebd7d015bf2e313f895698d2244c",
+              "decoded": 312,
+              "prefillMs": 763.6757000014186,
+              "decodeTime": 1287.3369999974966,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Article highlights",
+          "ms": 2611,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "02d9f118c173795331b896cc133b5a3f522776ccea2abdf6143c28d7341cf0a7",
+              "hash": "5d2fab9c920c40e0b98f10ac51be1d1ebd46d20aeed0f263ebfd9bddec5c70df",
+              "decoded": 349,
+              "prefillMs": 697.5386000014842,
+              "decodeTime": 1887.7184999994934,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Autosave races",
+          "ms": 2654,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "9f9b5792bd65b54d93b31d783ab4f6b1140a278ccf3c87241574383978abeb12",
+              "hash": "38fa20108799ff0c58f3abfae967803f2f7a8b56c92a37257dedf16d9d37bfae",
+              "decoded": 313,
+              "prefillMs": 737.9648000001907,
+              "decodeTime": 1890.9358000010252,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Playback queue",
+          "ms": 2969,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "cc3013809f5563247a160842be79ab451f839712f80bca11bb4ae1a10275c787",
+              "hash": "79a7bf21bfdfb74366f56b9f3448c62669f5090a179f90ccd2cfad14901034ee",
+              "decoded": 454,
+              "prefillMs": 743.9571000002325,
+              "decodeTime": 2200.7091000005603,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Photo imports",
+          "ms": 2347,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "a7bf99e1941a20728808c9d9921b85d93e41ecdb19b29a1fdc364ab7ff567451",
+              "hash": "806884fccd1bcf8ce72ddce0d9691faf943f7e692b96e94cf4b005417eb509c2",
+              "decoded": 307,
+              "prefillMs": 732.609999999404,
+              "decodeTime": 1586.5142999999225,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Parcel quotes",
+          "ms": 2978,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "bb74406b83adb19b70104297ddcf6f952a276748b33d9c799e3b3d7c9b5ee5b9",
+              "hash": "b96eb3f9b191f98e7d60a1a82b3888927a142c35e98c4b9a2fdb97eea19e8d9d",
+              "decoded": 368,
+              "prefillMs": 710.4591000005603,
+              "decodeTime": 2244.0551000013947,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Queue wait times",
+          "ms": 5430,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "3a680c46fa2b6163821d6d553b96a00e52f612b3dd2135d6e231e03b9c549bda",
+              "hash": "db2ca11a5d78ecf36f5ba30360b0f860138c7cb5c335b8128ed94cc57175413a",
+              "decoded": 784,
+              "prefillMs": 742.3462000004947,
+              "decodeTime": 3614.7613000012934,
+              "cached": 0
+            },
+            {
+              "promptHash": "b390d8257884508f26693d844cd9363d90a2f5a6f5a84069def4e0558e1c7f2b",
+              "hash": "c1d418439fe804060006c33c78480627dcdf78924917b76ace55523556287636",
+              "decoded": 205,
+              "prefillMs": 132.2221000008285,
+              "decodeTime": 880.3425000011921,
+              "cached": 640
+            }
+          ]
+        },
+        {
+          "task": "Help disclosure",
+          "ms": 2365,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "d919e35980bc6a9672a00728450658035fd8f7d0309a31c5f7b54222c087e21e",
+              "hash": "5bc0388af42bd29bdc850844ad0a7f1b68a60236d7e7d7183a2e1321c1284df9",
+              "decoded": 299,
+              "prefillMs": 773.2413999997079,
+              "decodeTime": 1559.859500002116,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Ticket picker",
+          "ms": 2515,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "7657cc274ed44ba01d88c8f38c7ff0ca67ba46b326871d4d26bb887afd820f08",
+              "hash": "5fce16a5c2fb793f5f78bb8716ee8f49510318ef5a656791e22f5ab1396072b0",
+              "decoded": 395,
+              "prefillMs": 924.7008999995887,
+              "decodeTime": 1559.5234999991953,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Profile bio",
+          "ms": 3016,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "74c2ed0b2701d8719f077ff8a4ca70089980b9cdde621f86e83331e34538ef33",
+              "hash": "951fa1883917bbed3d90c810d41d335495cce83752418e8209426f50e2b3aa4f",
+              "decoded": 450,
+              "prefillMs": 709.0813999995589,
+              "decodeTime": 2278.4429000020027,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Quiet mode",
+          "ms": 3257,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "550219de28aa1a7bfcd05d7f59d4f1e46d1fa0472416ab74bc163dc6c9066903",
+              "hash": "36127016aaaeba38e970121403f85b712625ccee968353b0c95e541783fba07c",
+              "decoded": 475,
+              "prefillMs": 704.7409999966621,
+              "decodeTime": 2528.8145999982953,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Inline rename",
+          "ms": 3710,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "aebc5f9c8b30de9ca43060feefe6304bdaf21248e77260f1e41b79055ebca7ec",
+              "hash": "78143d44835bfe5e3ab8c37383c4dfe635413a72e4ed6a0e2806bf3fa24ae613",
+              "decoded": 611,
+              "prefillMs": 711.2464999966323,
+              "decodeTime": 2976.0487999990582,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Location suggestions",
+          "ms": 2288,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "41a5651af28eac2d7a9c96c702f42584ada2519e8310c1bbb2295a0fb8660131",
+              "hash": "74693293edfbdadd70e5309a8c3ff3de795b9244f2d926d9252683fb21bad3aa",
+              "decoded": 313,
+              "prefillMs": 919.444200001657,
+              "decodeTime": 1318.3086999990046,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Warehouse pick lists",
+          "ms": 3079,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "8442fbbcd7e4254d4b1b33e914a6fbcc611a5cf166ec23f028e750d1b319ccd0",
+              "hash": "1277942f7a7f5ef824d4d22c997fe7ca809780afdcbb5b9ca7d0f5bc73513517",
+              "decoded": 491,
+              "prefillMs": 654.3515999987721,
+              "decodeTime": 2390.6654000021517,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Notebook outline",
+          "ms": 3760,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "08ea8c5ea27824cd37ddb6fa407305229ee2a6882ce0b249c66f188ac0fdeacd",
+              "hash": "cb7a865db6d1efb694a76eb8cca6939577a67b37075bd2631ec84eae22c7d7b3",
+              "decoded": 570,
+              "prefillMs": 659.1307999975979,
+              "decodeTime": 3075.5540000014007,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Store credit",
+          "ms": 2899,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "019dde545742a2a72df3415a24fce60a63806706a2875dad74f0a7e42f7ae1e6",
+              "hash": "1b84a9067dd5350a0cc68209ee19317a6a06e056c39daac0d311beaa65caee5a",
+              "decoded": 503,
+              "prefillMs": 647.2778999991715,
+              "decodeTime": 2219.0777000002563,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Campaign templates",
+          "ms": 4422,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "8ed9817ec93b054b414e4491d45093772f236093b01366016ae8d2467cc8725a",
+              "hash": "57c5866d224789be2c15482c85cd597b98fdc7c59cd5412201fc50e30d1f559d",
+              "decoded": 711,
+              "prefillMs": 654.2611999996006,
+              "decodeTime": 3738.8177000023425,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Release scheduler",
+          "ms": 2154,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "b5079146aef7f10a1fa9b95417ba001eaafde2d79f7d6d8fd4bd0ae071b51448",
+              "hash": "5a27e74fa631386cc7e64ad302b79a70a6d9b67774813f12159579d05f4eac67",
+              "decoded": 300,
+              "prefillMs": 649.3717000000179,
+              "decodeTime": 1477.5807000026107,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Editor batch changes",
+          "ms": 5109,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "2afbeb712327e0e3c432aa57f28b48332c44656e6eb745f2e8586f9774550375",
+              "hash": "c6a1658ff4917f957c637dfb8cf6ea2b796f1c1fb2bc740412b8b5c0c0a22d7a",
+              "decoded": 904,
+              "prefillMs": 651.5159999988973,
+              "decodeTime": 4431.9638000018895,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Merge imported contacts",
+          "ms": 6431,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "429616a0f359bc30f7dea945c757d311c9d0d11d6cce70e4e310ad8d0f0dd27a",
+              "hash": "9706e051db2167ab0e7a679d2a77974778c79df13916815a697dccd390aabe96",
+              "decoded": 1069,
+              "prefillMs": 655.6013999991119,
+              "decodeTime": 5748.279199998826,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Canvas drag history",
+          "ms": 5904,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "81b699864ba1415ba3e2cf09193e67d1b296e005401b266afdbde7bfb40ef412",
+              "hash": "83be1ccde66e472396846a5d864595d9fdc4119410dab5925c36ae72635433b4",
+              "decoded": 585,
+              "prefillMs": 631.569200001657,
+              "decodeTime": 3581.8545999974012,
+              "cached": 448
+            },
+            {
+              "promptHash": "f5629e8b5bc1bec8727f4f4445ac891a8ca98118a00e2761fa6886c91f0d3504",
+              "hash": "941ae8f7549a0413c9d77bf282889dc3b0fe14dd1c8fba0430888492b69fc508",
+              "decoded": 221,
+              "prefillMs": 701.9986000023782,
+              "decodeTime": 957.5983000025153,
+              "cached": 1314
+            }
+          ]
+        },
+        {
+          "task": "Dinner split",
+          "ms": 3332,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "2b5d60daac3bdeb58077064cfa41041f3a758f6f8538893eeb767bbfb2996407",
+              "hash": "b22616405a36ce32d2272a3d9f66c773172c4fe34da2ab87bd438accc7d037ca",
+              "decoded": 521,
+              "prefillMs": 648.0591000020504,
+              "decodeTime": 2653.7772000022233,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Event signup waitlist",
+          "ms": 4675,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "60393055fa3e6f5ec006fd4daf0114f672f2039c1d0dc6f0658301d0ba47a729",
+              "hash": "6ff8f7bbd663d5e8daec2de47a946c67c46fcb70387d4f4a2bbdd92edf1f65cd",
+              "decoded": 848,
+              "prefillMs": 630.0025000013411,
+              "decodeTime": 4020.4732000008225,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "SRT subtitle timing editor",
+          "ms": 3557,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "b599a68a488982c46d81fdb08a602f2f2af5b9c1a1363abd8c292f3bd1ca9844",
+              "hash": "62146096e30e7f47e7fa70dde4860f7eaf8d8491da4b287bdc7e3055e5e2ca58",
+              "decoded": 675,
+              "prefillMs": 741.257800001651,
+              "decodeTime": 2794.5449000000954,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Responsive photo gallery",
+          "ms": 3328,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "52f4857ace3f1ffa97d404299a75306b269cbc30b3b341232de139e4475d4278",
+              "hash": "3b55ee4db3185a2ecb52b6608e01c2b8cee2d81716423b7eccb177db7149b64f",
+              "decoded": 537,
+              "prefillMs": 701.2265000008047,
+              "decodeTime": 2600.851200003177,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Live swatch contrast",
+          "ms": 5098,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "4fe5453f58107cee9a376c935d6b9b3161be9cec7021c49146f6ccf18e6bf86e",
+              "hash": "51bcc001369a25df2a46d19165a35bd092d792157844c2f69244a806a3142f1d",
+              "decoded": 841,
+              "prefillMs": 703.9495999999344,
+              "decodeTime": 4361.475899998099,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Tab strip drop targets",
+          "ms": 4757,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "e634db1d9475beaaccdb2aec21af95fb3a3beb3817893077d8ce69131e12ed56",
+              "hash": "ebbbdfe641d45049558512663ae5e612ff87f568586ef9b3456b627844e70e08",
+              "decoded": 884,
+              "prefillMs": 646.2796000018716,
+              "decodeTime": 4086.7332000024617,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Markdown outline editor",
+          "ms": 4275,
+          "passed": false,
+          "timings": [
+            {
+              "promptHash": "ec1bd11aaec66be0e3ab9613585cf74626e9bfc0e3d4f9e3086a2895c96d10b8",
+              "hash": "190474574d6a8354259a96444f6696e436cf2a27b3a40313ceb72c83ceb38c29",
+              "decoded": 747,
+              "prefillMs": 663.8951000012457,
+              "decodeTime": 3591.6641000024974,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Unread inbox cards",
+          "ms": 2639,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "c1a3223c3cca62ce02978253825314457c5c1eca6a72aafd9aaced5aa8a55df8",
+              "hash": "cfd21ba248176d1cd0f0830fc2ffcc6052e63111cb353d6cbef1a3220269d30a",
+              "decoded": 398,
+              "prefillMs": 589.8616000004113,
+              "decodeTime": 2016.3958000019193,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Profile banner crop",
+          "ms": 1917,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "e393b0e0e9643bcc85a936f599553bf5f6e02b1be99eb7e1b0ba3ac8cd79abc2",
+              "hash": "eff50a059bde995defa63e4999968643770d8bb6e7db6a0218c94c29a8a2fbf2",
+              "decoded": 297,
+              "prefillMs": 571.8354999981821,
+              "decodeTime": 1325.4957000017166,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Word game feedback",
+          "ms": 2809,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "5d734531ab79c494cb2dbb24e2f77a1dad4369290259470e149796c6e1120cac",
+              "hash": "482768b2384156563a424efa65afc7368f4fc47647de1c9fba8c06c13dabaccc",
+              "decoded": 417,
+              "prefillMs": 569.8706999979913,
+              "decodeTime": 2220.8700999990106,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Bulk selection",
+          "ms": 2165,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "09ae2909b40ab71340a71a35303b229c3b16c1e09e0213a7b28812ea79142f14",
+              "hash": "e94ae7ac402c05d5a2fcbc78dacd05db5753b66508685bf9e513cc0759b5c02e",
+              "decoded": 335,
+              "prefillMs": 567.8282000012696,
+              "decodeTime": 1578.4519000016153,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Podcast cuts",
+          "ms": 3994,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "b13efb33585ce3974e9fdbc0966322a8557ee9c419cccdad8f764fbbffd0546e",
+              "hash": "00cfebdf85775883f32395d6c8c142ee2c50c4f368db675fc87bf758278516df",
+              "decoded": 570,
+              "prefillMs": 573.626099999994,
+              "decodeTime": 3397.49450000003,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Weekly opening hours",
+          "ms": 6783,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "34089fb51debafe9ffc57faab2d152e087a907a6b48015f226958eb2d67f2db9",
+              "hash": "b665f0b48f21e01a26edbda787d8311d34b4eaeb9d3d44c7d7022b427c89fbc8",
+              "decoded": 1163,
+              "prefillMs": 590.6154999993742,
+              "decodeTime": 6172.241699997336,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Upload name collisions",
+          "ms": 1715,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "2adfe43a8c5ec5bdde6c6c5eb36f89343e185649153ac71a37e2290c65408ac2",
+              "hash": "b304115633287d670899ea24ab245b97bb1dcd0ced7ea85e00d0608dce1b0bcc",
+              "decoded": 221,
+              "prefillMs": 560.9102999977767,
+              "decodeTime": 1134.8777000010014,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Results pagination",
+          "ms": 2539,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "77a51ac043d668a71a46845c52930a0af2fbe8046cc12791b4066da27a0a1c9b",
+              "hash": "177833c3e17cd8095619a81c606e82bbd44e507a84efa84010edbf37fbea7ddf",
+              "decoded": 453,
+              "prefillMs": 625.6002000011504,
+              "decodeTime": 1890.0877000018954,
+              "cached": 448
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "six": [
+    {
+      "seed": 42,
+      "draft": "mtp",
+      "chunk": "auto",
+      "rows": [
+        {
+          "task": "Hold14-01",
+          "ms": 3262,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "01db03d99f48c9675ee37e61a90853122a4e1094aabcef748f6fdb57f6a81eb6",
+              "hash": "983a5664d7e771bc1f1610726df54cdd46a977aaf445b97f85a9f9bb916e5c9c",
+              "decoded": 542,
+              "prefillMs": 760.1090000011027,
+              "decodeTime": 2435.0595999993384,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Hold14-02",
+          "ms": 2233,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "23ce1d0ab05cc231ba8c3f188b752e4bcf807ab9a59b74fcbb120ef3504e2fe5",
+              "hash": "285f18e8390c10cdbb181bb8681a9a1410b73423b897b9209714052e9217efff",
+              "decoded": 293,
+              "prefillMs": 739.3524000011384,
+              "decodeTime": 1447.9354999996722,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Hold14-03",
+          "ms": 2634,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "97e1dcf68399b891c2a3338f9e8c975f3f53127f3b307ca322d66c9893e03d49",
+              "hash": "6fff36f6e9c2362240f801bab94d0fb58148c23f177ba4922c6e00c1068700f8",
+              "decoded": 341,
+              "prefillMs": 733.8504000008106,
+              "decodeTime": 1855.3086000010371,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Hold14-04",
+          "ms": 2196,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "9781dc8733d4d1c9c5b71fdb75911846f7c93d37771831948d20bcfc52000c66",
+              "hash": "cb66137d3abe1001d0759a666364c47c25edc55477a99b57351cdd28a7850c26",
+              "decoded": 323,
+              "prefillMs": 742.9484000019729,
+              "decodeTime": 1419.6108000017703,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Hold14-05",
+          "ms": 2238,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "1adfb7cb7a9e1f6ee01912388a87ed07cf3b51e128f5744604f1e5164650a2f3",
+              "hash": "a135f769bcb798a6b6c6755d65ed54ea8b2c5f0d8e348dc2e5f5fa8a34f66cef",
+              "decoded": 307,
+              "prefillMs": 743.8438999988139,
+              "decodeTime": 1475.1260000020266,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Hold14-06",
+          "ms": 3112,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "368f9ae769a727eaee2e4327fb560d7aa5dbb92c24e9596e18d3b56281332716",
+              "hash": "c67ccd6c4464f2b5f25e6eb230dde708985f42a01920e175e8b3adc69077ed89",
+              "decoded": 487,
+              "prefillMs": 749.1457000002265,
+              "decodeTime": 2344.9992999993265,
+              "cached": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "draft": "mtp",
+      "chunk": "192",
+      "rows": [
+        {
+          "task": "Hold14-01",
+          "ms": 3071,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "01db03d99f48c9675ee37e61a90853122a4e1094aabcef748f6fdb57f6a81eb6",
+              "hash": "a92d5ffa2c006ec88a395266d9e07102a2dfd4af20e483ca7b57617d2af48949",
+              "decoded": 526,
+              "prefillMs": 572.4037999995053,
+              "decodeTime": 2423.7341000027955,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Hold14-02",
+          "ms": 1724,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "23ce1d0ab05cc231ba8c3f188b752e4bcf807ab9a59b74fcbb120ef3504e2fe5",
+              "hash": "8981bbef4654d0e21dd92f63ad72542a8ae3fa518d2aa6cf299490b71595d339",
+              "decoded": 272,
+              "prefillMs": 270.26620000228286,
+              "decodeTime": 1405.1984999999404,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Hold14-03",
+          "ms": 1455,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "97e1dcf68399b891c2a3338f9e8c975f3f53127f3b307ca322d66c9893e03d49",
+              "hash": "6f44f02d3c6b2a3fc40a8c104ad839711025538e7b86ca27c96ec0beced253b4",
+              "decoded": 242,
+              "prefillMs": 253.72769999876618,
+              "decodeTime": 1157.172499999404,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Hold14-04",
+          "ms": 1663,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "9781dc8733d4d1c9c5b71fdb75911846f7c93d37771831948d20bcfc52000c66",
+              "hash": "4c4b10881e05d32ba0180f60150df35ba92b3107e710625947b9934d6f4f896e",
+              "decoded": 324,
+              "prefillMs": 262.70679999887943,
+              "decodeTime": 1374.5709999985993,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Hold14-05",
+          "ms": 2314,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "1adfb7cb7a9e1f6ee01912388a87ed07cf3b51e128f5744604f1e5164650a2f3",
+              "hash": "a135f769bcb798a6b6c6755d65ed54ea8b2c5f0d8e348dc2e5f5fa8a34f66cef",
+              "decoded": 307,
+              "prefillMs": 774.6816000007093,
+              "decodeTime": 1521.5540000014007,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Hold14-06",
+          "ms": 2951,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "368f9ae769a727eaee2e4327fb560d7aa5dbb92c24e9596e18d3b56281332716",
+              "hash": "b31e7c2ccac3d7aff25705805cfd9b56d07d70c9d29b15c003f5779829b6726a",
+              "decoded": 446,
+              "prefillMs": 790.1568000018597,
+              "decodeTime": 2142.84829999879,
+              "cached": 384
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "draft": "mtp",
+      "chunk": "224",
+      "rows": [
+        {
+          "task": "Hold14-01",
+          "ms": 3347,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "01db03d99f48c9675ee37e61a90853122a4e1094aabcef748f6fdb57f6a81eb6",
+              "hash": "90e08df6e1b5c177101978cbf6922e6e1fee6a49d1f2e3ac2499ff410721f15e",
+              "decoded": 508,
+              "prefillMs": 910.6363000012934,
+              "decodeTime": 2365.3466000035405,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Hold14-02",
+          "ms": 2078,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "23ce1d0ab05cc231ba8c3f188b752e4bcf807ab9a59b74fcbb120ef3504e2fe5",
+              "hash": "8981bbef4654d0e21dd92f63ad72542a8ae3fa518d2aa6cf299490b71595d339",
+              "decoded": 272,
+              "prefillMs": 599.6920999996364,
+              "decodeTime": 1429.3673000000417,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Hold14-03",
+          "ms": 2128,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "97e1dcf68399b891c2a3338f9e8c975f3f53127f3b307ca322d66c9893e03d49",
+              "hash": "6f44f02d3c6b2a3fc40a8c104ad839711025538e7b86ca27c96ec0beced253b4",
+              "decoded": 242,
+              "prefillMs": 573.6818000003695,
+              "decodeTime": 1132.1898000016809,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Hold14-04",
+          "ms": 1965,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "9781dc8733d4d1c9c5b71fdb75911846f7c93d37771831948d20bcfc52000c66",
+              "hash": "4c4b10881e05d32ba0180f60150df35ba92b3107e710625947b9934d6f4f896e",
+              "decoded": 324,
+              "prefillMs": 583.8539999984205,
+              "decodeTime": 1352.623400002718,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Hold14-05",
+          "ms": 2110,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "1adfb7cb7a9e1f6ee01912388a87ed07cf3b51e128f5744604f1e5164650a2f3",
+              "hash": "a135f769bcb798a6b6c6755d65ed54ea8b2c5f0d8e348dc2e5f5fa8a34f66cef",
+              "decoded": 307,
+              "prefillMs": 565.3594999983907,
+              "decodeTime": 1526.3005999997258,
+              "cached": 448
+            }
+          ]
+        },
+        {
+          "task": "Hold14-06",
+          "ms": 2975,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "368f9ae769a727eaee2e4327fb560d7aa5dbb92c24e9596e18d3b56281332716",
+              "hash": "b31e7c2ccac3d7aff25705805cfd9b56d07d70c9d29b15c003f5779829b6726a",
+              "decoded": 446,
+              "prefillMs": 573.8853999972343,
+              "decodeTime": 2129.575500000268,
+              "cached": 448
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "draft": "dflash2",
+      "chunk": "192",
+      "rows": [
+        {
+          "task": "Hold14-01",
+          "ms": 5269,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "01db03d99f48c9675ee37e61a90853122a4e1094aabcef748f6fdb57f6a81eb6",
+              "hash": "a92d5ffa2c006ec88a395266d9e07102a2dfd4af20e483ca7b57617d2af48949",
+              "decoded": 526,
+              "prefillMs": 1723.9789999984205,
+              "decodeTime": 3481.74450000003,
+              "cached": 0
+            }
+          ]
+        },
+        {
+          "task": "Hold14-02",
+          "ms": 2378,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "23ce1d0ab05cc231ba8c3f188b752e4bcf807ab9a59b74fcbb120ef3504e2fe5",
+              "hash": "8981bbef4654d0e21dd92f63ad72542a8ae3fa518d2aa6cf299490b71595d339",
+              "decoded": 272,
+              "prefillMs": 270.99089999869466,
+              "decodeTime": 2062.195600003004,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Hold14-03",
+          "ms": 2225,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "97e1dcf68399b891c2a3338f9e8c975f3f53127f3b307ca322d66c9893e03d49",
+              "hash": "6f44f02d3c6b2a3fc40a8c104ad839711025538e7b86ca27c96ec0beced253b4",
+              "decoded": 242,
+              "prefillMs": 256.4962000027299,
+              "decodeTime": 1756.042199999094,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Hold14-04",
+          "ms": 2475,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "9781dc8733d4d1c9c5b71fdb75911846f7c93d37771831948d20bcfc52000c66",
+              "hash": "4c4b10881e05d32ba0180f60150df35ba92b3107e710625947b9934d6f4f896e",
+              "decoded": 324,
+              "prefillMs": 264.31359999999404,
+              "decodeTime": 2182.756099998951,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Hold14-05",
+          "ms": 2777,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "1adfb7cb7a9e1f6ee01912388a87ed07cf3b51e128f5744604f1e5164650a2f3",
+              "hash": "a135f769bcb798a6b6c6755d65ed54ea8b2c5f0d8e348dc2e5f5fa8a34f66cef",
+              "decoded": 307,
+              "prefillMs": 261.39379999786615,
+              "decodeTime": 2496.852300003171,
+              "cached": 384
+            }
+          ]
+        },
+        {
+          "task": "Hold14-06",
+          "ms": 3582,
+          "passed": true,
+          "timings": [
+            {
+              "promptHash": "368f9ae769a727eaee2e4327fb560d7aa5dbb92c24e9596e18d3b56281332716",
+              "hash": "b31e7c2ccac3d7aff25705805cfd9b56d07d70c9d29b15c003f5779829b6726a",
+              "decoded": 446,
+              "prefillMs": 309.0709000006318,
+              "decodeTime": 3253.330299999565,
+              "cached": 384
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

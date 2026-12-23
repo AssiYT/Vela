@@ -1,0 +1,149 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "tests": [
+    {
+      "prompt": "In calculateAuroraDelay, apply our saved project limit to the result. Keep the existing function name and signature.",
+      "mode": "auto",
+      "web": "auto",
+      "route": "workspace",
+      "tools": [
+        {
+          "type": "tool",
+          "id": "31b16838-1466-4afa-9ab6-9bb657b913ed",
+          "name": "Recall",
+          "status": "done",
+          "detail": "1 project memories · 1 file matches\nzz-last-module.ts"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "id": "c089ae8f-b291-4f8b-bd85-18d458401b06",
+          "detail": "zz-last-module.ts",
+          "status": "done"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "id": "cd0c506a-0cab-471e-a9b6-cd79072bef0c",
+          "detail": "module-0000.ts",
+          "status": "done"
+        },
+        {
+          "type": "tool",
+          "name": "Edit",
+          "id": "2e5233f7-a7d7-4a43-9609-7a21c98e3ba6",
+          "detail": "zz-last-module.ts",
+          "status": "done"
+        },
+        {
+          "type": "tool",
+          "name": "Check",
+          "id": "c8e4931b-6b16-48b4-b66f-83cff75cf06f",
+          "detail": "Static checks passed for 1 staged file.",
+          "status": "done"
+        }
+      ],
+      "stats": [
+        {
+          "loadMs": 14276,
+          "context": 40960,
+          "depth": 5,
+          "engine": "flyx",
+          "firstMs": 654,
+          "stop": "stop",
+          "input": 882,
+          "output": 100,
+          "cached": 0,
+          "decoded": 100,
+          "accepted": 80,
+          "drafted": 95,
+          "decodeTime": 492.98909997940063,
+          "decodeMs": 493,
+          "prefillMs": 649.9937999844551,
+          "tps": 201,
+          "ms": 15455
+        }
+      ],
+      "elapsed": 15510,
+      "answer": "Applied the 47-second hard upper limit to the computed delay in calculateAuroraDelay while preserving the function name and signature."
+    },
+    {
+      "prompt": "explain physics in 100 words",
+      "mode": "auto",
+      "web": "auto",
+      "route": "chat",
+      "tools": [],
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": 5,
+          "engine": "flyx",
+          "firstMs": 148,
+          "stop": "stop",
+          "input": 76,
+          "output": 133,
+          "cached": 0,
+          "decoded": 133,
+          "accepted": 80,
+          "drafted": 260,
+          "decodeTime": 1297.7351999878883,
+          "decodeMs": 1298,
+          "prefillMs": 114.1372999548912,
+          "tps": 102,
+          "ms": 1451,
+          "words": 102,
+          "targetWords": 100
+        },
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": 5,
+          "engine": "flyx",
+          "firstMs": 610,
+          "stop": "stop",
+          "input": 275,
+          "output": 138,
+          "cached": 0,
+          "decoded": 138,
+          "accepted": 105,
+          "drafted": 160,
+          "decodeTime": 811.6317000389099,
+          "decodeMs": 812,
+          "prefillMs": 608.2689999938011,
+          "tps": 169,
+          "ms": 1427,
+          "words": 102,
+          "targetWords": 100,
+          "correction": true,
+          "acceptedCorrection": false
+        }
+      ],
+      "elapsed": 2882,
+      "answer": "Physics explores the fundamental laws governing matter, energy, space, and time. It investigates how particles interact, how forces shape motion, and how the universe evolved from the Big Bang. From quantum mechanics describing subatomic behavior to general relativity explaining gravity, physics unifies diverse phenomena. It reveals the underlying structure of reality, connecting the smallest quarks to the largest galaxies. Through mathematical models and experimental verification, physicists seek universal principles. This discipline drives technological innovation, from semiconductors to medical imaging. Ultimately, physics satisfies our curiosity about existence, offering profound insights into nature's elegant, consistent, and often counterintuitive rules that govern everything around us."
+    }
+  ],
+  "listed": 2000,
+  "targetInOrdinaryList": false,
+  "indexed": 2401,
+  "savedNotes": 1,
+  "changes": [
+    {
+      "path": "zz-last-module.ts",
+      "before": "export function calculateAuroraDelay(minutes: number) {\n  return minutes * 60\n}\n",
+      "after": "export function calculateAuroraDelay(minutes: number) {\n  return Math.min(minutes * 60, 47)\n}\n"
+    }
+  ],
+  "originalIntact": true,
+  "correctFile": true,
+  "behavior": {
+    "ok": true,
+    "detail": "5 model examples passed (2 newly passing).\ndelay.js calculateAuroraDelay(0) expected 0, got 0\ndelay.js calculateAuroraDelay(0.5) expected 30, got 30\ndelay.js calculateAuroraDelay(0.7833333333333333) expected 47, got 47\ndelay.js calculateAuroraDelay(1) expected 47, got 47\ndelay.js calculateAuroraDelay(90) expected 47, got 47"
+  },
+  "pass": true,
+  "conversation": {
+    "noTools": true,
+    "words": 102,
+    "draftKept": true
+  }
+}

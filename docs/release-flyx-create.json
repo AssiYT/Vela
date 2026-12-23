@@ -1,0 +1,256 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "seed": 271,
+  "suite": "create",
+  "depths": [
+    5
+  ],
+  "runs": [
+    {
+      "depth": 5,
+      "warm": {
+        "loadMs": 9933,
+        "context": 40960,
+        "depth": 5,
+        "engine": "flyx",
+        "firstMs": 181,
+        "stop": "stop",
+        "input": 18,
+        "output": 2,
+        "cached": 0,
+        "decoded": 2,
+        "accepted": 0,
+        "drafted": 5,
+        "decodeTime": 49.862499952316284,
+        "decodeMs": 50,
+        "prefillMs": 178.0697000026703,
+        "tps": 20,
+        "ms": 10196
+      },
+      "rows": [
+        {
+          "task": "Warehouse pick lists",
+          "passed": false,
+          "detail": "all-or-nothing orders",
+          "ms": 4321,
+          "calls": 1,
+          "input": 789,
+          "output": 554,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "engine": "flyx",
+              "firstMs": 587,
+              "stop": "stop",
+              "input": 789,
+              "output": 554,
+              "cached": 0,
+              "decoded": 554,
+              "accepted": 413,
+              "drafted": 700,
+              "decodeTime": 3646.996399998665,
+              "decodeMs": 3647,
+              "prefillMs": 584.9853999614716,
+              "tps": 152,
+              "ms": 4266,
+              "hash": "586f0db69613faebf3fea9cdbbba0ac5a2bd4a7b94e9a63b523596520ea50991"
+            }
+          ]
+        },
+        {
+          "task": "Notebook outline",
+          "passed": false,
+          "detail": "append subtree at destination",
+          "ms": 3990,
+          "calls": 1,
+          "input": 797,
+          "output": 600,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "engine": "flyx",
+              "firstMs": 614,
+              "stop": "stop",
+              "input": 797,
+              "output": 600,
+              "cached": 0,
+              "decoded": 600,
+              "accepted": 472,
+              "drafted": 635,
+              "decodeTime": 3360.382000029087,
+              "decodeMs": 3360,
+              "prefillMs": 580.0813999772072,
+              "tps": 178,
+              "ms": 3980,
+              "hash": "bda4c8aef5c408b76b71a0a65661120fa8e58a4eb728bfbf9f4e58ac260b64d5"
+            }
+          ]
+        },
+        {
+          "task": "Store credit",
+          "passed": true,
+          "detail": "8 hidden checks passed",
+          "ms": 3321,
+          "calls": 1,
+          "input": 773,
+          "output": 469,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "engine": "flyx",
+              "firstMs": 613,
+              "stop": "stop",
+              "input": 773,
+              "output": 469,
+              "cached": 0,
+              "decoded": 469,
+              "accepted": 364,
+              "drafted": 520,
+              "decodeTime": 2691.015600025654,
+              "decodeMs": 2691,
+              "prefillMs": 578.899599969387,
+              "tps": 174,
+              "ms": 3310,
+              "hash": "97ca7828eb75db1c3aafcf96b5a949c2dfad5824f736972638d5ddfa2ded8c3b"
+            }
+          ]
+        },
+        {
+          "task": "Campaign templates",
+          "passed": true,
+          "detail": "9 hidden checks passed",
+          "ms": 5808,
+          "calls": 1,
+          "input": 757,
+          "output": 879,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "engine": "flyx",
+              "firstMs": 558,
+              "stop": "stop",
+              "input": 757,
+              "output": 879,
+              "cached": 0,
+              "decoded": 879,
+              "accepted": 679,
+              "drafted": 995,
+              "decodeTime": 5230.6916000247,
+              "decodeMs": 5231,
+              "prefillMs": 539.4712999463081,
+              "tps": 168,
+              "ms": 5795,
+              "hash": "7da66bc22a244a89d92ded0087aeb4d8c5760d2edad38fde339819f2aed387ee"
+            }
+          ]
+        },
+        {
+          "task": "Release scheduler",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 2102,
+          "calls": 1,
+          "input": 773,
+          "output": 273,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "engine": "flyx",
+              "firstMs": 583,
+              "stop": "stop",
+              "input": 773,
+              "output": 273,
+              "cached": 0,
+              "decoded": 273,
+              "accepted": 214,
+              "drafted": 290,
+              "decodeTime": 1500.7788999676704,
+              "decodeMs": 1501,
+              "prefillMs": 574.2613999843597,
+              "tps": 181,
+              "ms": 2089,
+              "hash": "981d18abfb3fb810549e11349aefbe91a0966868868b4a864413833f58238c17"
+            }
+          ]
+        },
+        {
+          "task": "Editor batch changes",
+          "passed": false,
+          "detail": "caret across edits",
+          "ms": 9680,
+          "calls": 2,
+          "input": 1618,
+          "output": 1616,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "engine": "flyx",
+              "firstMs": 600,
+              "stop": "stop",
+              "input": 785,
+              "output": 1122,
+              "cached": 0,
+              "decoded": 1122,
+              "accepted": 880,
+              "drafted": 1205,
+              "decodeTime": 6241.875199973583,
+              "decodeMs": 6242,
+              "prefillMs": 591.2135999798775,
+              "tps": 180,
+              "ms": 6848,
+              "hash": "a6ab77ae9c78d2b472cdb746d07eb0adbf88bae70d47d7e3c647aa69494d1d24"
+            },
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "engine": "flyx",
+              "firstMs": 144,
+              "stop": "stop",
+              "input": 833,
+              "output": 494,
+              "cached": 768,
+              "decoded": 494,
+              "accepted": 391,
+              "drafted": 510,
+              "decodeTime": 2647.159399986267,
+              "decodeMs": 2647,
+              "prefillMs": 141.37589997053146,
+              "tps": 186,
+              "ms": 2821,
+              "hash": "2c51bb4f0af5b2e6c538b64f5f2d8216e215d431e55435d2c0a50359ffa16b3e"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "env": {},
+  "engine": "FLYX",
+  "kv": "fp8",
+  "contextSize": 40960
+}

@@ -1,0 +1,87 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "tests": [
+    {
+      "prompt": "In calculateAuroraDelay, apply our saved project limit to the result. Keep the existing function name and signature.",
+      "mode": "auto",
+      "web": "auto",
+      "tools": [
+        {
+          "type": "tool",
+          "id": "861d5cf9-8b38-42e6-b89b-3ed3fa245569",
+          "name": "Recall",
+          "status": "done",
+          "detail": "1 project memories · 1 file matches\nzz-last-module.ts"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "id": "665305c8-c5cb-440b-84ab-66d7ba53fc0f",
+          "detail": "zz-last-module.ts",
+          "status": "done"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "id": "292d0e47-33d2-4dc4-9f0b-fe19857061b1",
+          "detail": "module-0000.ts",
+          "status": "done"
+        },
+        {
+          "type": "tool",
+          "name": "Edit",
+          "id": "c13bdee7-b8be-4680-ba59-a20239a95db3",
+          "detail": "zz-last-module.ts",
+          "status": "done"
+        },
+        {
+          "type": "tool",
+          "name": "Check",
+          "id": "a6ef9d3c-9cd1-40a6-8ee5-b0252eb6fcbb",
+          "detail": "Static checks passed for 1 staged file.",
+          "status": "done"
+        }
+      ],
+      "stats": [
+        {
+          "loadMs": 5275,
+          "context": 40960,
+          "depth": 5,
+          "firstMs": 717,
+          "stop": "stop",
+          "input": 882,
+          "output": 100,
+          "cached": 0,
+          "tps": 141,
+          "reused": 0,
+          "prefill": 882,
+          "drafted": 100,
+          "accepted": 79,
+          "prefillMs": 713,
+          "decodeMs": 701,
+          "ms": 6693
+        }
+      ],
+      "elapsed": 6753,
+      "answer": "Applied the 47-second hard upper limit to calculateAuroraDelay while preserving the function name, signature, and unit conversion."
+    }
+  ],
+  "listed": 2000,
+  "targetInOrdinaryList": false,
+  "indexed": 2401,
+  "savedNotes": 1,
+  "changes": [
+    {
+      "path": "zz-last-module.ts",
+      "before": "export function calculateAuroraDelay(minutes: number) {\n  return minutes * 60\n}\n",
+      "after": "export function calculateAuroraDelay(minutes: number) {\n  return Math.min(minutes * 60, 47)\n}\n"
+    }
+  ],
+  "originalIntact": true,
+  "correctFile": true,
+  "behavior": {
+    "ok": true,
+    "detail": "5 model examples passed (2 newly passing).\ndelay.js calculateAuroraDelay(0) expected 0, got 0\ndelay.js calculateAuroraDelay(0.5) expected 30, got 30\ndelay.js calculateAuroraDelay(0.7833333333333333) expected 47, got 47\ndelay.js calculateAuroraDelay(1) expected 47, got 47\ndelay.js calculateAuroraDelay(90) expected 47, got 47"
+  },
+  "pass": true
+}

@@ -1,0 +1,205 @@
+diff --git a/core/plan/pool_layout.cpp b/core/plan/pool_layout.cpp
+index 69438b0bd8a51cc48e536aaf60e47e651e3bde81..f53366a3fe11b0603ed4184a5285aa65d449765c 100644
+--- a/core/plan/pool_layout.cpp
++++ b/core/plan/pool_layout.cpp
+@@ -818,10 +818,20 @@ PoolLayout build_prefill_resident_slots(const ResourceManifest& m, const PoolLay
+   std::sort(placed.begin(), placed.end(),
+             [](const PoolSlotLayout& a, const PoolSlotLayout& b) { return a.offset < b.offset; });
+   uint64_t end_b = placed.empty() ? 0 : (placed.back().offset + placed.back().bytes);
++  // The bytes of `slots` that sit where the decode layout has them.
++  auto stayed = [&](const std::vector<PoolSlotLayout>& slots) {
++    uint64_t b = 0;
++    for (const PoolSlotLayout& sl : slots)
++      if (const PoolSlotLayout* d = have_decode ? decode_slot[size_t(sl.object_id)] : nullptr;
++          d && d->offset == sl.offset && d->bytes == sl.bytes)
++        b += sl.bytes;
++    return b;
++  };
+ 
+   // If appending a large displaced object (e.g., head on a short prompt) overflowed `ceiling_bytes`, slide the
+   // minimum lowest stationary prefix above `floor` into interior holes inside [floor, ceiling) via largest-first
+   // best-fit, stepping up slightly within `eff_hard` if a sub-slot fragmentation sliver blocks an exact fit.
++  bool slid = false;
+   if (ceiling_bytes > 0 && end_b > ceiling_bytes) {
+     // The slide keeps a suffix of `stationary`.  When stationary slots are ascending and disjoint (a valid decode
+     // layout's are), the gaps a suffix leaves in [floor, ceil) are [floor, its first offset) and the gaps every
+@@ -904,18 +914,30 @@ PoolLayout build_prefill_resident_slots(const ResourceManifest& m, const PoolLay
+       if (try_slide_under(cand, &fitted)) {
+         placed = std::move(fitted);
+         end_b = placed.empty() ? 0 : (placed.back().offset + placed.back().bytes);
++        slid = true;
+         break;
+       }
+     }
+   }
++  // The slide's prefix grows by each large slot it moves, so where the stationary slots are as large as what they make
++  // room for (a dense model's layers above the head an arena displaces) it moves every one of them to stay under the
++  // soft ceiling, where a layout within the hard ceiling moves one of them, or none.  A slide that moved most of the
++  // stationary bytes is weighed against the layouts within the hard ceiling below.
++  bool cascaded = false;
++  if (slid) {
++    uint64_t stationary_bytes = 0;
++    for (const PoolSlotLayout& s : stationary) stationary_bytes += s.bytes;
++    cascaded = stayed(placed) < stationary_bytes / 2;
++  }
+ 
+-  // Only where the layout still passes the hard VRAM ceiling, the layout within it that leaves the most of the decode
+-  // slots' bytes in place, of: the longest prefix of the stationary slots kept with the rest packed above it
+-  // (keep_prefix_pack_rest from floor); the shortest prefix moved, best fit with the displaced objects into the gaps the
+-  // rest leaves (the slide above, unbounded); every object packed again from floor (the dense repack).  The dense repack
+-  // alone moved nearly every slot, which the pass and the decode layout after it then reloaded from host memory (GiB
+-  // over PCIe); a long prompt on a full pool, whose displaced objects pass the ceiling by a few MiB, reached it.
+-  if (eff_hard > 0 && end_b > eff_hard) {
++  // Where the layout still passes the hard VRAM ceiling, or the slide moved most of the stationary slots, the layout
++  // within it that leaves the most of the decode slots' bytes in place, of: the longest prefix of the stationary slots
++  // kept with the rest packed above it (keep_prefix_pack_rest from floor); the shortest prefix moved, best fit with the
++  // displaced objects into the gaps the rest leaves (the slide above, unbounded); every object packed again from floor
++  // (the dense repack: it moves nearly every slot, which the pass and the decode layout after it then reload from host
++  // memory, GiB over PCIe).  A long prompt on a full pool, whose displaced objects pass the ceiling by a few MiB, gets
++  // here.  A slide's layout is replaced only by one that leaves more in place.
++  if (eff_hard > 0 && (end_b > eff_hard || cascaded)) {
+     std::vector<PoolSlotLayout> dense;
+     dense.reserve(entries.size());
+     uint64_t cursor = floor;
+@@ -926,14 +948,6 @@ PoolLayout build_prefill_resident_slots(const ResourceManifest& m, const PoolLay
+       dense.push_back({e.id, off, bytes, false});
+       cursor = off + bytes;
+     }
+-    auto stayed = [&](const std::vector<PoolSlotLayout>& slots) {
+-      uint64_t b = 0;
+-      for (const PoolSlotLayout& sl : slots)
+-        if (const PoolSlotLayout* d = have_decode ? decode_slot[size_t(sl.object_id)] : nullptr;
+-            d && d->offset == sl.offset && d->bytes == sl.bytes)
+-          b += sl.bytes;
+-      return b;
+-    };
+     // Both prefix lengths are binary searched over [0, stationary]; only a length tried that fit is taken.  Stationary
+     // slots that overlap (a decode layout that is not valid) keep the dense repack alone.
+     bool disjoint = true;
+@@ -989,7 +1003,9 @@ PoolLayout build_prefill_resident_slots(const ResourceManifest& m, const PoolLay
+         best_stayed = b;
+       }
+     }
+-    if (best && (cursor >= end_b || best_stayed >= stayed(dense))) {
++    const bool take_best = end_b <= eff_hard ? best && best_stayed > stayed(placed)
++                                             : best && (cursor >= end_b || best_stayed >= stayed(dense));
++    if (take_best) {
+       // A slot where the decode layout has it keeps that slot's dual_copy, as a stationary slot does.
+       for (PoolSlotLayout& sl : *best)
+         if (const PoolSlotLayout* d = have_decode ? decode_slot[size_t(sl.object_id)] : nullptr;
+@@ -997,7 +1013,7 @@ PoolLayout build_prefill_resident_slots(const ResourceManifest& m, const PoolLay
+           sl.dual_copy = d->dual_copy;
+       placed = std::move(*best);
+       end_b = placed.empty() ? 0 : (placed.back().offset + placed.back().bytes);
+-    } else if (cursor < end_b) {
++    } else if (end_b > eff_hard && cursor < end_b) {
+       placed = std::move(dense);
+       end_b = cursor;
+     }
+diff --git a/tests/core/plan/pool_layout_test.cpp b/tests/core/plan/pool_layout_test.cpp
+index 60da027349adbc4bcd776f74fab5e6da106f489e..10574d596ed1c1a75e69b8ad290b0795394661b7 100644
+--- a/tests/core/plan/pool_layout_test.cpp
++++ b/tests/core/plan/pool_layout_test.cpp
+@@ -684,6 +684,93 @@ void prefill_keeps_prefix_past_hard_ceiling() {
+   check(stayed >= 100 * 11 * u, "it keeps the 100 groups above floor that fit in place instead of moving every slot");
+ }
+ 
++// A prefill's plan is weighed against its decode plan's layout, the head and then the layers from the highest down,
++// whose layers right above the head it gives up for its arena.  The slide that makes room for what the arena displaces
++// moves the lowest layers while they lie under the span it and the layers already moved need, which with layers of one
++// size is every one of them; the layout within the hard ceiling that moves the fewest leaves the others in place.  Both
++// decode layouts below are ones a server binds.
++namespace slide {
++
++constexpr uint64_t u = kMiB;
++
++struct Pool {
++  ResourceManifest m;
++  int head = -1;
++  std::vector<int> layer;  // L0 to L14, 4 units each; the head 11 units
++};
++
++Pool make() {
++  Pool p;
++  p.head = add(p.m, "head", ObjectKind::head_weights, OwnerKind::model, 0, 11 * u);
++  for (int l = 0; l < 15; ++l)
++    p.layer.push_back(add(p.m, "L" + std::to_string(l), ObjectKind::dense_weights, OwnerKind::layer, l, 4 * u));
++  return p;
++}
++
++PoolLayoutRequest holding(const Pool& p, int lo, int hi) {  // the head and L<lo> to L<hi>
++  PoolLayoutRequest r;
++  r.objects.push_back(p.head);
++  for (int l = lo; l <= hi; ++l) r.objects.push_back(p.layer[size_t(l)]);
++  return r;
++}
++
++uint64_t off(const PoolLayout& l, int id) { return l.find(id) ? l.find(id)->offset : ~0ull; }
++
++int stayed(const Pool& p, const PoolLayout& dec, const PoolLayout& got, int lo, int hi) {
++  int n = 0;
++  for (int l = lo; l <= hi; ++l) n += off(got, p.layer[size_t(l)]) == off(dec, p.layer[size_t(l)]) ? 1 : 0;
++  return n;
++}
++
++}  // namespace slide
++
++// The decode plan bound at load was solved for less room than a request's, so the request's plan keeps a layer that
++// layout lacks.  The head takes the bottom the given-up layers free; the missing layer finds 3 units left there and 3
++// under the soft ceiling, and goes past the decode end.
++void prefill_places_a_layer_the_decode_layout_lacks() {
++  using namespace slide;
++  const Pool p = make();
++  const PoolLayout dec = plan::build_pool_layout(p.m, holding(p, 1, 14));
++  check(dec.valid && off(dec, p.head) == 0 && off(dec, p.layer[14]) == 11 * u && off(dec, p.layer[1]) == 63 * u &&
++            dec.end_bytes == 67 * u,
++        "the decode pool holds the head, then L14 down to L1");
++
++  // The plan keeps L11 to L0 and gives up L14 to L12; its 9-unit arena displaces the head.
++  const PoolLayoutRequest pre = holding(p, 0, 11);
++  const uint64_t arena = 9 * u, soft = 70 * u, hard = 72 * u;
++  const PoolLayout got = plan::build_prefill_resident_slots(p.m, pre, arena, &dec, soft, hard);
++  check(got.valid && validate_pool_layout(p.m, got).empty() && got.slots.size() == pre.objects.size() &&
++            got.end_bytes <= hard,
++        "the prefill layout holds the head and the 12 layers within the hard ceiling");
++  const int n = stayed(p, dec, got, 1, 11);
++  check(n == 11 && off(got, p.head) == arena && off(got, p.layer[0]) == dec.end_bytes,
++        "the head takes the bottom, L0 goes past the decode end and L11 to L1 stay (" + std::to_string(n) + " stayed)");
++}
++
++// An update keeps each layer where it was and puts the layer it adds where the one it drops was: the layout bound at
++// load held L13 to L0, the plan L14 to L1, and L14 took L0's slot at the top.  Of the layers the next prefill gives up
++// (L14 to L12) two lie above the head, which then finds 10 units at the bottom; moving L11 into L14's slot leaves the
++// other ten in place.
++void prefill_moves_one_layer_where_an_update_left_the_bottom_short() {
++  using namespace slide;
++  const Pool p = make();
++  const PoolLayout loaded = plan::build_pool_layout(p.m, holding(p, 0, 13));
++  const PoolLayout dec = plan::update_pool_layout(p.m, holding(p, 1, 14), &loaded, loaded.end_bytes);
++  check(dec.valid && off(dec, p.head) == 0 && off(dec, p.layer[13]) == 11 * u && off(dec, p.layer[1]) == 59 * u &&
++            off(dec, p.layer[14]) == 63 * u && dec.end_bytes == 67 * u,
++        "the update keeps the head and L13 to L1 in place and puts L14 where L0 was");
++
++  const PoolLayoutRequest pre = holding(p, 1, 11);
++  const uint64_t arena = 9 * u, soft = 68 * u, hard = 72 * u;
++  const PoolLayout got = plan::build_prefill_resident_slots(p.m, pre, arena, &dec, soft, hard);
++  check(got.valid && validate_pool_layout(p.m, got).empty() && got.slots.size() == pre.objects.size() &&
++            got.end_bytes <= hard,
++        "the prefill layout holds the head and the 11 layers within the hard ceiling");
++  const int n = stayed(p, dec, got, 1, 10);
++  check(n == 10 && off(got, p.head) == arena && off(got, p.layer[11]) == off(dec, p.layer[14]),
++        "the head takes the bottom, L11 moves into L14's slot and L10 to L1 stay (" + std::to_string(n) + " stayed)");
++}
++
+ // The room past the packed bytes: one of each routed layer's largest experts, each at the slot alignment.
+ void fragment_room() {
+   check(plan::decode_pool_fragment_bytes({}) == 0, "a model without routed layers gets no room past its pool");
+@@ -696,6 +783,8 @@ int main() {
+   reverse_layer_order();
+   fragment_room();
+   prefill_keeps_prefix_past_hard_ceiling();
++  prefill_places_a_layer_the_decode_layout_lacks();
++  prefill_moves_one_layer_where_an_update_left_the_bottom_short();
+   heat_orders_experts();
+   refusals();
+   dual_copy_watermark();

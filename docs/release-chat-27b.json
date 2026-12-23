@@ -1,0 +1,235 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "profile": {
+    "size": 40960,
+    "depth": 5,
+    "kv": "q8_0",
+    "flags": [
+      "-c",
+      "40960",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0",
+      "-ub",
+      "256",
+      "--spec-type",
+      "draft-mtp",
+      "--spec-draft-n-max",
+      "5",
+      "--spec-draft-n-ubatch",
+      "128"
+    ]
+  },
+  "seed": 42,
+  "rows": [
+    {
+      "prompt": "explain physics in 100 words",
+      "route": "auto",
+      "answer": "Physics studies matter, energy, and their interactions. It describes how objects move through space and time. Gravity pulls masses together. Electromagnetism governs light and electricity. Quantum mechanics explains atomic behavior. Thermodynamics tracks heat flow. Relativity redefines space and time at high speeds. Physicists use math to model reality. They test theories with experiments. Laws like conservation of energy hold universally. Particles form atoms. Atoms build molecules. Molecules create all matter. Forces shape the universe. Understanding physics empowers technology. It drives innovation in medicine and engineering. It satisfies human curiosity. It maps the cosmos. It defines our place in the universe.",
+      "words": 100,
+      "first": 366,
+      "ms": 2406,
+      "timings": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": 5,
+          "engine": "tuned",
+          "firstMs": 364,
+          "stop": "stop",
+          "input": 116,
+          "output": 162,
+          "cached": 0,
+          "decoded": 162,
+          "decodeTime": 2038.53,
+          "tps": 79,
+          "reused": 0,
+          "prefill": 116,
+          "drafted": 345,
+          "accepted": 92,
+          "prefillMs": 321,
+          "decodeMs": 2039,
+          "ms": 2403
+        }
+      ]
+    },
+    {
+      "prompt": "Why does bread smell different after toasting? Explain with a kitchen example for a curious teenager.",
+      "route": "auto",
+      "answer": "Hey! That’s a great question. It’s actually one of the most famous chemical reactions in the kitchen, and it’s the reason your toast tastes so much better than plain, cold bread.\n\nHere’s the simple science: **The Maillard Reaction.**\n\n### What’s happening?\nWhen you toast bread, you’re not just drying it out. You’re heating up the sugars and amino acids (the building blocks of protein) on the surface of the bread. When these two things meet heat, they start to react and break down into hundreds of new, complex molecules. These new molecules are what create that nutty, savory, \"toasty\" smell and flavor.\n\nPlain bread smells mostly like... well, bread (yeast, flour, water). Toasted bread smells like caramel, nuts, and roasted grains because of those new molecules.\n\n### 🍳 Kitchen Example: The \"Onion vs. Caramelized Onion\" Test\n\nImagine you’re making a simple pasta sauce.\n\n1.  **Raw Onion:** You chop up an onion and smell it. It’s sharp, pungent, and makes your eyes water. That’s because it contains sulfur compounds that are volatile (they evaporate easily) and smell strong.\n2.  **Toast the Onion:** Now, put those onions in a pan with a little oil and let them cook slowly until they turn golden brown.\n3.  **The Smell Change:** Suddenly, the sharp, eye-watering smell is gone. Instead, it smells sweet, warm, and savory.\n\n**Why?**\nJust like the bread, the heat caused the Maillard Reaction. The sharp sulfur compounds broke down, and the natural sugars in the onion reacted with the proteins. The result? New aromatic compounds that your nose interprets as \"delicious\" and \"comforting.\"\n\n### So, why does it smell *different*?\n- **Before toasting:** Mostly water, starch, and mild yeast smells.\n- **After toasting:** A whole new bouquet of volatile aromatic compounds (like furans, pyrazines, and aldehydes) that your brain associates with \"roasted,\" \"nutty,\" and \"savory.\"\n\n**Fun fact:** If you toast bread too long, it turns black and smells like smoke. That’s when the Maillard Reaction is over, and you’re just burning the carbon left behind. That’s why perfect toast is all about timing! 🍞🔥",
+      "words": 335,
+      "first": 213,
+      "ms": 5681,
+      "timings": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": 5,
+          "engine": "tuned",
+          "firstMs": 213,
+          "stop": "stop",
+          "input": 63,
+          "output": 509,
+          "cached": 0,
+          "decoded": 509,
+          "decodeTime": 5466.973,
+          "tps": 93,
+          "reused": 0,
+          "prefill": 63,
+          "drafted": 930,
+          "accepted": 322,
+          "prefillMs": 211,
+          "decodeMs": 5467,
+          "ms": 5680
+        }
+      ]
+    },
+    {
+      "prompt": "Tell me a short story in which two divers hear a train pass underneath the sea. Give the sound a believable explanation.",
+      "route": "auto",
+      "answer": "The water was a deep, bruised purple, the kind of twilight that only exists three hundred meters down. Elara and Jax hovered near the ridge, their headlamps cutting weak cones through the silt. They were checking the integrity of the old submarine cable trench, a routine job that usually involved nothing more than the hum of their own regulators and the distant, muffled groan of the earth settling.\n\nThen, it came.\n\n*Choo-choo.*\n\nIt wasn’t a sound you heard with your ears so much as you felt it in your teeth. A low, rhythmic thrum vibrated through the water, traveling faster than the light from their lamps. It was unmistakably the chug-chug-chug of a heavy freight train, but distorted, stretched, and deepened by the density of the ocean.\n\nJax spun around, his fins kicking up a cloud of dust. \"Did you hear that?\" he mouthed, his eyes wide behind his mask.\n\nElara nodded slowly. She pressed her hand against the rocky wall beside her. The vibration was strong, a steady pulse. *Thump-thump. Thump-thump.*\n\nIt sounded like a locomotive was racing along a track laid directly beneath the seabed. For a moment, the absurdity of it hung in the water. Trains don’t go under the sea. Not here. Not in the middle of the Atlantic.\n\nBut Elara was a scientist before she was a diver. She looked at the sonar display on her wrist unit. The readings were spiking, not from a mechanical engine, but from a massive shift in pressure.\n\nShe tapped Jax on the shoulder and pointed to the ground.\n\nBeneath them, the seabed wasn’t solid rock. It was a thin layer of sediment over a massive, ancient fault line. The \"train\" sound wasn’t a train. It was the sound of tectonic plates grinding against each other, miles below the crust. The friction of the rock, the snapping of mineral veins, and the release of trapped gas bubbles rising through the sediment created a rhythmic, percussive sound.\n\nThe water amplified it, turning the geological groan into something that sounded eerily like a piston engine. The \"chug\" was the release of pressure; the \"whistle\" was a jet of superheated water escaping a fissure.\n\nElara gave Jax a thumbs-up, then a sharp gesture to move. The vibration was getting stronger, the \"train\" picking up speed. They didn’t need to understand the physics to know the message: the ground was shifting.\n\nThey kicked upward, leaving the phantom train behind as the ocean shuddered around them.",
+      "words": 412,
+      "first": 212,
+      "ms": 7181,
+      "timings": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": 5,
+          "engine": "tuned",
+          "firstMs": 212,
+          "stop": "stop",
+          "input": 68,
+          "output": 565,
+          "cached": 0,
+          "decoded": 565,
+          "decodeTime": 6968.522,
+          "tps": 81,
+          "reused": 0,
+          "prefill": 68,
+          "drafted": 1180,
+          "accepted": 328,
+          "prefillMs": 210,
+          "decodeMs": 6969,
+          "ms": 7181
+        }
+      ]
+    },
+    {
+      "prompt": "Describe how a bike stays upright while turning. Include a misconception and a simple demonstration.",
+      "route": "auto",
+      "answer": "To understand how a bike stays upright while turning, we have to look at the interplay between physics and rider input. It is a dynamic balance of forces, not a static state.\n\n### How It Works: The Physics of Turning\n\nWhen you turn a bicycle, you are essentially leaning into the turn. This lean creates a specific geometric and physical relationship:\n\n1.  **Centrifugal Force (Apparent):** As you move forward and steer into a curve, your body and the bike experience an outward \"push\" (centrifugal force) due to inertia.\n2.  **Gravity:** Gravity pulls you straight down.\n3.  **The Resultant Force:** When you lean at the correct angle, the vector sum of gravity and centrifugal force points directly through the contact patch of your tires on the ground. This means there is no net torque trying to tip you over. You are in equilibrium.\n\n**Key Insight:** You don’t turn by steering *then* leaning. You turn by leaning *and* steering simultaneously. The lean angle determines the turn radius for a given speed. Faster speed = more lean required for the same turn radius.\n\n### The Misconception: \"Counter-Steering is Weird\"\n\n**Misconception:** Many new riders believe that to turn left, they must steer the handlebars to the left. They think steering directly into the turn is the primary mechanism.\n\n**Reality:** To initiate a turn to the left, you must briefly steer the handlebars to the *right*. This is called **counter-steering**.\n\n*   **Why?** When you push the right handlebar forward (or pull the left back), the front wheel moves slightly to the right. This shifts the bike’s center of mass to the left of the contact patch, causing the bike to lean left. Once the bike is leaning, you then steer the front wheel into the turn (left) to follow the lean.\n*   **At low speeds:** You can lean by shifting your body weight, but counter-steering is still the most efficient way to initiate the lean.\n*   **At high speeds:** Counter-steering is the *only* way to initiate a lean quickly and safely.\n\n### Simple Demonstration: The \"Push the Handlebar\" Test\n\nYou can feel this principle yourself without riding fast.\n\n**What you need:** A bicycle and a flat, safe area.\n\n**Steps:**\n1.  Sit on the bike with your feet on the ground, holding the handlebars.\n2.  **Do NOT** try to turn by steering the wheel left to go left.\n3.  Instead, gently **push the right handlebar forward** (as if you’re trying to steer right).\n4.  **Observe:** The bike will begin to lean to the **left**.\n5.  Now, gently **pull the left handlebar back** (again, steering right). The bike will lean further left.\n6.  To stop the lean, you must steer the opposite way (push the left handlebar forward) to bring the bike back upright.\n\n**Why this works:** By steering right, you move the front wheel under the bike’s center of mass to the right, causing the bike to fall left. This is the exact same principle used at high speed, just done slowly.\n\n### Summary\n\n*   **Upright while turning:** Achieved by leaning so that gravity and centrifugal force balance out through the tire contact patch.\n*   **Misconception:** You steer *into* the turn to initiate it.\n*   **Truth:** You counter-steer (steer opposite the turn) to initiate the lean, then steer into the turn to follow it.\n*   **Demo:** Push the right handlebar forward to make the bike lean left.",
+      "words": 549,
+      "first": 247,
+      "ms": 8490,
+      "timings": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": 5,
+          "engine": "tuned",
+          "firstMs": 247,
+          "stop": "stop",
+          "input": 61,
+          "output": 790,
+          "cached": 0,
+          "decoded": 790,
+          "decodeTime": 8242.206,
+          "tps": 96,
+          "reused": 0,
+          "prefill": 61,
+          "drafted": 1380,
+          "accepted": 513,
+          "prefillMs": 243,
+          "decodeMs": 8242,
+          "ms": 8490
+        }
+      ]
+    },
+    {
+      "prompt": "Compare a paper map with a navigation app on a multi-day hike. Give one realistic situation where each would be the better choice.",
+      "route": "chat",
+      "answer": "Here is a comparison of a paper map versus a navigation app on a multi-day hike, along with a realistic scenario for each.\n\n### The Core Difference\n*   **Paper Map:** A static, physical representation of the terrain. It requires manual interpretation, constant awareness of your position, and cannot provide real-time updates. However, it is immune to battery failure, signal loss, and weather damage (if protected).\n*   **Navigation App (e.g., Gaia GPS, AllTrails, OnX):** A dynamic, digital tool that can show your exact GPS location, track your progress, calculate remaining distance/time, and often includes offline topographic data. It relies on a charged device and, for some features, cellular or satellite connectivity.\n\n---\n\n### When the Paper Map is the Better Choice\n\n**Realistic Situation: The \"Dead Zone\" in a Remote Canyon**\n\nYou are hiking a multi-day route through a remote, deep canyon (like parts of the Grand Canyon or Zion) where there is **zero cell service** and **no satellite connectivity** for your phone. Your phone’s GPS still works (it uses satellites, not cell towers), but you’ve been hiking for 10 hours, and your phone battery is at 15%. You realize you’ve missed a trail junction and are now off-trail in dense brush.\n\n*   **Why Paper Wins:**\n    1.  **No Battery Anxiety:** You can consult the map without worrying about draining your last 15% of battery, which you might need for an emergency SOS beacon or flashlight.\n    2.  **Tactile Clarity:** In low light or with sweaty hands, it’s often easier to hold a large, unfolded paper map and use a compass to take a bearing than to squint at a small, possibly cracked or fogged-up phone screen.\n    3.  **No Software Glitches:** If your phone’s GPS drifts (common in canyons due to multipath interference), you can cross-reference your compass bearing and visible landmarks (like a specific rock formation) on the paper map to reorient yourself. The app might show you in the wrong place, but the paper map + compass gives you a reliable, independent check.\n\n> **Key Takeaway:** Paper maps are superior when **power is scarce** or when you need a **redundant, independent system** to verify your position in areas with poor GPS accuracy.\n\n---\n\n### When the Navigation App is the Better Choice\n\n**Realistic Situation: Dynamic Route Changes Due to Weather or Trail Conditions**\n\nYou are on a multi-day trek in a mountainous region (like the Pacific Northwest or the Alps). On Day 2, a sudden storm causes a flash flood, washing out a key bridge on your planned route. You need to find an alternate path that avoids the flooded area and potentially reroutes you to a different campsite.\n\n*   **Why App Wins:**\n    1.  **Real-Time Data & Community Updates:** Many hiking apps (like AllTrails or Gaia GPS) allow users to post real-time trail conditions. You can see recent reports that the bridge is out and that a specific alternate trail is passable. A paper map cannot show you this.\n    2.  **Easy Rerouting:** You can quickly draw a new line on the app, calculate the new distance and elevation gain, and see if it’s feasible for your remaining energy and supplies. With a paper map, you’d have to manually measure with a ruler and estimate elevation changes, which is slower and less accurate.\n    3.  **Precise Location Sharing:** If you decide to reroute to a different campsite, you can easily share your new GPS coordinates with a friend or rescue service via the app (if you have any signal) or note them precisely. Paper maps require you to manually convert grid references, which is more prone to error.\n\n> **Key Takeaway:** Navigation apps are superior when **conditions change dynamically** and you need **real-time information, easy rerouting, and precise digital location sharing**.\n\n---\n\n### Final Recommendation for Multi-Day Hikes\n\n**Use both.**\n\n*   **Primary Tool:** Use the **navigation app** for daily planning, tracking progress, and checking real-time conditions.\n*   **Backup Tool:** Always carry a **paper map** (and compass) as a critical backup. It’s your insurance against battery failure, software glitches, and GPS drift.\n\n**Pro Tip:** Before you go, practice using both. Know how to take a bearing with a compass and how to download offline maps to your phone.",
+      "words": 676,
+      "first": 238,
+      "ms": 10200,
+      "timings": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": 5,
+          "engine": "tuned",
+          "firstMs": 237,
+          "stop": "stop",
+          "input": 70,
+          "output": 962,
+          "cached": 0,
+          "decoded": 962,
+          "decodeTime": 9960.835,
+          "tps": 96,
+          "reused": 0,
+          "prefill": 70,
+          "drafted": 1670,
+          "accepted": 627,
+          "prefillMs": 234,
+          "decodeMs": 9961,
+          "ms": 10199
+        }
+      ]
+    },
+    {
+      "prompt": "How does an orchestra stay in time when performers are seated far apart? Include the roles of the conductor and the principal players.",
+      "route": "auto",
+      "answer": "An orchestra stays in time through a combination of visual cues, auditory feedback, and hierarchical leadership. Even when players are seated far apart, they rely on a shared \"pulse\" established by the conductor and reinforced by the principal players. Here’s how it works:\n\n### 1. The Conductor: The Central Timekeeper\nThe conductor is the primary source of timing for the entire ensemble. Their role is not just to keep time but to *shape* it.\n\n- **Visual Metronome**: The conductor’s baton (or hand) provides a clear, visible beat. Players watch the conductor’s downbeat (usually the left hand or baton tip) to know when to enter or accent a note.\n- **Cueing**: The conductor gives specific gestures to signal entrances, tempo changes, dynamics, and phrasing. This allows distant players to anticipate what’s coming next.\n- **Tempo Flexibility**: While the conductor sets the base tempo, they also indicate rubato (slowing down or speeding up) and accelerando/ritardando (gradual tempo changes). Players must listen to the conductor’s gestures *and* the sound of the ensemble to adjust in real time.\n- **Eye Contact**: In smaller ensembles or during critical moments, the conductor may make direct eye contact with specific sections or soloists to ensure synchronization.\n\n### 2. Principal Players: Section Leaders and Sub-Conductors\nPrincipal players (first violins, first violas, first cellos, first basses, and principal woodwinds/percussion) act as intermediaries between the conductor and their sections.\n\n- **Sectional Cues**: The principal player watches the conductor and then cues their section. For example, the first violinist will often give a subtle nod or bow lift to the other violinists before an entrance. This is crucial for sections seated far from the conductor.\n- **Auditory Anchor**: Principal players often play the most prominent melodic or rhythmic lines. Their sound becomes an auditory reference point for others. For instance, the first violin’s bowing style can indicate the articulation and rhythm for the entire string section.\n- **Balance and Blend**: Principals help ensure their section is balanced and in tune. If a section drifts in time, the principal will often adjust their playing to pull the group back, or signal the conductor if a larger adjustment is needed.\n- **Solo and Ensemble Transitions**: When a soloist enters, the principal of that instrument (or the first chair of the section) often helps cue the soloist’s entrance and ensures the accompaniment aligns with the soloist’s phrasing.\n\n### 3. How Distant Players Stay in Sync\n- **Visual Line of Sight**: Orchestras are arranged in a semi-circle to maximize visibility. Players in the back rows can see the conductor and the principals in front of them. Even if they can’t see the conductor clearly, they can see the principal’s cues.\n- **Auditory Feedback**: Musicians are trained to listen to the entire ensemble, not just their own part. They use the sound of the basses, timpani, and principal instruments as a rhythmic foundation. The low-end instruments (basses, cellos, timpani) often provide the strongest rhythmic pulse.\n- **Rehearsal and Muscle Memory**: Through extensive rehearsal, players internalize the tempo and phrasing. They know where the “hard” beats are and can anticipate them, reducing reliance on real-time cues.\n- **Shared Musical Language**: All players are trained in the same musical conventions. They understand that a certain gesture from the conductor or a certain bowing style from a principal means a specific rhythmic or dynamic change.\n\n### In Summary\nThe conductor provides the **primary visual and rhythmic framework**, while principal players act as **local timekeepers and communicators** for their sections. Distant players rely on a combination of **seeing the conductor/principals**, **hearing the ensemble’s core rhythm**, and **internalized knowledge** of the piece to stay in time. It’s a highly coordinated system of visual, auditory, and hierarchical cues.",
+      "words": 600,
+      "first": 196,
+      "ms": 9781,
+      "timings": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": 5,
+          "engine": "tuned",
+          "firstMs": 196,
+          "stop": "stop",
+          "input": 69,
+          "output": 861,
+          "cached": 0,
+          "decoded": 861,
+          "decodeTime": 9584.537,
+          "tps": 90,
+          "reused": 0,
+          "prefill": 69,
+          "drafted": 1630,
+          "accepted": 534,
+          "prefillMs": 194,
+          "decodeMs": 9585,
+          "ms": 9781
+        }
+      ]
+    }
+  ],
+  "env": {},
+  "warm": {
+    "loadMs": 6769,
+    "context": 40960,
+    "depth": 5,
+    "engine": "tuned",
+    "firstMs": 456,
+    "stop": "stop",
+    "input": 18,
+    "output": 2,
+    "cached": 0,
+    "decoded": 2,
+    "decodeTime": 59.855,
+    "tps": 17,
+    "reused": 0,
+    "prefill": 18,
+    "drafted": 5,
+    "accepted": 0,
+    "prefillMs": 453,
+    "decodeMs": 60,
+    "ms": 7286
+  }
+}

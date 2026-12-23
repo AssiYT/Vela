@@ -1,0 +1,250 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "seed": 271,
+  "suite": "fair",
+  "depths": [
+    5
+  ],
+  "runs": [
+    {
+      "depth": 5,
+      "warm": {
+        "loadMs": 4990,
+        "context": 40960,
+        "depth": 5,
+        "engine": "tuned",
+        "firstMs": 147,
+        "stop": "stop",
+        "input": 18,
+        "output": 2,
+        "cached": 0,
+        "decoded": 2,
+        "decodeTime": 49.066,
+        "tps": 20,
+        "reused": 0,
+        "prefill": 18,
+        "drafted": 5,
+        "accepted": 0,
+        "prefillMs": 145,
+        "decodeMs": 49,
+        "ms": 5187
+      },
+      "rows": [
+        {
+          "task": "Help disclosure",
+          "passed": false,
+          "detail": "initial disclosure semantics",
+          "ms": 3558,
+          "calls": 1,
+          "input": 764,
+          "output": 392,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "engine": "tuned",
+              "firstMs": 615,
+              "stop": "stop",
+              "input": 764,
+              "output": 392,
+              "cached": 0,
+              "decoded": 392,
+              "decodeTime": 2911.926,
+              "tps": 134,
+              "reused": 0,
+              "prefill": 764,
+              "drafted": 485,
+              "accepted": 294,
+              "prefillMs": 588,
+              "decodeMs": 2912,
+              "ms": 3527,
+              "hash": "ff0ca24b07e43c09d195b115b592a6e17520012a8faa3221f43774550023870f"
+            }
+          ]
+        },
+        {
+          "task": "Ticket picker",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 3018,
+          "calls": 1,
+          "input": 917,
+          "output": 395,
+          "tools": 6,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "engine": "tuned",
+              "firstMs": 628,
+              "stop": "stop",
+              "input": 917,
+              "output": 395,
+              "cached": 0,
+              "decoded": 395,
+              "decodeTime": 2364.677,
+              "tps": 167,
+              "reused": 0,
+              "prefill": 917,
+              "drafted": 395,
+              "accepted": 315,
+              "prefillMs": 624,
+              "decodeMs": 2365,
+              "ms": 2992,
+              "hash": "399740471bd572c8d4f1c7f24fb9d75d444854bddcfedb7d883e7b6deae93a56"
+            }
+          ]
+        },
+        {
+          "task": "Profile bio",
+          "passed": false,
+          "detail": "blank initial value",
+          "ms": 4339,
+          "calls": 1,
+          "input": 842,
+          "output": 544,
+          "tools": 6,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "engine": "tuned",
+              "firstMs": 613,
+              "stop": "stop",
+              "input": 842,
+              "output": 544,
+              "cached": 0,
+              "decoded": 544,
+              "decodeTime": 3713.629,
+              "tps": 146,
+              "reused": 0,
+              "prefill": 842,
+              "drafted": 625,
+              "accepted": 418,
+              "prefillMs": 610,
+              "decodeMs": 3714,
+              "ms": 4327,
+              "hash": "c2c208b0822bae3e43628fa8a9613e69f8960a9a6f8f8d0e511daef0b1951767"
+            }
+          ]
+        },
+        {
+          "task": "Quiet mode",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 3724,
+          "calls": 1,
+          "input": 843,
+          "output": 441,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "engine": "tuned",
+              "firstMs": 612,
+              "stop": "stop",
+              "input": 843,
+              "output": 441,
+              "cached": 0,
+              "decoded": 441,
+              "decodeTime": 3104.383,
+              "tps": 142,
+              "reused": 0,
+              "prefill": 843,
+              "drafted": 520,
+              "accepted": 336,
+              "prefillMs": 609,
+              "decodeMs": 3104,
+              "ms": 3716,
+              "hash": "65ab1d6277307b05464f426a0d6c31ff436fcd5122398f4b918f04974ca02452"
+            }
+          ]
+        },
+        {
+          "task": "Inline rename",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 4163,
+          "calls": 1,
+          "input": 853,
+          "output": 565,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "engine": "tuned",
+              "firstMs": 611,
+              "stop": "stop",
+              "input": 853,
+              "output": 565,
+              "cached": 0,
+              "decoded": 565,
+              "decodeTime": 3545.004,
+              "tps": 159,
+              "reused": 0,
+              "prefill": 853,
+              "drafted": 595,
+              "accepted": 445,
+              "prefillMs": 608,
+              "decodeMs": 3545,
+              "ms": 4156,
+              "hash": "6b5fd0fd6761ee547362919d9dd9773a0c20d1795e789de602a0138b233d1155"
+            }
+          ]
+        },
+        {
+          "task": "Location suggestions",
+          "passed": true,
+          "detail": "8 hidden checks passed",
+          "ms": 2716,
+          "calls": 1,
+          "input": 836,
+          "output": 318,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "engine": "tuned",
+              "firstMs": 591,
+              "stop": "stop",
+              "input": 836,
+              "output": 318,
+              "cached": 0,
+              "decoded": 318,
+              "decodeTime": 2117.376,
+              "tps": 150,
+              "reused": 0,
+              "prefill": 836,
+              "drafted": 355,
+              "accepted": 246,
+              "prefillMs": 588,
+              "decodeMs": 2117,
+              "ms": 2709,
+              "hash": "8389531ec8c0f0ce3758238e923654404b4cafaf2de1abdd0a01ac44213b021e"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "env": {
+    "VELA_CONTRACT": "1"
+  },
+  "contextSize": 40960
+}

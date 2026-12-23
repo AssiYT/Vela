@@ -1,0 +1,447 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "profiles": [
+    {
+      "seed": 271,
+      "contextSize": 40960,
+      "contract": "1",
+      "engine": "flyx",
+      "depth": 0,
+      "kv": "fp8",
+      "env": {},
+      "firstPromptHashes": 25,
+      "loadMs": {
+        "min": 9705,
+        "median": 9717,
+        "max": 9835
+      },
+      "overall": {
+        "passed": 19,
+        "tasks": 25,
+        "totalMs": 248724,
+        "msPerPass": 13090.737,
+        "client": {
+          "afterFirstMs": 237817,
+          "afterFirstTokensPerSecond": 56.245,
+          "generatedTokensPerTaskSecond": 53.887
+        },
+        "drafts": {
+          "accepted": 0,
+          "proposed": 0
+        },
+        "firstCallReused": {
+          "tasks": 4,
+          "tokens": 1792
+        },
+        "taskMs": {
+          "min": 5261,
+          "median": 8782,
+          "max": 29371
+        },
+        "firstTextMs": {
+          "min": 155,
+          "median": 398,
+          "max": 589
+        },
+        "callTokensPerSecond": {
+          "min": 55.569,
+          "median": 56.246,
+          "max": 57.918
+        },
+        "decode": {
+          "calls": 27,
+          "tokens": 13376,
+          "ms": 237569.208,
+          "tokensPerSecond": 56.304
+        },
+        "passingTasksDecode": {
+          "calls": 20,
+          "tokens": 9357,
+          "ms": 166136.065,
+          "tokensPerSecond": 56.321
+        }
+      },
+      "suites": {
+        "small": {
+          "loadMs": 9717,
+          "passed": 12,
+          "tasks": 13,
+          "totalMs": 120375,
+          "msPerPass": 10031.25,
+          "client": {
+            "afterFirstMs": 114885,
+            "afterFirstTokensPerSecond": 56.308,
+            "generatedTokensPerTaskSecond": 53.857
+          },
+          "drafts": {
+            "accepted": 0,
+            "proposed": 0
+          },
+          "firstCallReused": {
+            "tasks": 0,
+            "tokens": 0
+          },
+          "taskMs": {
+            "min": 5860,
+            "median": 7703,
+            "max": 21524
+          },
+          "firstTextMs": {
+            "min": 155,
+            "median": 392,
+            "max": 424
+          },
+          "callTokensPerSecond": {
+            "min": 55.569,
+            "median": 56.254,
+            "max": 57.918
+          },
+          "decode": {
+            "calls": 14,
+            "tokens": 6469,
+            "ms": 114791.793,
+            "tokensPerSecond": 56.354
+          },
+          "passingTasksDecode": {
+            "calls": 13,
+            "tokens": 6144,
+            "ms": 109029.737,
+            "tokensPerSecond": 56.352
+          }
+        },
+        "fair": {
+          "loadMs": 9705,
+          "passed": 4,
+          "tasks": 6,
+          "totalMs": 47390,
+          "msPerPass": 11847.5,
+          "client": {
+            "afterFirstMs": 44954,
+            "afterFirstTokensPerSecond": 56.124,
+            "generatedTokensPerTaskSecond": 53.366
+          },
+          "drafts": {
+            "accepted": 0,
+            "proposed": 0
+          },
+          "firstCallReused": {
+            "tasks": 4,
+            "tokens": 1792
+          },
+          "taskMs": {
+            "min": 5704,
+            "median": 7806.5,
+            "max": 10490
+          },
+          "firstTextMs": {
+            "min": 299,
+            "median": 332.5,
+            "max": 589
+          },
+          "callTokensPerSecond": {
+            "min": 55.953,
+            "median": 56.13,
+            "max": 56.524
+          },
+          "decode": {
+            "calls": 6,
+            "tokens": 2523,
+            "ms": 44866.217,
+            "tokensPerSecond": 56.234
+          },
+          "passingTasksDecode": {
+            "calls": 4,
+            "tokens": 1595,
+            "ms": 28411.804,
+            "tokensPerSecond": 56.139
+          }
+        },
+        "create": {
+          "loadMs": 9835,
+          "passed": 3,
+          "tasks": 6,
+          "totalMs": 80959,
+          "msPerPass": 26986.333,
+          "client": {
+            "afterFirstMs": 77978,
+            "afterFirstTokensPerSecond": 56.221,
+            "generatedTokensPerTaskSecond": 54.237
+          },
+          "drafts": {
+            "accepted": 0,
+            "proposed": 0
+          },
+          "firstCallReused": {
+            "tasks": 0,
+            "tokens": 0
+          },
+          "taskMs": {
+            "min": 5261,
+            "median": 10761.5,
+            "max": 29371
+          },
+          "firstTextMs": {
+            "min": 157,
+            "median": 438,
+            "max": 460
+          },
+          "callTokensPerSecond": {
+            "min": 55.971,
+            "median": 56.34,
+            "max": 56.603
+          },
+          "decode": {
+            "calls": 7,
+            "tokens": 4384,
+            "ms": 77911.198,
+            "tokensPerSecond": 56.269
+          },
+          "passingTasksDecode": {
+            "calls": 3,
+            "tokens": 1618,
+            "ms": 28694.525,
+            "tokensPerSecond": 56.387
+          }
+        }
+      },
+      "files": [
+        "docs/v3-plain-small.json",
+        "docs/v3-plain-fair.json",
+        "docs/v3-plain-create.json"
+      ]
+    },
+    {
+      "seed": 271,
+      "contextSize": 40960,
+      "contract": "1",
+      "engine": "flyx",
+      "depth": "adaptive",
+      "kv": "fp8",
+      "env": {},
+      "firstPromptHashes": 25,
+      "loadMs": {
+        "min": 10173,
+        "median": 10192,
+        "max": 14665
+      },
+      "overall": {
+        "passed": 19,
+        "tasks": 25,
+        "totalMs": 84079,
+        "msPerPass": 4425.211,
+        "client": {
+          "afterFirstMs": 63863,
+          "afterFirstTokensPerSecond": 209.448,
+          "generatedTokensPerTaskSecond": 159.41
+        },
+        "drafts": {
+          "accepted": 10891,
+          "proposed": 18061
+        },
+        "firstCallReused": {
+          "tasks": 4,
+          "tokens": 1792
+        },
+        "taskMs": {
+          "min": 2035,
+          "median": 3075,
+          "max": 8620
+        },
+        "firstTextMs": {
+          "min": 525,
+          "median": 733,
+          "max": 921
+        },
+        "callTokensPerSecond": {
+          "min": 164.781,
+          "median": 209.021,
+          "max": 330.888
+        },
+        "decode": {
+          "calls": 27,
+          "tokens": 13376,
+          "ms": 63557.272,
+          "tokensPerSecond": 210.456
+        },
+        "passingTasksDecode": {
+          "calls": 20,
+          "tokens": 9357,
+          "ms": 44183.511,
+          "tokensPerSecond": 211.776
+        }
+      },
+      "suites": {
+        "small": {
+          "loadMs": 10192,
+          "passed": 12,
+          "tasks": 13,
+          "totalMs": 40613,
+          "msPerPass": 3384.417,
+          "client": {
+            "afterFirstMs": 30509,
+            "afterFirstTokensPerSecond": 212.036,
+            "generatedTokensPerTaskSecond": 159.629
+          },
+          "drafts": {
+            "accepted": 5276,
+            "proposed": 8591
+          },
+          "firstCallReused": {
+            "tasks": 0,
+            "tokens": 0
+          },
+          "taskMs": {
+            "min": 2097,
+            "median": 2920,
+            "max": 5718
+          },
+          "firstTextMs": {
+            "min": 527,
+            "median": 727,
+            "max": 763
+          },
+          "callTokensPerSecond": {
+            "min": 164.781,
+            "median": 210.425,
+            "max": 330.888
+          },
+          "decode": {
+            "calls": 14,
+            "tokens": 6469,
+            "ms": 30383.823,
+            "tokensPerSecond": 212.909
+          },
+          "passingTasksDecode": {
+            "calls": 13,
+            "tokens": 6144,
+            "ms": 28792.21,
+            "tokensPerSecond": 213.391
+          }
+        },
+        "fair": {
+          "loadMs": 10173,
+          "passed": 4,
+          "tasks": 6,
+          "totalMs": 17071,
+          "msPerPass": 4267.75,
+          "client": {
+            "afterFirstMs": 12256,
+            "afterFirstTokensPerSecond": 205.858,
+            "generatedTokensPerTaskSecond": 148.146
+          },
+          "drafts": {
+            "accepted": 2049,
+            "proposed": 3430
+          },
+          "firstCallReused": {
+            "tasks": 4,
+            "tokens": 1792
+          },
+          "taskMs": {
+            "min": 2267,
+            "median": 2767,
+            "max": 3561
+          },
+          "firstTextMs": {
+            "min": 693,
+            "median": 747,
+            "max": 921
+          },
+          "callTokensPerSecond": {
+            "min": 190.284,
+            "median": 209.454,
+            "max": 229.566
+          },
+          "decode": {
+            "calls": 6,
+            "tokens": 2523,
+            "ms": 12156.282,
+            "tokensPerSecond": 207.547
+          },
+          "passingTasksDecode": {
+            "calls": 4,
+            "tokens": 1595,
+            "ms": 7572.236,
+            "tokensPerSecond": 210.638
+          }
+        },
+        "create": {
+          "loadMs": 14665,
+          "passed": 3,
+          "tasks": 6,
+          "totalMs": 26395,
+          "msPerPass": 8798.333,
+          "client": {
+            "afterFirstMs": 21098,
+            "afterFirstTokensPerSecond": 207.792,
+            "generatedTokensPerTaskSecond": 166.357
+          },
+          "drafts": {
+            "accepted": 3566,
+            "proposed": 6040
+          },
+          "firstCallReused": {
+            "tasks": 0,
+            "tokens": 0
+          },
+          "taskMs": {
+            "min": 2035,
+            "median": 3797,
+            "max": 8620
+          },
+          "firstTextMs": {
+            "min": 525,
+            "median": 770,
+            "max": 798
+          },
+          "callTokensPerSecond": {
+            "min": 181.192,
+            "median": 209.021,
+            "max": 222.409
+          },
+          "decode": {
+            "calls": 7,
+            "tokens": 4384,
+            "ms": 21017.167,
+            "tokensPerSecond": 208.591
+          },
+          "passingTasksDecode": {
+            "calls": 3,
+            "tokens": 1618,
+            "ms": 7819.064,
+            "tokensPerSecond": 206.93
+          }
+        }
+      },
+      "vsFirst": {
+        "gained": [],
+        "lost": [],
+        "sameHashDifferentOutcome": [],
+        "identicalResponseSequences": 25,
+        "differentResponses": [],
+        "commonPasses": 19,
+        "commonPassDecode": {
+          "baseline": {
+            "calls": 20,
+            "tokens": 9357,
+            "ms": 166136.065,
+            "tokensPerSecond": 56.321
+          },
+          "candidate": {
+            "calls": 20,
+            "tokens": 9357,
+            "ms": 44183.511,
+            "tokensPerSecond": 211.776
+          }
+        }
+      },
+      "files": [
+        "docs/v3-flyx-small.json",
+        "docs/v3-flyx-fair.json",
+        "docs/v3-flyx-create.json"
+      ]
+    }
+  ],
+  "promptEvidence": "Matched task IDs, first input lengths and recorded prompt hashes.",
+  "metric": "Tokens after the first token of each call divided by total decode seconds. Warm-ups excluded. Passing task rates include retries."
+}

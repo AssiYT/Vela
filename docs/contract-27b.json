@@ -1,0 +1,268 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "seed": 271,
+  "suite": "create",
+  "depths": [
+    5
+  ],
+  "runs": [
+    {
+      "depth": 5,
+      "warm": {
+        "loadMs": 5521,
+        "context": 40960,
+        "depth": 5,
+        "firstMs": 159,
+        "stop": "stop",
+        "input": 18,
+        "output": 2,
+        "cached": 0,
+        "decoded": 2,
+        "decodeTime": 49.713,
+        "tps": 20,
+        "reused": 0,
+        "prefill": 18,
+        "drafted": 5,
+        "accepted": 0,
+        "prefillMs": 156,
+        "decodeMs": 50,
+        "ms": 5730
+      },
+      "rows": [
+        {
+          "task": "Warehouse pick lists",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 5246,
+          "calls": 1,
+          "input": 789,
+          "output": 664,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "firstMs": 711,
+              "stop": "stop",
+              "input": 789,
+              "output": 664,
+              "cached": 0,
+              "decoded": 664,
+              "decodeTime": 4490.818,
+              "tps": 148,
+              "reused": 0,
+              "prefill": 789,
+              "drafted": 750,
+              "accepted": 513,
+              "prefillMs": 679,
+              "decodeMs": 4491,
+              "ms": 5203,
+              "hash": "b009e89979347794c7a7a0b84337415fa3f7ede0d61928d2457b82fe78d375e4"
+            }
+          ]
+        },
+        {
+          "task": "Notebook outline",
+          "passed": false,
+          "detail": "append subtree at destination",
+          "ms": 3535,
+          "calls": 1,
+          "input": 797,
+          "output": 453,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "firstMs": 636,
+              "stop": "stop",
+              "input": 797,
+              "output": 453,
+              "cached": 0,
+              "decoded": 453,
+              "decodeTime": 2888.718,
+              "tps": 156,
+              "reused": 0,
+              "prefill": 797,
+              "drafted": 480,
+              "accepted": 356,
+              "prefillMs": 632,
+              "decodeMs": 2889,
+              "ms": 3525,
+              "hash": "af5b1b03dbf1021be3f0ea047e6b77a4ca94ac7992ef9110401dbbe515a74d47"
+            }
+          ]
+        },
+        {
+          "task": "Store credit",
+          "passed": true,
+          "detail": "8 hidden checks passed",
+          "ms": 9040,
+          "calls": 1,
+          "input": 773,
+          "output": 1309,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "firstMs": 588,
+              "stop": "stop",
+              "input": 773,
+              "output": 1309,
+              "cached": 0,
+              "decoded": 1309,
+              "decodeTime": 8439.538,
+              "tps": 155,
+              "reused": 0,
+              "prefill": 773,
+              "drafted": 1405,
+              "accepted": 1027,
+              "prefillMs": 585,
+              "decodeMs": 8440,
+              "ms": 9028,
+              "hash": "8d6828ba55894714d5de898082dcdcdd8b7b0a711b014ddbc0973782ab78f25f"
+            }
+          ]
+        },
+        {
+          "task": "Campaign templates",
+          "passed": true,
+          "detail": "9 hidden checks passed",
+          "ms": 10076,
+          "calls": 2,
+          "input": 1562,
+          "output": 1599,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "firstMs": 578,
+              "stop": "stop",
+              "input": 757,
+              "output": 1093,
+              "cached": 0,
+              "decoded": 1093,
+              "decodeTime": 6195.013,
+              "tps": 176,
+              "reused": 0,
+              "prefill": 757,
+              "drafted": 1030,
+              "accepted": 886,
+              "prefillMs": 575,
+              "decodeMs": 6195,
+              "ms": 6773,
+              "hash": "3e04ed69422992933b9dc43f3cf5cd0e5c6fc85bc04659b493c4352fafa0d84d"
+            },
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "firstMs": 224,
+              "stop": "stop",
+              "input": 805,
+              "output": 506,
+              "cached": 753,
+              "decoded": 506,
+              "decodeTime": 3066.107,
+              "tps": 165,
+              "reused": 753,
+              "prefill": 52,
+              "drafted": 510,
+              "accepted": 404,
+              "prefillMs": 219,
+              "decodeMs": 3066,
+              "ms": 3291,
+              "hash": "6d8eaf37bf46319715255b51e593787172018e087ff1eacb697bc7952cc35cf1"
+            }
+          ]
+        },
+        {
+          "task": "Release scheduler",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 4906,
+          "calls": 1,
+          "input": 773,
+          "output": 638,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "firstMs": 592,
+              "stop": "stop",
+              "input": 773,
+              "output": 638,
+              "cached": 0,
+              "decoded": 638,
+              "decodeTime": 4303.069,
+              "tps": 148,
+              "reused": 0,
+              "prefill": 773,
+              "drafted": 720,
+              "accepted": 494,
+              "prefillMs": 588,
+              "decodeMs": 4303,
+              "ms": 4895,
+              "hash": "e2f8b86477ca0d312409c534aa0bc1e318cc82b93bb82a794c50ec22a31cd739"
+            }
+          ]
+        },
+        {
+          "task": "Editor batch changes",
+          "passed": false,
+          "detail": "UTF-16 and adjacent insertion",
+          "ms": 3261,
+          "calls": 1,
+          "input": 785,
+          "output": 429,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "context": 40960,
+              "depth": 5,
+              "firstMs": 585,
+              "stop": "stop",
+              "input": 785,
+              "output": 429,
+              "cached": 0,
+              "decoded": 429,
+              "decodeTime": 2667.18,
+              "tps": 160,
+              "reused": 0,
+              "prefill": 785,
+              "drafted": 445,
+              "accepted": 340,
+              "prefillMs": 582,
+              "decodeMs": 2667,
+              "ms": 3253,
+              "hash": "90d5fefc15b2e72596d32a3573cb9b520cb10e553a723869b13640f4ae4497ed"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "env": {
+    "VELA_SKIP_UNUSED_SAMPLER": "1",
+    "VELA_COMPACT_TOPK": "1",
+    "VELA_MOE_WARP": "1",
+    "VELA_MTP_VOCAB": "98304",
+    "VELA_CONTRACT": "1"
+  },
+  "contextSize": 40960
+}

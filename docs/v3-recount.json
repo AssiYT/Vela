@@ -1,0 +1,245 @@
+[
+  {
+    "suite": "small",
+    "task": "Focus timer",
+    "call": 1,
+    "recorded": 361,
+    "recounted": 360,
+    "hash": "d02270390f307e9a23edb4050e2e85a99286b9358c667a61f95888bb502f2db3",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "small",
+    "task": "Shop checkout",
+    "call": 1,
+    "recorded": 560,
+    "recounted": 559,
+    "hash": "4bf90839704ce59e86a7b7fd563581cc39a87440edabbee7b9107896a37679c4",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "small",
+    "task": "Saved links",
+    "call": 1,
+    "recorded": 410,
+    "recounted": 409,
+    "hash": "0dfe7a35fbd13ad0bc8d643395002da0d752a4cef16fde26e1ae595412dce6a0",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "small",
+    "task": "Contact export",
+    "call": 1,
+    "recorded": 328,
+    "recounted": 327,
+    "hash": "a0a7bb860bced1352cb140ce283d0cf8a7ec83cfbdeb945157e8a4121710bacb",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "small",
+    "task": "Theme migration",
+    "call": 1,
+    "recorded": 571,
+    "recounted": 570,
+    "hash": "6fe512fc74e3af9dffa751a6bcebba9d6a101195bb95e630852cd3325b60e378",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "small",
+    "task": "Studio bookings",
+    "call": 1,
+    "recorded": 326,
+    "recounted": 325,
+    "hash": "133fecd23fa20d7e879cfc56674cb070a1a2f4fba9c269f80d5754e49fa9a2c4",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "small",
+    "task": "Local audience report",
+    "call": 1,
+    "recorded": 317,
+    "recounted": 316,
+    "hash": "16388a42770fdb747e803fb07829423ca88f2f167207addcf0a29772ce0c95e1",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "small",
+    "task": "Article highlights",
+    "call": 1,
+    "recorded": 567,
+    "recounted": 566,
+    "hash": "badf587fc193daaf4d07f71b0462c1f7e38661f13585041a11cf4c31f6b33468",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "small",
+    "task": "Autosave races",
+    "call": 1,
+    "recorded": 304,
+    "recounted": 303,
+    "hash": "dc6d42c024b640423afdbcf202fda323c6983d37920dbfd212b2316384d655a1",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "small",
+    "task": "Playback queue",
+    "call": 1,
+    "recorded": 411,
+    "recounted": 410,
+    "hash": "a91977b3307eeb4a9b394b5d401a89548cbc06d080c359c565be5a415a4982f5",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "small",
+    "task": "Photo imports",
+    "call": 1,
+    "recorded": 793,
+    "recounted": 792,
+    "hash": "7736f2db4aa55df656ac04965224a6e479323527b467a1935a4b63bc04d26ea2",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "small",
+    "task": "Photo imports",
+    "call": 2,
+    "recorded": 383,
+    "recounted": 382,
+    "hash": "05613c5db211c433f4389f6f20166f46cbfa177a66765b0ff5ca3dba9bcf1eeb",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "small",
+    "task": "Parcel quotes",
+    "call": 1,
+    "recorded": 479,
+    "recounted": 478,
+    "hash": "64a479f88dce09070f759db34f8cab6a49598c55abac0f97c9c51b969bbea3b8",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "small",
+    "task": "Queue wait times",
+    "call": 1,
+    "recorded": 673,
+    "recounted": 672,
+    "hash": "fc7c88be8ab96c37226667039a8b0e012b3c6b3cd986d546b70a835f4345b646",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "fair",
+    "task": "Help disclosure",
+    "call": 1,
+    "recorded": 292,
+    "recounted": 291,
+    "hash": "e51c2e60d5168206241d2a1623f3d031c7257951b0598fc6b760618799f30ceb",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "fair",
+    "task": "Ticket picker",
+    "call": 1,
+    "recorded": 397,
+    "recounted": 396,
+    "hash": "aaaa837a387685f2f17c24d864867c3265566ba0c845b3a2da42081c7c6e63fd",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "fair",
+    "task": "Profile bio",
+    "call": 1,
+    "recorded": 533,
+    "recounted": 532,
+    "hash": "a7593c03bda14fb9a8c1497b91d15fff638a9c6d126b135db84970256774203f",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "fair",
+    "task": "Quiet mode",
+    "call": 1,
+    "recorded": 427,
+    "recounted": 426,
+    "hash": "f8484d2d6ec8129831204f4c9e6ed27f14628efae38b81cc564a5b4389d10a33",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "fair",
+    "task": "Inline rename",
+    "call": 1,
+    "recorded": 574,
+    "recounted": 573,
+    "hash": "657a43eefa71fb9c96ad954d44404030b5883056617b8396cd06126acc252baf",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "fair",
+    "task": "Location suggestions",
+    "call": 1,
+    "recorded": 306,
+    "recounted": 305,
+    "hash": "ef59637107d77cad27b935114075f243796caeefbd468b305e4c224c302c48a9",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "create",
+    "task": "Warehouse pick lists",
+    "call": 1,
+    "recorded": 554,
+    "recounted": 553,
+    "hash": "586f0db69613faebf3fea9cdbbba0ac5a2bd4a7b94e9a63b523596520ea50991",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "create",
+    "task": "Notebook outline",
+    "call": 1,
+    "recorded": 600,
+    "recounted": 599,
+    "hash": "bda4c8aef5c408b76b71a0a65661120fa8e58a4eb728bfbf9f4e58ac260b64d5",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "create",
+    "task": "Store credit",
+    "call": 1,
+    "recorded": 469,
+    "recounted": 468,
+    "hash": "97ca7828eb75db1c3aafcf96b5a949c2dfad5824f736972638d5ddfa2ded8c3b",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "create",
+    "task": "Campaign templates",
+    "call": 1,
+    "recorded": 879,
+    "recounted": 878,
+    "hash": "7da66bc22a244a89d92ded0087aeb4d8c5760d2edad38fde339819f2aed387ee",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "create",
+    "task": "Release scheduler",
+    "call": 1,
+    "recorded": 273,
+    "recounted": 272,
+    "hash": "981d18abfb3fb810549e11349aefbe91a0966868868b4a864413833f58238c17",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "create",
+    "task": "Editor batch changes",
+    "call": 1,
+    "recorded": 1122,
+    "recounted": 1121,
+    "hash": "a6ab77ae9c78d2b472cdb746d07eb0adbf88bae70d47d7e3c647aa69494d1d24",
+    "sameAsDesktop": true
+  },
+  {
+    "suite": "create",
+    "task": "Editor batch changes",
+    "call": 2,
+    "recorded": 494,
+    "recounted": 493,
+    "hash": "2c51bb4f0af5b2e6c538b64f5f2d8216e215d431e55435d2c0a50359ffa16b3e",
+    "sameAsDesktop": true
+  }
+]

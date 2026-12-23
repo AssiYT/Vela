@@ -1,0 +1,19 @@
+diff --git a/core/exec/generation.cpp b/core/exec/generation.cpp
+index d086d93b027769864c26ea326020574a9962b9de..f4d7cc24cf864bf5d57b4622e638dfca5f5df18c 100644
+--- a/core/exec/generation.cpp
++++ b/core/exec/generation.cpp
+@@ -326,7 +326,13 @@ bool Generation::admit(bool wait) {
+     const auto matches = s_->divergence_signatures().find_last_matches(prompt, reused, n_);
+     // Predict the next edit from a file already included in this request.
+     // Preserve all learned cuts. A later hit still requires an exact prefix.
+-    if (spare && matches.empty()) {
++    // A sorted match entirely inside the reused alignment block cannot
++    // schedule a cut. Only extend prediction on a substantial exact repeat.
++    const bool already_reused = spare && !matches.empty() && reused > 0 && reused < 1536 &&
++                                matches.back() / align * align <= reused && s_->history_media().empty() &&
++                                s_->history().size() >= 1536 &&
++                                std::equal(prompt.begin(), prompt.begin() + 1536, s_->history().begin());
++    if (spare && (matches.empty() || already_reused)) {
+       const auto& tok = e_->tokenizer();
+       const int sys = req_.system_end > 0 && req_.system_end <= n_ ? req_.system_end : 0;
+       const int at = vela::file_anchor(sys, n_, [&](int i) { return tok.token_bytes(prompt[size_t(i)]); });

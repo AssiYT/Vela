@@ -1,0 +1,14 @@
+.takes form.row{margin-top:14px}
+.takes form input{min-width:0}
+.takes .take-count,.takes .take-info span{font-size:12px;color:var(--muted)}
+.takes .take-count{display:flex;justify-content:space-between;margin:9px 1px 2px}
+.takes p[role=alert]{color:var(--red)}
+.takes ul{padding:0;list-style:none;margin:17px 0 -9px}
+.takes li{border-top:1px solid var(--line);padding:13px 0}
+.takes li .row{margin:0;gap:4px;flex-wrap:wrap}
+.takes .take-info{flex:1 1 112px;min-width:0;overflow-wrap:anywhere;display:grid;gap:4px;font-size:13px}
+.takes li .row button{padding:7px 9px;font-size:12.5px}
+.takes li .row .take-remove{background:transparent;color:var(--muted)}
+.takes li .row .take-remove:hover:not(:disabled),.takes li .row .take-danger{color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}
+.takes .take-confirm p{color:var(--ink);margin:10px 0}
+@media(max-width:360px){.takes .take-info{flex-basis:100%}.takes li .row{justify-content:flex-end}}

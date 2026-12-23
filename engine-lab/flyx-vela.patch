@@ -1,0 +1,561 @@
+diff --git a/apps/flyx-server/main.cpp b/apps/flyx-server/main.cpp
+index 39ee79c8d1f20652dfcf095487bac8859af4250c..4b89aa92af03ac145bbbb1a00dde4efd9e551885 100644
+--- a/apps/flyx-server/main.cpp
++++ b/apps/flyx-server/main.cpp
+@@ -658,6 +658,13 @@ int run(int argc, char** argv) {
+   // under a CPU quota the backend's CPU pools give one up while the body is parsed without losing a core while asleep.
+   http.set_pre_routing_handler([&srv](const httplib::Request& req, httplib::Response& res) {
+     release_request_core();
++    // Vela desktop build: expose only the three local inference endpoints.
++    const bool allowed = (req.method == "GET" && (req.path == "/health" || req.path == "/v1/telemetry")) ||
++                         (req.method == "POST" && req.path == "/v1/chat/completions");
++    if (!allowed) {
++      res.status = 404;
++      return httplib::Server::HandlerResponse::Handled;
++    }
+     if (!admit_browser_request(srv, req, res)) return httplib::Server::HandlerResponse::Handled;
+     if (req.get_header_value_u64("Content-Length") >= kLeasedBody) acquire_request_core();
+     return httplib::Server::HandlerResponse::Unhandled;
+@@ -665,13 +672,7 @@ int run(int argc, char** argv) {
+   http.set_post_routing_handler([](const httplib::Request&, httplib::Response&) { release_request_core(); });
+   add_base_routes(http, models, args.dashboard_dir);
+   add_openai_chat_routes(http, &srv);
+-  add_anthropic_messages_routes(http, &srv);
+-  add_openai_responses_routes(http, &srv);
+   add_telemetry_routes(http, &srv);
+-  add_manage_routes(http, &srv);
+-  add_network_routes(http, &srv, args.host.has_value());
+-  add_request_log_routes(http, &srv);
+-  add_system_log_routes(http, &srv);
+ 
+   std::signal(SIGINT, on_signal);
+   std::signal(SIGTERM, on_signal);
+diff --git a/backends/cuda/kernels/draft_head.cu b/backends/cuda/kernels/draft_head.cu
+index c4dca1ea24015b3068416b7f8ccdb1b5a762248a..4e8aa7a7aed67f5ef9f648e2fd620b4e0f9f1f73 100644
+--- a/backends/cuda/kernels/draft_head.cu
++++ b/backends/cuda/kernels/draft_head.cu
+@@ -18,6 +18,7 @@
+ #include "backends/cuda/kernels/common/device.cuh"
+ #include "backends/cuda/kernels/common/launch.h"
+ #include "backends/cuda/kernels/kernels.cuh"
++#include "backends/cuda/kernels/mtp_shortlist.h"
+ #include "ops/sampling/sampling.h"
+ 
+ namespace flyx::cuda {
+@@ -263,7 +264,7 @@ constexpr int kSign1Rows = 256;
+ constexpr int kSignTiles1 = 2;
+ constexpr int kSignTilesR = 4;
+ 
+-template <int R, int T, int TILE_G2, bool ACCUM_BIAS = false>
++template <int R, int T, int TILE_G2, bool ACCUM_BIAS = false, int PREFIX = 0>
+ __global__ void __launch_bounds__(kSign1Rows)
+ k_sign_rough_lut(const float* x, int ldx, const uint32_t* __restrict__ bits, const bf16* __restrict__ scales,
+                  const float* __restrict__ bias, int N, int K, float* y, int ldy) {
+@@ -272,6 +273,20 @@ k_sign_rough_lut(const float* x, int ldx, const uint32_t* __restrict__ bits, con
+ 
+   const int tid = threadIdx.x;
+   const int n0 = blockIdx.x * T * kSign1Rows + tid;
++  if constexpr (PREFIX > 0) {
++    // Only the MTP proposal's approximate screen. Keep original IDs through
++    // exact rescoring and sampling. Skip whole tiles so all lanes agree.
++    constexpr int tile = T * kSign1Rows;
++    static_assert(R == 1 && !ACCUM_BIAS && tile == 512 && PREFIX % tile == 0);
++    const int first = blockIdx.x * tile;
++    if (first >= PREFIX && first + tile <= N - 512) {
++      pdl_wait();
++      pdl_trigger();
++#pragma unroll
++      for (int t = 0; t < T; ++t) y[n0 + t * kSign1Rows] = -INFINITY;
++      return;
++    }
++  }
+   const uint4* wb[T];
+   const uint32_t* sc2[T];
+   bool valid[T];
+@@ -1041,11 +1056,18 @@ void draft_pick_rough(const float* x, int ldx, const bf16* W, int V, int K, int
+   draft_pick_topk(rough, ld, rows, k, idx, val, L.st, prob, margin, nullptr, 0, nullptr, kCandCap, &L);
+ }
+ 
+-void draft_pick_blocks(const float* x, int ldx, const SignHead& h, const BlockMat& W, int V, int K, int rows, int k,
+-                       int* idx, float* val, float* rough, const Launch& L, bool exact_1row, float* prob,
+-                       float* margin) {
++template <bool mtp_shortlist>
++static void draft_pick_blocks_impl(const float* x, int ldx, const SignHead& h, const BlockMat& W, int V, int K,
++                                   int rows, int k, int* idx, float* val, float* rough, const Launch& L,
++                                   bool exact_1row, float* prob, float* margin) {
+   const int ld = std::max(V, kDraftPickFloats), cap = draft_pick_cap(k, ld);
+-  gemm_sign_rough(x, ldx, h, V, K, rough, ld, rows, L, exact_1row);
++  if (mtp_shortlist && rows == 1 && V == 248320 && K == 5120) {
++    const int grid = ceil_div(V, kSignTiles1 * kSign1Rows);
++    launch_dependent(k_sign_rough_lut<1, kSignTiles1, 10, false, 98304>, dim3(grid), dim3(kSign1Rows), L, x, ldx,
++                     h.bits, h.scales, static_cast<const float*>(nullptr), V, K, rough, ld);
++  } else {
++    gemm_sign_rough(x, ldx, h, V, K, rough, ld, rows, L, exact_1row);
++  }
+   draft_select_cands(rough, ld, V, rows, L, std::max(k, kDraftCands), cap);
+   // Every row's candidates from the packed rows at once (a row's candidates decoded to float32 first, a row at a
+   // time, were 7 launch pairs and 141 us a DFlash2 round on the 27B; the same values, in the same order).
+@@ -1054,6 +1076,17 @@ void draft_pick_blocks(const float* x, int ldx, const SignHead& h, const BlockMa
+   draft_pick_topk(rough, ld, rows, k, idx, val, L.st, prob, margin, nullptr, 0, nullptr, cap, &L);
+ }
+ 
++void draft_pick_blocks(const float* x, int ldx, const SignHead& h, const BlockMat& W, int V, int K, int rows, int k,
++                       int* idx, float* val, float* rough, const Launch& L, bool exact_1row, float* prob,
++                       float* margin) {
++  draft_pick_blocks_impl<false>(x, ldx, h, W, V, K, rows, k, idx, val, rough, L, exact_1row, prob, margin);
++}
++
++void draft_pick_mtp_shortlist(const float* x, const SignHead& h, const BlockMat& W, int V, int K, int k,
++                              int* idx, float* val, float* rough, const Launch& L, float* prob, float* margin) {
++  draft_pick_blocks_impl<true>(x, K, h, W, V, K, 1, k, idx, val, rough, L, false, prob, margin);
++}
++
+ namespace {
+ 
+ __global__ void k_cluster_candidates(const int* clusters, int top_k, const int* order, int per, int* cand) {
+diff --git a/backends/cuda/kernels/kernels.cuh b/backends/cuda/kernels/kernels.cuh
+index bd57569e54ee01ec22fd79e01efc101d2137a2e1..031e6e1ed35890217911675a4117327eb7003c30 100644
+--- a/backends/cuda/kernels/kernels.cuh
++++ b/backends/cuda/kernels/kernels.cuh
+@@ -2222,6 +2222,10 @@ struct StopCondHandles {
+   unsigned long long h[FLYX_MAX_STOP_BUCKETS];
+   unsigned long long tail[FLYX_MAX_STOP_BUCKETS];
+ };
++#if CUDART_VERSION >= 12040
++void stop_route_queued(const DevParams* P, cudaGraphConditionalHandle draft, cudaGraphConditionalHandle idle,
++                       cudaStream_t st);
++#endif
+ void stop_decide_step(const float* prob, const float* margin, const flyx_stop_policy* pol, DevStopState* state,
+                       int bucket, int cur_w, unsigned long long h_next_draft, StopCondHandles h_ver,
+                       bool earlier_prefix, cudaStream_t st);
+diff --git a/backends/cuda/kernels/mtp_shortlist.h b/backends/cuda/kernels/mtp_shortlist.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..3cdd65e5fb919513fc84df367d2a4ac6c3d8fb2b
+--- /dev/null
++++ b/backends/cuda/kernels/mtp_shortlist.h
+@@ -0,0 +1,17 @@
++// Copyright 2026 The flyx Authors. SPDX-License-Identifier: Apache-2.0
++// Single-sequence MTP proposal screening. Uses the caller's full-vocabulary scratch.
++#pragma once
++
++#include "backends/cuda/kernels/kernels.cuh"
++
++namespace flyx::cuda {
++
++void draft_pick_mtp_shortlist(const float* x, const SignHead& h, const BlockMat& W, int V, int K, int k,
++                              int* idx, float* val, float* rough, const Launch& L, float* prob, float* margin);
++
++// Exact MTP chain only. A stop proposal bounds the useful draft prefix.
++void stop_decide_mtp(const float* prob, const float* margin, const flyx_stop_policy* pol, DevStopState* state,
++                     int bucket, int cur_w, unsigned long long h_next_draft, StopCondHandles h_ver,
++                     const DevGen* gen, const int* drafts, cudaStream_t st);
++
++}  // namespace flyx::cuda
+diff --git a/backends/cuda/kernels/stop_decide.cu b/backends/cuda/kernels/stop_decide.cu
+index 13d6a356a5d1205a2d3a1445b5319d86bc19ed91..7372ff14a043db194a6373f79dbd8f45e281e775 100644
+--- a/backends/cuda/kernels/stop_decide.cu
++++ b/backends/cuda/kernels/stop_decide.cu
+@@ -8,11 +8,20 @@
+ // stop has already paid.
+ #include "backends/cuda/kernels/common/device.cuh"
+ #include "backends/cuda/kernels/kernels.cuh"
++#include "backends/cuda/kernels/mtp_shortlist.h"
++#include "ops/sampling/sampling.h"
+ 
+ namespace flyx::cuda {
+ namespace {
+ 
+ #if CUDART_VERSION >= 12040
++// The previous graph has finished on this stream. Exactly one branch is
++// enabled. Both handles, like the verify handles, default to zero on launch.
++__global__ void k_stop_route_queued(const DevParams* P, cudaGraphConditionalHandle draft,
++                                    cudaGraphConditionalHandle idle) {
++  cudaGraphSetConditional(P->stopped ? idle : draft, 1u);
++}
++
+ // Verify branch b on: its conditional, and its second part's where the round's pass runs in two (StopCondHandles).
+ __device__ inline void verify_branch(const StopCondHandles& h, int b) {
+   if (b < 0 || b >= FLYX_MAX_STOP_BUCKETS || !h.h[b]) return;
+@@ -30,10 +39,11 @@ __device__ inline float d_stop_draft_prob(float prob, float margin, int pos, con
+   return 1.f / (1.f + expf(-z));
+ }
+ 
++template <bool MTP_BOUND>
+ __global__ void k_stop_decide_step(const float* __restrict__ prob, const float* __restrict__ margin,
+                                    const flyx_stop_policy* __restrict__ pol, DevStopState* __restrict__ state,
+                                    int bucket, int cur_w, unsigned long long h_next_draft, StopCondHandles h_ver,
+-                                   bool earlier_prefix) {
++                                   bool earlier_prefix, const DevGen* gen, const int* drafts) {
+   const flyx_stop_policy P = *pol;
+   int n_buckets = P.n_buckets < 1 ? 1 : (P.n_buckets > FLYX_MAX_STOP_BUCKETS ? FLYX_MAX_STOP_BUCKETS : P.n_buckets);
+   if (h_ver.h[0]) {
+@@ -87,6 +97,19 @@ __global__ void k_stop_decide_step(const float* __restrict__ prob, const float*
+     }
+   }
+   if (h_ver.h[0] && !h_next_draft) cont = 0;
++  if constexpr (MTP_BOUND) {
++    // At draft i in the stop set, accepted_drafts ends at or before i:
++    // either choice[i] differs, or the matching token ends the reply.
++    // Always verify this checkpoint. Only bypass *future* draft steps.
++    if (cont) {
++      const int from = b_cur ? P.widths[b_cur - 1] : 0;
++      for (int i = from; i < hi; ++i)
++        if (ops::stop_token(gen->stop, gen->n_stop, drafts[i])) {
++          cont = 0;
++          break;
++        }
++    }
++  }
+   state->survival = prod;
+   state->decision = cont;
+   state->verify_bucket = best;
+@@ -151,10 +174,25 @@ __global__ void k_stop_decide_block(const float* __restrict__ prob, const float*
+ 
+ }  // namespace
+ 
++#if CUDART_VERSION >= 12040
++void stop_route_queued(const DevParams* P, cudaGraphConditionalHandle draft, cudaGraphConditionalHandle idle,
++                       cudaStream_t st) {
++  k_stop_route_queued<<<1, 1, 0, st>>>(P, draft, idle);
++}
++#endif
++
+ void stop_decide_step(const float* prob, const float* margin, const flyx_stop_policy* pol, DevStopState* state,
+                       int bucket, int cur_w, unsigned long long h_next_draft, StopCondHandles h_ver,
+                       bool earlier_prefix, cudaStream_t st) {
+-  k_stop_decide_step<<<1, 1, 0, st>>>(prob, margin, pol, state, bucket, cur_w, h_next_draft, h_ver, earlier_prefix);
++  k_stop_decide_step<false><<<1, 1, 0, st>>>(prob, margin, pol, state, bucket, cur_w, h_next_draft, h_ver,
++                                                earlier_prefix, nullptr, nullptr);
++}
++
++void stop_decide_mtp(const float* prob, const float* margin, const flyx_stop_policy* pol, DevStopState* state,
++                     int bucket, int cur_w, unsigned long long h_next_draft, StopCondHandles h_ver,
++                     const DevGen* gen, const int* drafts, cudaStream_t st) {
++  k_stop_decide_step<true><<<1, 1, 0, st>>>(prob, margin, pol, state, bucket, cur_w, h_next_draft, h_ver,
++                                               false, gen, drafts);
+ }
+ 
+ void stop_decide_block(const float* prob, const float* margin, const flyx_stop_policy* pol, DevStopState* state,
+diff --git a/backends/cuda/regions/layers.cpp b/backends/cuda/regions/layers.cpp
+index d8a8c11b4f336843b765e6a9126b7d197b622d3d..a4442b4ef5bd1c0ee4e46b884c55b0680d840630 100644
+--- a/backends/cuda/regions/layers.cpp
++++ b/backends/cuda/regions/layers.cpp
+@@ -7,12 +7,14 @@
+ #include <cstdio>
+ 
+ #include "backends/cuda/kernels/attention_prefill.h"
++#include "ops/vela_profile.h"
+ #include "backends/cuda/kernels/expert_groups.h"
+ #include "backends/cuda/kernels/gdn_prefill_fast.cuh"
+ #include "backends/cuda/kernels/gemm_i8_row_tma.cuh"
+ #include "backends/cuda/kernels/hc_prefill_fast.cuh"
+ #include "backends/cuda/kernels/inkling2_paged.h"
+ #include "backends/cuda/kernels/moe_prefill_fast.cuh"
++#include "backends/cuda/kernels/mtp_shortlist.h"
+ #include "backends/cuda/runtime/offload/cold_work_executor.h"
+ #include "backends/cuda/runtime/offload/expert_store.h"
+ 
+@@ -716,6 +718,11 @@ void mtp_draft(const Pass& ps, const MtpBlock& b, int width, bool fused, int sta
+     return;
+   }
+   const auto& f = block<MlpBlock>(m, b.mlp);
++  const bool shortlist = H == 5120 && head.hidden == H && head.vocab == 248320 &&
++                         head.wb.dtype == FLYX_DT_GGML_Q5_K && head.wb.rows == head.vocab &&
++                         head.wb.data && head.wb.scales && head.coarse.bits && head.coarse.scales &&
++                         !head.lora && head.softcap == 0.f && K <= kDraftCands &&
++                         vela::profile() != vela::Profile::disabled;
+   for (int i = start; i < width; ++i) {
+     if (E.blk.data) embed_blocks(sd.mtok + i, E.blk, H, own.h, 1, st);  // own.h is free until the layer's norm
+     mtp_gather(s->P, kPosPosition, false, i == 0 ? nullptr : sd.mg, s->ring, nullptr, 0, sd.mtok + i, E.table, own.h,
+@@ -730,7 +737,12 @@ void mtp_draft(const Pass& ps, const MtpBlock& b, int width, bool fused, int sta
+     rmsnorm(own.mx, H, b.norm.w, b.norm.offset, b.norm.eps, sd.mg, H, 1, H, st);
+     // the head's best kMtpCands (at most its vocabulary), then the draft: the best, or sampling the one coupled to the
+     // target's noise
+-    draft_head_pick(head, sd.mg, 1, K, sd.mcand, sd.mval, s, L, s->draft_prob + i, s->draft_margin + i);
++    if (shortlist) {
++      draft_pick_mtp_shortlist(sd.mg, head.coarse, head.wb, head.vocab, H, K, sd.mcand, sd.mval, s->logits, L,
++                               s->draft_prob + i, s->draft_margin + i);
++    } else {
++      draft_head_pick(head, sd.mg, 1, K, sd.mcand, sd.mval, s, L, s->draft_prob + i, s->draft_margin + i);
++    }
+     mtp_choose(s->P, s->G, s->reply.count, sd.mcand, sd.mval, K, head.vocab, i, sd.mtok, st);
+     mtp_oracle(s->P, s->oracle, i, sd.mtok, st);
+   }
+diff --git a/backends/cuda/runtime/adaptive_graph.cpp b/backends/cuda/runtime/adaptive_graph.cpp
+index d06de2f30b809b712642d09e771e4dc57e315fd6..7b8042201f079969cc0f735645d7fabecadba064 100644
+--- a/backends/cuda/runtime/adaptive_graph.cpp
++++ b/backends/cuda/runtime/adaptive_graph.cpp
+@@ -2,6 +2,7 @@
+ // An adaptive round's conditional graph (adaptive_graph.h): its drafting by the plan's stop mode, the device's stop
+ // decision, and the verify branch it names, a session's PLE rows off the device read in the root.
+ #include "backends/cuda/runtime/adaptive_graph.h"
++#include "ops/vela_profile.h"
+ 
+ #include <algorithm>
+ #include <cstddef>
+@@ -10,6 +11,7 @@
+ #include <variant>
+ #include <vector>
+ 
++#include "backends/cuda/kernels/mtp_shortlist.h"
+ #include "backends/cuda/regions/layers.h"
+ 
+ namespace flyx::cuda::adaptive_graph {
+@@ -108,6 +110,19 @@ bool capture_block_draft(Graph& g, const RoundPass& r, const StopCondHandles& ve
+   }, prev);
+ }
+ 
++// Keep the stock graph outside the single-sequence 27B MTP path.
++bool gate_queued(const RoundPass& r) {
++  const flyx_seq* s = r.ps.s;
++  const flyx_plan* p = r.ps.p;
++  if (vela::profile() == vela::Profile::disabled || r.ps.relaxed || p->tree || p->stop_mode != FLYX_STOP_STEP ||
++      s->m->hidden != 5120 ||
++      s->m->vocab != 248320 || !s->ple_prefetch.empty() || !s->page_layers.empty()) return false;
++  for (size_t i = 0; i < p->nodes.size(); ++i)
++    if (p->nodes[i].kind == FLYX_NODE_DRAFT && p->block[i])
++      return std::holds_alternative<MtpBlock>(*p->block[i]);
++  return false;
++}
++
+ // FLYX_STOP_STEP / FLYX_STOP_STEP_EARLIER: the first checkpoint's steps, then a decision after each checkpoint's: draft
+ // on to the next (its conditional branch, chained) or stop and name the checkpoint to verify.
+ bool capture_step_draft(Graph& g, const RoundPass& r, const StopCondHandles& ver, Nodes* prev) {
+@@ -122,19 +137,43 @@ bool capture_step_draft(Graph& g, const RoundPass& r, const StopCondHandles& ver
+   auto next_draft = [&](int j) {
+     return j + 1 < M ? static_cast<unsigned long long>(h_draft[size_t(j + 1)]) : 0ull;
+   };
+-  if (!g.capture_into(g.root, {}, [&] {
+-        draft_step_range(r.ps, 0, cps[0]);
+-        stop_decide_step(s->draft_prob, s->draft_margin, s->stop_dev, s->stop_state, 0, cps[0], next_draft(0), ver,
+-                         earlier, s->st);
+-      }, prev))
++  const bool stop_at_eos = gate_queued(r);
++  auto decide = [&](int j, int w) {
++    if (stop_at_eos)
++      stop_decide_mtp(s->draft_prob, s->draft_margin, s->stop_dev, s->stop_state, j, w, next_draft(j), ver,
++                      s->G, s->drafts, s->st);
++    else
++      stop_decide_step(s->draft_prob, s->draft_margin, s->stop_dev, s->stop_state, j, w, next_draft(j), ver,
++                       earlier, s->st);
++  };
++  auto first = [&] {
++    draft_step_range(r.ps, 0, cps[0]);
++    decide(0, cps[0]);
++  };
++  if (stop_at_eos) {
++    // Two rounds may be queued. If the preceding round has already ended
++    // the reply, publish exactly the existing stopped result and leave all
++    // draft and verify handles at their zero launch defaults. In particular
++    // k_accept branches on P->stopped before touching drafts or choice.
++    cudaGraphConditionalHandle idle{};
++    if (!g.handle(&idle) || !g.handle(&h_draft[0])) return false;
++    Nodes route;
++    if (!g.capture_into(g.root, {}, [&] { stop_route_queued(s->P, h_draft[0], idle, s->st); }, &route)) return false;
++    cudaGraphNode_t active = nullptr;
++    if (!g.add_if(idle, route, [&] {
++          accept(s->P, s->G, s->drafts, r.ps.v.b.choice, 0, s->ring_dev, s->reply, s->st);
++          copy_ring(s, s->st);
++        }, nullptr) || !g.add_if(h_draft[0], route, first, &active)) return false;
++    prev->assign(1, active);
++  } else if (!g.capture_into(g.root, {}, first, prev)) {
+     return false;
++  }
+   for (int j = 1; j < M; ++j) {
+     const int w0 = cps[size_t(j - 1)], w1 = cps[size_t(j)];
+     cudaGraphNode_t node = nullptr;
+     if (!g.add_if(h_draft[size_t(j)], *prev, [&] {
+           draft_step_range(r.ps, w0, w1);
+-          stop_decide_step(s->draft_prob, s->draft_margin, s->stop_dev, s->stop_state, j, w1, next_draft(j), ver,
+-                           earlier, s->st);
++          decide(j, w1);
+         }, &node))
+       return false;
+     *prev = {node};
+diff --git a/core/exec/generation.cpp b/core/exec/generation.cpp
+index 7df1a0329ba157b129dc09453779f565ba1b9bb3..f4d7cc24cf864bf5d57b4622e638dfca5f5df18c 100644
+--- a/core/exec/generation.cpp
++++ b/core/exec/generation.cpp
+@@ -1,6 +1,7 @@
+ // Copyright 2026 The flyx Authors. SPDX-License-Identifier: Apache-2.0
+ #include <cstdio>
+ #include "core/exec/generation.h"
++#include "ops/vela_profile.h"
+ 
+ #include <algorithm>
+ #include <cassert>
+@@ -10,6 +11,7 @@
+ 
+ #include "core/exec/fused_batch_launch.h"
+ #include "core/exec/input_prep.h"
++#include "core/exec/vela_anchor.h"
+ #include "core/exec/unified_session_capacity.h"
+ #include "core/grammar/grammar.h"
+ #include "core/interfaces/options.h"
+@@ -315,9 +317,30 @@ bool Generation::admit(bool wait) {
+   // invariants.  When a fresh prefill on align == 1 already ends in a <= FLYX_MAX_ROWS round tail, skip dynamic
+   // cuts so the trailing pass keeps its round-kernel bits and Session::round_tail contract.
+   const bool fresh_round_tail = align == 1 && fresh_.last >= 0 && n_ - fresh_.last <= FLYX_MAX_ROWS;
++  spare_at_ = 0;
++  const bool spare = vela::profile() == vela::Profile::spare && align > FLYX_MAX_ROWS && !req_.prefill_only &&
++                     req_.media_spans.empty() && n_ >= 1536 && n_ - reused >= 256 &&
++                     e_->model().desc().hidden == 5120 && e_->tokenizer().n_tokens() == 248320;
+   if (!fresh_round_tail && req_.prefix_reuse && req_.divergence_checkpoints &&
+-      !s_->divergence_signatures().empty()) {
++      (spare || !s_->divergence_signatures().empty())) {
+     const auto matches = s_->divergence_signatures().find_last_matches(prompt, reused, n_);
++    // Predict the next edit from a file already included in this request.
++    // Preserve all learned cuts. A later hit still requires an exact prefix.
++    // A sorted match entirely inside the reused alignment block cannot
++    // schedule a cut. Only extend prediction on a substantial exact repeat.
++    const bool already_reused = spare && !matches.empty() && reused > 0 && reused < 1536 &&
++                                matches.back() / align * align <= reused && s_->history_media().empty() &&
++                                s_->history().size() >= 1536 &&
++                                std::equal(prompt.begin(), prompt.begin() + 1536, s_->history().begin());
++    if (spare && (matches.empty() || already_reused)) {
++      const auto& tok = e_->tokenizer();
++      const int sys = req_.system_end > 0 && req_.system_end <= n_ ? req_.system_end : 0;
++      const int at = vela::file_anchor(sys, n_, [&](int i) { return tok.token_bytes(prompt[size_t(i)]); });
++      const int cut = at / align * align;
++      if (cut - sys >= 128 && cut - reused >= 128 && n_ - cut >= 64 &&
++          std::none_of(cuts_.begin(), cuts_.end(), [&](int c) { return std::abs(c - cut) < 96; }))
++        spare_at_ = cut;
++    }
+     if (!matches.empty()) {
+       const int base = e_->prefill_base();
+       const int floor = !s_->disk_cache() ? prefill_limits().checkpoint_floor : 0;
+@@ -583,6 +606,15 @@ bool Generation::prefill(bool wait) {
+     anchor = Session::Anchor::Prefix;  // the disk anchor the prompt's end would have been
+   const bool before_last = (((req_.prefill_only || ends_at_boundary_) && n_ % align == 0) || tail_here) && last &&
+                            pos_ > result_.usage.reused_tokens;
++  // Save an existing aligned boundary without splitting or moving a pass.
++  // Never override a scheduled checkpoint or an anchor.
++  if (spare_at_ > 0 && pos_ <= spare_at_ && spare_at_ < end && !checkpoint_due_ &&
++      anchor == Session::Anchor::None && !before_last && pos_ % align == 0 &&
++      pos_ - result_.usage.reused_tokens >= 256 && pos_ >= prefill_limits().checkpoint_floor) {
++    checkpoint_due_ = true;
++    due_keep_ = false;
++    due_kind_ = CkptKind::kDivergence;
++  }
+   if (checkpoint_due_ || anchor != Session::Anchor::None || before_last) {
+     const CkptKind ck_kind = anchor == Session::Anchor::System ? CkptKind::kSystem
+                              : checkpoint_due_                 ? due_kind_
+diff --git a/core/exec/generation.h b/core/exec/generation.h
+index 6b1d55b94f0f3964bf1b7038142f25bfec237c2c..6aca45bc7f3df1a18217309f1cff9a7ae36ce7cd 100644
+--- a/core/exec/generation.h
++++ b/core/exec/generation.h
+@@ -327,6 +327,7 @@ class Generation {
+   flyx_gen_params g_{};
+   std::vector<uint32_t> mask_;     // the tokens the grammar and the thinking budget allow, for a launch that needs them
+   ThinkingBudget thinking_;        // GenerateRequest::thinking_budget
++  int spare_at_ = 0;               // optional file boundary, zero when inactive
+   int n_ = 0;                      // prompt tokens
+   int max_new_ = 0;
+   double started_ms_ = 0, decoding_ms_ = 0;
+diff --git a/core/exec/vela_anchor.h b/core/exec/vela_anchor.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..cc160869d83245967f83f84c18244440eb75073e
+--- /dev/null
++++ b/core/exec/vela_anchor.h
+@@ -0,0 +1,73 @@
++// Copyright 2026 The flyx Authors. SPDX-License-Identifier: Apache-2.0
++#pragma once
++
++#include <algorithm>
++#include <cstdint>
++#include <string>
++#include <string_view>
++#include <vector>
++
++namespace flyx::vela {
++
++// This is only a prediction of which prefix may be reused. No path is
++// opened or followed. The normal session match still compares actual tokens.
++inline bool mentions(std::string_view request, std::string_view path) {
++  auto part = [](unsigned char ch) {
++    return ch >= 128 || (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') ||
++           (ch >= '0' && ch <= '9') || ch == '/' || ch == '\\' || ch == '-' || ch == '_';
++  };
++  if (path.empty()) return false;
++  for (size_t pos = 0; (pos = request.find(path, pos)) != request.npos; ++pos) {
++    if (pos && (part(request[pos - 1]) || request[pos - 1] == '.')) continue;
++    const size_t end = pos + path.size();
++    if (end < request.size() && part(request[end])) continue;
++    if (end + 1 < request.size() && request[end] == '.' && part(request[end + 1])) continue;
++    return true;
++  }
++  return false;
++}
++
++// Find the body of the earliest full file block explicitly named in the
++// current request. A missing, partial or unusually large input is a miss.
++inline size_t body_offset(std::string_view text) {
++  constexpr std::string_view task = "\nLatest request:\n";
++  constexpr std::string_view file = "\n\nFile ";
++  const size_t boundary = text.rfind(task);
++  if (boundary == text.npos || text.size() - boundary > 8192) return text.npos;
++  const auto request = text.substr(boundary + task.size());
++  const auto context = text.substr(0, std::min(boundary, text.find("\nPrevious conversation, newest first:\n")));
++  size_t cursor = 0;
++  for (int i = 0; i < 64; ++i) {
++    const size_t header = context.find(file, cursor);
++    if (header == context.npos) break;
++    cursor = header + file.size();
++    const auto line = context.substr(cursor, 258);
++    const size_t end = line.find('\n');
++    if (end == line.npos || end < 2 || line[end - 1] != ':') continue;
++    const auto path = line.substr(0, end - 1);
++    if (path.find(" (partial)") == path.npos && mentions(request, path)) return cursor + end + 1;
++  }
++  return text.npos;
++}
++
++template <class Piece>
++int file_anchor(int first, int end, Piece piece) {
++  constexpr size_t limit = 192 * 1024;
++  if (first < 0 || first >= end || end - first > 40960) return 0;
++  std::string text;
++  text.reserve(std::min<size_t>(limit, 4 * size_t(end - first)));
++  std::vector<uint32_t> offsets;
++  offsets.reserve(size_t(end - first));
++  for (int i = first; i < end; ++i) {
++    const auto s = piece(i);
++    if (s.size() > limit - text.size()) return 0;
++    text.append(s);
++    offsets.push_back(uint32_t(text.size()));
++  }
++  const size_t byte = body_offset(text);
++  if (byte == text.npos) return 0;
++  // A token may straddle the header and the first changed bytes.
++  return first + int(std::upper_bound(offsets.begin(), offsets.end(), byte) - offsets.begin());
++}
++
++}  // namespace flyx::vela
+diff --git a/ops/vela_profile.h b/ops/vela_profile.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..f65de713ab07e3e8860e2b490935f300dc163195
+--- /dev/null
++++ b/ops/vela_profile.h
+@@ -0,0 +1,22 @@
++// Copyright 2026 The flyx Authors. SPDX-License-Identifier: Apache-2.0
++#pragma once
++
++#include <cstdlib>
++#include <cstring>
++
++namespace flyx::vela {
++
++// The process profile is immutable for the lifetime of captured CUDA graphs.
++enum class Profile { disabled, eos, spare };
++
++inline Profile profile() {
++  static const Profile selected = [] {
++    const char* flag = std::getenv("VELA_MTP_VOCAB");
++    if (flag && std::strcmp(flag, "98304+eos") == 0) return Profile::eos;
++    if (flag && std::strcmp(flag, "98304+spare") == 0) return Profile::spare;
++    return Profile::disabled;
++  }();
++  return selected;
++}
++
++}  // namespace flyx::vela

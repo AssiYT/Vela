@@ -1,0 +1,616 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "seed": 42,
+  "suite": "interface",
+  "depths": [
+    9,
+    5,
+    3
+  ],
+  "runs": [
+    {
+      "depth": 9,
+      "warm": {
+        "loadMs": 6630,
+        "firstMs": 215,
+        "stop": "stop",
+        "input": 18,
+        "output": 2,
+        "cached": 0,
+        "tps": 14,
+        "reused": 0,
+        "prefill": 18,
+        "drafted": 8,
+        "accepted": 0,
+        "prefillMs": 206,
+        "decodeMs": 74,
+        "ms": 6918
+      },
+      "rows": [
+        {
+          "task": "Help disclosure",
+          "passed": false,
+          "detail": "initial disclosure semantics",
+          "ms": 3546,
+          "calls": 1,
+          "input": 681,
+          "output": 351,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 763,
+              "stop": "stop",
+              "input": 681,
+              "output": 351,
+              "cached": 0,
+              "tps": 127,
+              "reused": 0,
+              "prefill": 681,
+              "drafted": 504,
+              "accepted": 294,
+              "prefillMs": 728,
+              "decodeMs": 2746,
+              "ms": 3509,
+              "hash": "7bacba9cd50f03c83d04c24d3cdf6a4b4b8121a51d781ceb0d65a16204be92bd"
+            }
+          ]
+        },
+        {
+          "task": "Ticket picker",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 3520,
+          "calls": 1,
+          "input": 834,
+          "output": 403,
+          "tools": 6,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 695,
+              "stop": "stop",
+              "input": 834,
+              "output": 403,
+              "cached": 0,
+              "tps": 143,
+              "reused": 0,
+              "prefill": 834,
+              "drafted": 522,
+              "accepted": 344,
+              "prefillMs": 691,
+              "decodeMs": 2803,
+              "ms": 3498,
+              "hash": "cfbbf02d3505367263d95e74a6eb0738b5c28fff9b6997394adde11969cfde3e"
+            }
+          ]
+        },
+        {
+          "task": "Profile bio",
+          "passed": false,
+          "detail": "blank initial value",
+          "ms": 3212,
+          "calls": 1,
+          "input": 759,
+          "output": 333,
+          "tools": 6,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 634,
+              "stop": "stop",
+              "input": 759,
+              "output": 333,
+              "cached": 0,
+              "tps": 129,
+              "reused": 0,
+              "prefill": 759,
+              "drafted": 477,
+              "accepted": 279,
+              "prefillMs": 631,
+              "decodeMs": 2564,
+              "ms": 3199,
+              "hash": "3ed06004ca77204f13b90a0894523020c56b390ad46028b6cceff807f500762b"
+            }
+          ]
+        },
+        {
+          "task": "Quiet mode",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 3762,
+          "calls": 1,
+          "input": 760,
+          "output": 365,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 656,
+              "stop": "stop",
+              "input": 760,
+              "output": 365,
+              "cached": 0,
+              "tps": 118,
+              "reused": 0,
+              "prefill": 760,
+              "drafted": 576,
+              "accepted": 300,
+              "prefillMs": 653,
+              "decodeMs": 3095,
+              "ms": 3752,
+              "hash": "cb17a15cad766645d0a94c8adfc6faf28fba62f2ba4133cfa5c5916ec2d21ee2"
+            }
+          ]
+        },
+        {
+          "task": "Inline rename",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 3464,
+          "calls": 1,
+          "input": 770,
+          "output": 334,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 634,
+              "stop": "stop",
+              "input": 770,
+              "output": 334,
+              "cached": 0,
+              "tps": 118,
+              "reused": 0,
+              "prefill": 770,
+              "drafted": 522,
+              "accepted": 275,
+              "prefillMs": 630,
+              "decodeMs": 2820,
+              "ms": 3454,
+              "hash": "f7a97f7afc14257dd102d850820ed03f0483baa36d3239e33817e91bfb91cf65"
+            }
+          ]
+        },
+        {
+          "task": "Location suggestions",
+          "passed": true,
+          "detail": "8 hidden checks passed",
+          "ms": 3827,
+          "calls": 1,
+          "input": 753,
+          "output": 387,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 691,
+              "stop": "stop",
+              "input": 753,
+              "output": 387,
+              "cached": 0,
+              "tps": 123,
+              "reused": 0,
+              "prefill": 753,
+              "drafted": 576,
+              "accepted": 322,
+              "prefillMs": 687,
+              "decodeMs": 3126,
+              "ms": 3817,
+              "hash": "4893f4cc5b78787c72207a459ce1e2e047b2e34f7f630cba27389170075b8d66"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "depth": 5,
+      "warm": {
+        "loadMs": 6300,
+        "firstMs": 180,
+        "stop": "stop",
+        "input": 18,
+        "output": 2,
+        "cached": 0,
+        "tps": 16,
+        "reused": 0,
+        "prefill": 18,
+        "drafted": 5,
+        "accepted": 0,
+        "prefillMs": 177,
+        "decodeMs": 63,
+        "ms": 6543
+      },
+      "rows": [
+        {
+          "task": "Help disclosure",
+          "passed": false,
+          "detail": "initial disclosure semantics",
+          "ms": 3577,
+          "calls": 1,
+          "input": 681,
+          "output": 351,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 671,
+              "stop": "stop",
+              "input": 681,
+              "output": 351,
+              "cached": 0,
+              "tps": 121,
+              "reused": 0,
+              "prefill": 681,
+              "drafted": 385,
+              "accepted": 274,
+              "prefillMs": 638,
+              "decodeMs": 2895,
+              "ms": 3566,
+              "hash": "7bacba9cd50f03c83d04c24d3cdf6a4b4b8121a51d781ceb0d65a16204be92bd"
+            }
+          ]
+        },
+        {
+          "task": "Ticket picker",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 3693,
+          "calls": 1,
+          "input": 834,
+          "output": 403,
+          "tools": 6,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 728,
+              "stop": "stop",
+              "input": 834,
+              "output": 403,
+              "cached": 0,
+              "tps": 136,
+              "reused": 0,
+              "prefill": 834,
+              "drafted": 395,
+              "accepted": 323,
+              "prefillMs": 725,
+              "decodeMs": 2954,
+              "ms": 3682,
+              "hash": "cfbbf02d3505367263d95e74a6eb0738b5c28fff9b6997394adde11969cfde3e"
+            }
+          ]
+        },
+        {
+          "task": "Profile bio",
+          "passed": false,
+          "detail": "blank initial value",
+          "ms": 3313,
+          "calls": 1,
+          "input": 759,
+          "output": 336,
+          "tools": 6,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 702,
+              "stop": "stop",
+              "input": 759,
+              "output": 336,
+              "cached": 0,
+              "tps": 129,
+              "reused": 0,
+              "prefill": 759,
+              "drafted": 345,
+              "accepted": 266,
+              "prefillMs": 699,
+              "decodeMs": 2599,
+              "ms": 3301,
+              "hash": "c53feac4aa3fe12d12f43c7ff47d1a4832024df0dfd9bd57c32dee317594743e"
+            }
+          ]
+        },
+        {
+          "task": "Quiet mode",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 3646,
+          "calls": 1,
+          "input": 760,
+          "output": 365,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 627,
+              "stop": "stop",
+              "input": 760,
+              "output": 365,
+              "cached": 0,
+              "tps": 121,
+              "reused": 0,
+              "prefill": 760,
+              "drafted": 400,
+              "accepted": 284,
+              "prefillMs": 624,
+              "decodeMs": 3011,
+              "ms": 3639,
+              "hash": "cb17a15cad766645d0a94c8adfc6faf28fba62f2ba4133cfa5c5916ec2d21ee2"
+            }
+          ]
+        },
+        {
+          "task": "Inline rename",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 3338,
+          "calls": 1,
+          "input": 770,
+          "output": 329,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 620,
+              "stop": "stop",
+              "input": 770,
+              "output": 329,
+              "cached": 0,
+              "tps": 121,
+              "reused": 0,
+              "prefill": 770,
+              "drafted": 360,
+              "accepted": 256,
+              "prefillMs": 616,
+              "decodeMs": 2710,
+              "ms": 3331,
+              "hash": "37bdc92eb3e302a5b00625e537b31aad698b685c8575bba47f08a13e37d61b88"
+            }
+          ]
+        },
+        {
+          "task": "Location suggestions",
+          "passed": true,
+          "detail": "8 hidden checks passed",
+          "ms": 3960,
+          "calls": 1,
+          "input": 753,
+          "output": 395,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 605,
+              "stop": "stop",
+              "input": 753,
+              "output": 395,
+              "cached": 0,
+              "tps": 118,
+              "reused": 0,
+              "prefill": 753,
+              "drafted": 445,
+              "accepted": 305,
+              "prefillMs": 602,
+              "decodeMs": 3344,
+              "ms": 3950,
+              "hash": "cf3389292fd1c0d0e74cb2e528b5ecbf31991462e2cf8da19a460ff011ea13a5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "depth": 3,
+      "warm": {
+        "loadMs": 6322,
+        "firstMs": 172,
+        "stop": "stop",
+        "input": 18,
+        "output": 2,
+        "cached": 0,
+        "tps": 19,
+        "reused": 0,
+        "prefill": 18,
+        "drafted": 3,
+        "accepted": 0,
+        "prefillMs": 170,
+        "decodeMs": 54,
+        "ms": 6548
+      },
+      "rows": [
+        {
+          "task": "Help disclosure",
+          "passed": false,
+          "detail": "initial disclosure semantics",
+          "ms": 3813,
+          "calls": 1,
+          "input": 681,
+          "output": 351,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 640,
+              "stop": "stop",
+              "input": 681,
+              "output": 351,
+              "cached": 0,
+              "tps": 111,
+              "reused": 0,
+              "prefill": 681,
+              "drafted": 288,
+              "accepted": 254,
+              "prefillMs": 611,
+              "decodeMs": 3163,
+              "ms": 3803,
+              "hash": "b015be579a2ae5830d12ef23812613553b82e71486b6110a8c5ed80cb9876efd"
+            }
+          ]
+        },
+        {
+          "task": "Ticket picker",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 4194,
+          "calls": 1,
+          "input": 834,
+          "output": 403,
+          "tools": 6,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 668,
+              "stop": "stop",
+              "input": 834,
+              "output": 403,
+              "cached": 0,
+              "tps": 115,
+              "reused": 0,
+              "prefill": 834,
+              "drafted": 324,
+              "accepted": 294,
+              "prefillMs": 665,
+              "decodeMs": 3509,
+              "ms": 4178,
+              "hash": "cfbbf02d3505367263d95e74a6eb0738b5c28fff9b6997394adde11969cfde3e"
+            }
+          ]
+        },
+        {
+          "task": "Profile bio",
+          "passed": false,
+          "detail": "blank initial value",
+          "ms": 3637,
+          "calls": 1,
+          "input": 759,
+          "output": 333,
+          "tools": 6,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 636,
+              "stop": "stop",
+              "input": 759,
+              "output": 333,
+              "cached": 0,
+              "tps": 111,
+              "reused": 0,
+              "prefill": 759,
+              "drafted": 279,
+              "accepted": 240,
+              "prefillMs": 631,
+              "decodeMs": 2989,
+              "ms": 3625,
+              "hash": "3ed06004ca77204f13b90a0894523020c56b390ad46028b6cceff807f500762b"
+            }
+          ]
+        },
+        {
+          "task": "Quiet mode",
+          "passed": true,
+          "detail": "6 hidden checks passed",
+          "ms": 4114,
+          "calls": 1,
+          "input": 760,
+          "output": 399,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 615,
+              "stop": "stop",
+              "input": 760,
+              "output": 399,
+              "cached": 0,
+              "tps": 114,
+              "reused": 0,
+              "prefill": 760,
+              "drafted": 327,
+              "accepted": 289,
+              "prefillMs": 611,
+              "decodeMs": 3491,
+              "ms": 4106,
+              "hash": "6e15ec1d5df946941711c36b4873ab252ad0667386779e37cb75a1642eb3dc6f"
+            }
+          ]
+        },
+        {
+          "task": "Inline rename",
+          "passed": true,
+          "detail": "7 hidden checks passed",
+          "ms": 3601,
+          "calls": 1,
+          "input": 770,
+          "output": 334,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 607,
+              "stop": "stop",
+              "input": 770,
+              "output": 334,
+              "cached": 0,
+              "tps": 112,
+              "reused": 0,
+              "prefill": 770,
+              "drafted": 279,
+              "accepted": 241,
+              "prefillMs": 604,
+              "decodeMs": 2984,
+              "ms": 3592,
+              "hash": "f7a97f7afc14257dd102d850820ed03f0483baa36d3239e33817e91bfb91cf65"
+            }
+          ]
+        },
+        {
+          "task": "Location suggestions",
+          "passed": false,
+          "detail": "accessible feedback",
+          "ms": 3771,
+          "calls": 1,
+          "input": 753,
+          "output": 352,
+          "tools": 5,
+          "examples": [],
+          "timings": [
+            {
+              "loadMs": 0,
+              "firstMs": 602,
+              "stop": "stop",
+              "input": 753,
+              "output": 352,
+              "cached": 0,
+              "tps": 111,
+              "reused": 0,
+              "prefill": 753,
+              "drafted": 294,
+              "accepted": 253,
+              "prefillMs": 598,
+              "decodeMs": 3154,
+              "ms": 3757,
+              "hash": "ff1088bc53395815b991e9beff1e7ea902b4d7dcedf5f47cd75bd65e68ebea32"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "env": {}
+}

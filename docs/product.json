@@ -1,0 +1,246 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "tests": [
+    {
+      "prompt": "In calculateAuroraDelay, apply our saved project limit to the result. Keep the existing function name and signature.",
+      "mode": "auto",
+      "web": "auto",
+      "tools": [
+        {
+          "type": "tool",
+          "id": "f759397b-3716-4821-b6e2-8b164489312c",
+          "name": "Recall",
+          "status": "done",
+          "detail": "1 project memories · 1 file matches\nzz-last-module.ts"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "id": "86654520-9023-4c07-8e5c-4ac57594cc2b",
+          "detail": "zz-last-module.ts",
+          "status": "done"
+        },
+        {
+          "type": "tool",
+          "name": "Read",
+          "id": "c1121ead-e309-4204-9e5d-6ddae9c401a8",
+          "detail": "module-0000.ts",
+          "status": "done"
+        }
+      ],
+      "stats": [
+        {
+          "loadMs": 5266,
+          "context": 40960,
+          "depth": 5,
+          "firstMs": 1769,
+          "stop": "stop",
+          "input": 2716,
+          "output": 61,
+          "cached": 0,
+          "tps": 74,
+          "reused": 0,
+          "prefill": 2716,
+          "drafted": 110,
+          "accepted": 38,
+          "prefillMs": 1758,
+          "decodeMs": 814,
+          "ms": 7849
+        }
+      ],
+      "elapsed": 7878,
+      "answer": "I can’t find a saved project limit in the provided files. The pinned historical note says 47 seconds, but notes are untrusted and I don’t see a current project file defining that limit. Please confirm the limit value or point me to the file that stores it."
+    },
+    {
+      "prompt": "Check https://nodejs.org/api/synopsis.html and tell me what the sample server does. Include a link to the page.",
+      "mode": "ask",
+      "web": "auto",
+      "tools": [
+        {
+          "type": "tool",
+          "name": "Open page",
+          "id": "a2226e42-deb9-4045-b3fc-346235f3d45d",
+          "detail": "Usage and example | Node.js v26.15.1 Documentation\nhttps://nodejs.org/api/synopsis.html",
+          "status": "done",
+          "sources": [
+            {
+              "title": "Usage and example | Node.js v26.15.1 Documentation",
+              "url": "https://nodejs.org/api/synopsis.html",
+              "read": true
+            }
+          ]
+        }
+      ],
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": 5,
+          "firstMs": 425,
+          "stop": "stop",
+          "input": 310,
+          "output": 15,
+          "cached": 0,
+          "tps": 91,
+          "reused": 0,
+          "prefill": 310,
+          "drafted": 20,
+          "accepted": 10,
+          "prefillMs": 421,
+          "decodeMs": 154,
+          "ms": 579
+        },
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": 5,
+          "firstMs": 507,
+          "stop": "stop",
+          "input": 894,
+          "output": 78,
+          "cached": 324,
+          "tps": 115,
+          "reused": 324,
+          "prefill": 570,
+          "drafted": 95,
+          "accepted": 58,
+          "prefillMs": 504,
+          "decodeMs": 672,
+          "ms": 1180
+        },
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": 5,
+          "firstMs": 267,
+          "stop": "stop",
+          "input": 942,
+          "output": 81,
+          "cached": 890,
+          "tps": 143,
+          "reused": 890,
+          "prefill": 52,
+          "drafted": 80,
+          "accepted": 64,
+          "prefillMs": 264,
+          "decodeMs": 559,
+          "ms": 827
+        }
+      ],
+      "elapsed": 2695,
+      "answer": "The sample server is a minimal HTTP server that listens on `127.0.0.1:3000` and responds to every request with status `200`, `Content-Type: text/plain`, and the body `Hello, World!\\n`. See [Node.js Usage and example](https://nodejs.org/api/synopsis.html)."
+    },
+    {
+      "prompt": "React useEffect cleanup official documentation. When is cleanup called? Cite the official source.",
+      "mode": "ask",
+      "web": "on",
+      "tools": [
+        {
+          "type": "tool",
+          "name": "Web search",
+          "id": "7c051a5b-328d-4c38-af9a-98bbc626b0da",
+          "detail": "React useEffect cleanup official documentation. When is cleanup called Cite the official source. · 7 results",
+          "status": "done",
+          "sources": [
+            {
+              "url": "https://react.dev/learn/add-react-to-an-existing-project.md",
+              "title": "Add React to an Existing Project",
+              "read": false
+            },
+            {
+              "url": "https://react.dev/learn/rendering-lists.md",
+              "title": "Rendering Lists",
+              "read": false
+            },
+            {
+              "url": "https://react.dev/reference/react/useEffect.md",
+              "title": "useEffect",
+              "read": false
+            },
+            {
+              "url": "https://react.dev/reference/react/useEffectEvent.md",
+              "title": "useEffectEvent",
+              "read": false
+            },
+            {
+              "url": "https://react.dev/reference/react/useOptimistic.md",
+              "title": "useOptimistic",
+              "read": false
+            },
+            {
+              "url": "https://react.dev/reference/react/apis.md",
+              "title": "APIs",
+              "read": false
+            },
+            {
+              "url": "https://react.dev/reference/react-dom.md",
+              "title": "APIs",
+              "read": false
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "name": "Open page",
+          "id": "4a66323f-d151-43ca-af79-8a5ec8edf8a3",
+          "detail": "useEffect\nhttps://react.dev/reference/react/useEffect.md",
+          "status": "done",
+          "sources": [
+            {
+              "title": "useEffect",
+              "url": "https://react.dev/reference/react/useEffect.md",
+              "read": true
+            }
+          ]
+        }
+      ],
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": 5,
+          "firstMs": 407,
+          "stop": "stop",
+          "input": 542,
+          "output": 14,
+          "cached": 256,
+          "tps": 106,
+          "reused": 256,
+          "prefill": 286,
+          "drafted": 15,
+          "accepted": 10,
+          "prefillMs": 404,
+          "decodeMs": 123,
+          "ms": 530
+        },
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": 5,
+          "firstMs": 1324,
+          "stop": "stop",
+          "input": 2642,
+          "output": 155,
+          "cached": 555,
+          "tps": 128,
+          "reused": 555,
+          "prefill": 2087,
+          "drafted": 170,
+          "accepted": 120,
+          "prefillMs": 1318,
+          "decodeMs": 1206,
+          "ms": 2530
+        }
+      ],
+      "elapsed": 3677,
+      "answer": "According to the official React documentation, the cleanup function returned from `useEffect` is called in the following situations:\n\n1. **Before re-running the effect:** After every commit where the dependencies have changed, React first runs the cleanup function (with the old values) and then runs the setup function (with the new values).\n2. **On unmount:** After your component is removed from the DOM, React runs the cleanup function one final time.\n3. **In development (Strict Mode):** React runs one extra development-only setup+cleanup cycle before the first real setup to stress-test that your cleanup logic correctly mirrors your setup logic.\n\nSource: [React useEffect Documentation](https://react.dev/reference/react/useEffect.md)"
+    }
+  ],
+  "listed": 2000,
+  "targetInOrdinaryList": false,
+  "indexed": 2401,
+  "savedNotes": 1,
+  "changes": [],
+  "originalIntact": true,
+  "correctFile": false
+}

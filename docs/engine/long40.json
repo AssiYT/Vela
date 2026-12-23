@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "started": "2026-12-19T11:17:01.638Z",
+  "node": "v26.14.0",
+  "engine": "llama-server.exe",
+  "engineHash": "d80335122a9f577f969cba2dd52bce7c249097660dd0babf1e3f1ca33852e479",
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "modelBytes": 13146393504,
+  "flags": [
+    "-c",
+    "40960",
+    "-np",
+    "1",
+    "-ngl",
+    "auto",
+    "--no-webui",
+    "--no-context-shift",
+    "--jinja",
+    "--no-mmproj",
+    "--cache-ram",
+    "512",
+    "-fa",
+    "on",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "--fit-target",
+    "384",
+    "--ctx-checkpoints",
+    "12",
+    "--reasoning",
+    "off",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "5",
+    "-ub",
+    "256",
+    "--spec-draft-n-ubatch",
+    "128",
+    "-lv",
+    "3"
+  ],
+  "rounds": 1,
+  "sampler": {
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "top_k": 40,
+    "min_p": 0,
+    "repeat_penalty": 1,
+    "seed": 42,
+    "max_tokens": 256,
+    "cache_prompt": true,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "expected": [
+    {
+      "path": "app.js",
+      "find": "const durations = [25, 5, 15]",
+      "replace": "const durations = [30, 6, 20]"
+    },
+    {
+      "path": "app.js",
+      "find": "document.title = time + ' · Still'",
+      "replace": "document.title = time + ' · Focus'"
+    },
+    {
+      "path": "app.js",
+      "find": "interval = setInterval(tick, 250)",
+      "replace": "interval = setInterval(tick, 200)"
+    }
+  ],
+  "rows": [
+    {
+      "position": "middle",
+      "sections": 241,
+      "ms": 24807.92,
+      "firstMs": 24364.06,
+      "prefillMs": 24317.944,
+      "decodeMs": 443.657,
+      "tps": 121.71564970236015,
+      "finish": "stop",
+      "promptTokens": 36730,
+      "cachedTokens": 0,
+      "prefillTokens": 36730,
+      "outputTokens": 55,
+      "cacheFraction": 0,
+      "n_draft": 50,
+      "n_draft_accepted": 44,
+      "acceptance": 0.88,
+      "bytes": 150,
+      "responseHash": "0aa6b6a9f8d0546ba0770f258cb901f1d55ae4c1a59d24b29a1d77363876cdd0",
+      "text": "{\"tool\":\"trace\",\"arguments\":{\"menu\":\"menu-488586\",\"action\":\"preview\",\"operation\":\"op-885472\",\"method\":\"PATCH\",\"path\":\"/api/v3/workflows/540800/jobs\"}}",
+      "passed": true,
+      "detail": "Matched route, action binding and production endpoint",
+      "after": {
+        "used": 15111,
+        "free": 885,
+        "util": 95
+      },
+      "expected": {
+        "tool": "trace",
+        "arguments": {
+          "menu": "menu-488586",
+          "action": "preview",
+          "operation": "op-885472",
+          "method": "PATCH",
+          "path": "/api/v3/workflows/540800/jobs"
+        }
+      }
+    }
+  ],
+  "complete": true,
+  "libraryHashes": {
+    "ggml-cuda.dll": "934def599fb7263c57c4638ff6ae5246c8512fd929c57d4eaaf6d927e7b3f27b",
+    "llama-server-impl.dll": "abf9468f7de2aa3ba86d6f8a91a4cf7f8d9ca84fede54ec55c19a62b4d777ed2",
+    "llama-common.dll": "f15ecfe9211f295168144f1b98e19cd3704889dcc351af5379090fff8ace6875",
+    "llama.dll": "2fa6fcfc0963f7519536cfa42c6822b89678364e8d405d89f0bb2a735f4bcd14"
+  },
+  "overrides": {
+    "VELA_SKIP_UNUSED_SAMPLER": "0",
+    "VELA_CUDA_IQ3_MIN": "5",
+    "VELA_CUDA_IQ4_MIN": "6",
+    "VELA_ADAPTIVE_MTP": "0",
+    "VELA_MTP_SKIP_TAIL": "0"
+  },
+  "loadMs": 6758.55,
+  "gpuMemoryMiB": {
+    "used": 15086,
+    "free": 910,
+    "util": 40
+  },
+  "allocation": [],
+  "adaptive": false,
+  "serverContext": 40960,
+  "gpuLayers": null,
+  "build": null,
+  "warm": {
+    "ms": 228,
+    "firstMs": 169.91,
+    "outputTokens": 2
+  }
+}

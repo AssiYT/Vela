@@ -1,0 +1,429 @@
+{
+  "model": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+  "rows": [
+    {
+      "prompt": "explain physics in 100 words",
+      "route": "chat",
+      "tools": [],
+      "answer": "Physics studies matter, energy, and their interactions. It explains how objects move through space. Gravity pulls planets into orbit. Electromagnetism governs light and electricity. Quantum mechanics describes subatomic particles. Thermodynamics tracks heat and work. Relativity connects space and time. Physicists use math to model reality. They test theories with experiments. Laws like conservation of energy hold true. Forces shape the universe’s structure. Atoms build all visible matter. Waves carry information across distances. Fields influence particle behavior. Symmetries underpin fundamental laws. Physics bridges the microscopic and cosmic scales. It reveals nature’s hidden rules. Understanding physics improves technology. It powers modern engineering.",
+      "elapsed": 10718,
+      "stats": [
+        {
+          "loadMs": 8955,
+          "context": 40960,
+          "depth": "adaptive",
+          "engine": "flyx",
+          "firstMs": 140,
+          "stop": "stop",
+          "input": 116,
+          "output": 150,
+          "cached": 0,
+          "decoded": 150,
+          "perRound": 2.1285714285714286,
+          "accepted": 79,
+          "drafted": 254,
+          "decodeTime": 1584.3664000001736,
+          "decodeMs": 1584,
+          "prefillMs": 137.81840000022203,
+          "tps": 94,
+          "ms": 10711,
+          "words": 100,
+          "targetWords": 100,
+          "draftWords": 109
+        }
+      ]
+    },
+    {
+      "prompt": "why?",
+      "route": "chat",
+      "tools": [],
+      "answer": "Physics exists to explain *why* the universe behaves the way it does. It seeks the fundamental rules governing matter and energy. By understanding these laws, we can predict natural phenomena. This knowledge allows us to build technology, from computers to rockets. It satisfies our curiosity about reality. Physics provides a framework for understanding existence.",
+      "elapsed": 848,
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": "adaptive",
+          "engine": "flyx",
+          "firstMs": 207,
+          "stop": "stop",
+          "input": 246,
+          "output": 65,
+          "cached": 0,
+          "decoded": 65,
+          "perRound": 2.6666666666666665,
+          "accepted": 40,
+          "drafted": 130,
+          "decodeTime": 609.4532000003383,
+          "decodeMs": 609,
+          "prefillMs": 204.98380000004545,
+          "tps": 105,
+          "ms": 847,
+          "words": 54
+        }
+      ]
+    },
+    {
+      "prompt": "why not",
+      "route": "chat",
+      "tools": [],
+      "answer": "Physics is not a choice; it is the reality we inhabit. The laws of physics do not exist because we study them; they exist independently. We cannot choose \"not\" to have gravity, electromagnetism, or quantum mechanics. These principles are inherent to the structure of the universe. If they did not exist, matter, energy, and space-time as we know them would not exist. Therefore, physics is not something we can opt out of; it is the fundamental operating system of existence.",
+      "elapsed": 1031,
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": "adaptive",
+          "engine": "flyx",
+          "firstMs": 66,
+          "stop": "stop",
+          "input": 326,
+          "output": 101,
+          "cached": 310,
+          "decoded": 101,
+          "perRound": 2.5641025641025643,
+          "accepted": 61,
+          "drafted": 175,
+          "decodeTime": 934.5378999998793,
+          "decodeMs": 935,
+          "prefillMs": 64.97999999998137,
+          "tps": 107,
+          "ms": 1030,
+          "words": 80
+        }
+      ]
+    },
+    {
+      "prompt": "Give me an example.",
+      "route": "chat",
+      "tools": [],
+      "answer": "Consider a ball you drop. It falls to the ground, not because it \"chooses\" to, but because Earth’s gravity pulls it. This is physics. You cannot make the ball float without applying an opposing force, like air resistance or a magnet. The law of gravity is not a suggestion; it is a fundamental property of mass and space. No matter how much you wish otherwise, the ball obeys these rules. Physics is the set of non-negotiable constraints that define what is possible in our universe.",
+      "elapsed": 1131,
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": "adaptive",
+          "engine": "flyx",
+          "firstMs": 57,
+          "stop": "stop",
+          "input": 445,
+          "output": 106,
+          "cached": 426,
+          "decoded": 106,
+          "perRound": 2.282608695652174,
+          "accepted": 59,
+          "drafted": 168,
+          "decodeTime": 1044.1104999999516,
+          "decodeMs": 1044,
+          "prefillMs": 55.50219999998808,
+          "tps": 101,
+          "ms": 1131,
+          "words": 85
+        }
+      ]
+    },
+    {
+      "prompt": "How does it work?",
+      "route": "chat",
+      "tools": [],
+      "answer": "Gravity works through the curvature of spacetime. Mass and energy warp the fabric of space and time around them. Earth, being massive, creates a significant dip in this fabric. When you drop a ball, it follows the straightest possible path through this curved space. To us, this path looks like a curve toward the ground. This is not a force pulling the ball in the traditional sense, but rather the ball moving along the geometry of spacetime. Einstein’s General Relativity describes this interaction, replacing Newton’s idea of a direct pull with the concept of curved geometry.",
+      "elapsed": 946,
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": "adaptive",
+          "engine": "flyx",
+          "firstMs": 59,
+          "stop": "stop",
+          "input": 569,
+          "output": 116,
+          "cached": 550,
+          "decoded": 116,
+          "perRound": 3.1944444444444446,
+          "accepted": 79,
+          "drafted": 150,
+          "decodeTime": 882.4563000001945,
+          "decodeMs": 882,
+          "prefillMs": 57.053700000047684,
+          "tps": 130,
+          "ms": 946,
+          "words": 96
+        }
+      ]
+    },
+    {
+      "prompt": "Explain it like I’m five.",
+      "route": "chat",
+      "tools": [],
+      "answer": "Imagine space is like a giant, stretchy trampoline. If you put a heavy bowling ball in the middle, the trampoline dips down. Now, if you roll a marble nearby, it won’t go straight. It will curve and roll toward the bowling ball. That dip is gravity. Earth is like the bowling ball, and you are the marble. You don’t float away because you are rolling along the dip Earth makes in space.",
+      "elapsed": 1190,
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": "adaptive",
+          "engine": "flyx",
+          "firstMs": 355,
+          "stop": "stop",
+          "input": 626,
+          "output": 90,
+          "cached": 224,
+          "decoded": 90,
+          "perRound": 2.5428571428571427,
+          "accepted": 54,
+          "drafted": 133,
+          "decodeTime": 830.1992999999784,
+          "decodeMs": 830,
+          "prefillMs": 351.9794999998994,
+          "tps": 107,
+          "ms": 1190,
+          "words": 72
+        }
+      ]
+    },
+    {
+      "prompt": "Why does that happen?",
+      "route": "chat",
+      "tools": [],
+      "answer": "Because mass tells space how to curve, and curved space tells matter how to move.\n\nWe don’t fully know *why* mass curves space; it’s a fundamental rule of our universe, like how water is wet. But we know *how* it works: objects with mass and energy warp the geometry of spacetime. Other objects simply follow the natural paths (called geodesics) in that warped geometry. It’s not a mysterious force pulling from a distance; it’s the shape of the stage itself guiding the actors.",
+      "elapsed": 1196,
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": "adaptive",
+          "engine": "flyx",
+          "firstMs": 446,
+          "stop": "stop",
+          "input": 618,
+          "output": 108,
+          "cached": 224,
+          "decoded": 108,
+          "perRound": 2.891891891891892,
+          "accepted": 70,
+          "drafted": 133,
+          "decodeTime": 876.2310999999754,
+          "decodeMs": 876,
+          "prefillMs": 309.95610000006855,
+          "tps": 122,
+          "ms": 1195,
+          "words": 83
+        }
+      ]
+    },
+    {
+      "prompt": "Go deeper.",
+      "route": "chat",
+      "tools": [],
+      "answer": "To go deeper, we must look at the mathematical structure of General Relativity, specifically the Einstein Field Equations.\n\n**1. The Geometry of Spacetime**\nSpace and time are not separate entities but a four-dimensional manifold called spacetime. In flat spacetime (no mass), the shortest path between two points is a straight line. In curved spacetime, the \"straightest\" possible path is a geodesic. Gravity is the deviation of these geodesics from what we perceive as straight lines in Euclidean space.\n\n**2. The Einstein Field Equations**\nThe relationship is described by:\n$$G_{\\mu\\nu} + \\Lambda g_{\\mu\\nu} = \\frac{8\\pi G}{c^4} T_{\\mu\\nu}$$\n\n*   **$T_{\\mu\\nu}$ (Stress-Energy Tensor):** This represents the source. It includes not just mass, but energy, momentum, pressure, and stress. This is why light (which has no rest mass) is affected by gravity; it carries energy and momentum.\n*   **$g_{\\mu\\nu}$ (Metric Tensor):** This defines the geometry of spacetime. It tells you how to measure distances and times.\n*   **$G_{\\mu\\nu}$ (Einstein Tensor):** This describes the curvature of spacetime. It is derived from the metric tensor and its derivatives.\n*   **$\\Lambda$ (Cosmological Constant):** A term representing the energy density of the vacuum, associated with dark energy.\n\n**3. Curvature as Intrinsic Property**\nCurvature is intrinsic, not extrinsic. You don’t need to embed spacetime in a higher dimension to define its curvature. The Riemann curvature tensor, derived from the metric, quantifies how much parallel transport of a vector around a closed loop fails to return to its original orientation. This failure is the true measure of gravity.\n\n**4. Why Mass Curves Space?**\nThis is the deepest question. In General Relativity, it is an axiom: stress-energy is the source of curvature. There is no deeper \"mechanism\" within the theory. However, in quantum field theory, gravity is hypothesized to be mediated by gravitons (spin-2 particles). The exchange of virtual gravitons between masses creates an effective potential that mimics the curvature of spacetime. Reconciling this quantum view with the classical geometric view is the goal of Quantum Gravity.\n\n**5. The Equivalence Principle**\nThe foundation is the Equivalence Principle: locally, the effects of gravity are indistinguishable from acceleration. This forces gravity to be geometric. If gravity were a force like electromagnetism, it would act differently on different materials. But all objects fall at the same rate in a vacuum because they are all following the same geodesics in the same curved spacetime.\n\nIn essence, gravity is not a force acting *on* objects, but the shape of the arena *in which* objects move.",
+      "elapsed": 5276,
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": "adaptive",
+          "engine": "flyx",
+          "firstMs": 426,
+          "stop": "stop",
+          "input": 618,
+          "output": 630,
+          "cached": 64,
+          "decoded": 630,
+          "perRound": 3.3105263157894735,
+          "accepted": 439,
+          "drafted": 932,
+          "decodeTime": 4573.125900000334,
+          "decodeMs": 4573,
+          "prefillMs": 421.90240000002086,
+          "tps": 138,
+          "ms": 5276,
+          "words": 403
+        }
+      ]
+    },
+    {
+      "prompt": "Shorter please",
+      "route": "chat",
+      "tools": [],
+      "answer": "General Relativity says gravity isn’t a force, but the shape of spacetime. Mass and energy warp this fabric. Objects follow the straightest possible paths (geodesics) in this curved geometry. The Einstein Field Equations mathematically link the distribution of mass-energy to the resulting curvature. This explains why all objects fall at the same rate: they are simply moving along the natural contours of the warped space, not being pulled by an invisible hand.",
+      "elapsed": 1483,
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": "adaptive",
+          "engine": "flyx",
+          "firstMs": 691,
+          "stop": "stop",
+          "input": 1130,
+          "output": 93,
+          "cached": 64,
+          "decoded": 93,
+          "perRound": 3.066666666666667,
+          "accepted": 62,
+          "drafted": 154,
+          "decodeTime": 785.184299999848,
+          "decodeMs": 785,
+          "prefillMs": 687.9463999997824,
+          "tps": 117,
+          "ms": 1482,
+          "words": 72
+        }
+      ]
+    },
+    {
+      "prompt": "Give me another example please",
+      "route": "chat",
+      "tools": [],
+      "answer": "Think of a river flowing over a rock.\n\nThe water doesn’t “know” about the rock. It just follows the path of least resistance. If you drop a leaf in the current, it will curve around the rock. It isn’t being pulled by the rock; it’s just following the flow of the water.\n\nIn physics, spacetime is the water, and mass is the rock. Objects don’t feel a pull; they just follow the natural flow of the curved spacetime around massive objects.",
+      "elapsed": 2038,
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": "adaptive",
+          "engine": "flyx",
+          "firstMs": 1118,
+          "stop": "stop",
+          "input": 934,
+          "output": 104,
+          "cached": 0,
+          "decoded": 104,
+          "perRound": 2.641025641025641,
+          "accepted": 64,
+          "drafted": 137,
+          "decodeTime": 914.7136000003666,
+          "decodeMs": 915,
+          "prefillMs": 1037.4179000002332,
+          "tps": 113,
+          "ms": 2037,
+          "words": 81
+        }
+      ]
+    },
+    {
+      "prompt": "Why is that?",
+      "route": "chat",
+      "tools": [],
+      "answer": "Because mass and energy dictate the geometry of spacetime.\n\nIn General Relativity, the presence of mass-energy changes the metric (the \"ruler\" we use to measure distances and times). Objects move along geodesics, which are the equivalent of straight lines in curved space.\n\nSo, the \"why\" is that gravity is not a force acting *on* objects, but a property of the space they move *through*. The curvature is the cause; the motion is the effect.",
+      "elapsed": 1472,
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": "adaptive",
+          "engine": "flyx",
+          "firstMs": 587,
+          "stop": "stop",
+          "input": 924,
+          "output": 101,
+          "cached": 0,
+          "decoded": 101,
+          "perRound": 2.7777777777777777,
+          "accepted": 64,
+          "drafted": 160,
+          "decodeTime": 880.9490000000224,
+          "decodeMs": 881,
+          "prefillMs": 563.5507000000216,
+          "tps": 114,
+          "ms": 1472,
+          "words": 74
+        }
+      ]
+    },
+    {
+      "prompt": "Is that important?",
+      "route": "chat",
+      "tools": [],
+      "answer": "Yes, it’s crucial for precision.\n\nNewton’s laws work fine for most everyday tasks, like building bridges or launching rockets to the Moon. However, they fail when gravity is strong or speeds are high.\n\nGeneral Relativity explains:\n*   **GPS accuracy:** Satellite clocks tick differently due to gravity and speed. Without relativistic corrections, GPS would drift by kilometers daily.\n*   **Black holes:** These objects have gravity so strong that spacetime curves into a point of no return.\n*   **Cosmic evolution:** It predicts the expansion of the universe and the bending of light by massive galaxies (gravitational lensing).\n\nWithout this framework, our understanding of the universe’s origin, structure, and future would be fundamentally flawed.",
+      "elapsed": 1670,
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": "adaptive",
+          "engine": "flyx",
+          "firstMs": 408,
+          "stop": "stop",
+          "input": 597,
+          "output": 153,
+          "cached": 0,
+          "decoded": 153,
+          "perRound": 2.8679245283018866,
+          "accepted": 99,
+          "drafted": 237,
+          "decodeTime": 1256.6736999996938,
+          "decodeMs": 1257,
+          "prefillMs": 404.69100000010803,
+          "tps": 121,
+          "ms": 1669,
+          "words": 108
+        }
+      ]
+    },
+    {
+      "prompt": "Explain it in 50 words.",
+      "route": "chat",
+      "tools": [],
+      "answer": "Mass and energy curve spacetime. Objects follow these curves, not forces. This explains gravity. Newton’s laws fail in strong gravity or high speeds. General Relativity corrects GPS errors. It predicts black holes. It describes cosmic expansion. It reveals light bending. It models the universe’s origin. It ensures precise satellite timing.",
+      "elapsed": 1458,
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": "adaptive",
+          "engine": "flyx",
+          "firstMs": 573,
+          "stop": "stop",
+          "input": 726,
+          "output": 73,
+          "cached": 0,
+          "decoded": 73,
+          "perRound": 1.945945945945946,
+          "accepted": 35,
+          "drafted": 147,
+          "decodeTime": 879.4145999997854,
+          "decodeMs": 879,
+          "prefillMs": 562.7286000000313,
+          "tps": 82,
+          "ms": 1458,
+          "words": 50,
+          "targetWords": 50,
+          "draftWords": 54
+        }
+      ]
+    },
+    {
+      "prompt": "Dlaczego?",
+      "route": "chat",
+      "tools": [],
+      "answer": "Bo masa i energia wyginają czasoprzestrzeń. Obiekty poruszają się wzdłuż tych krzywizn, a nie pod wpływem sił. To wyjaśnia grawitację. Prawa Newtona zawiodą przy silnej grawitacji lub wysokich prędkościach. Ogólna teoria względności koryguje błędy GPS. Przewiduje czarne dziury. Opisuje ekspansję wszechświata. Wyjaśnia zgięcie światła. Modeluje początek wszechświata. Zapewnia precyzyjne zegary satelitarne.",
+      "elapsed": 2149,
+      "stats": [
+        {
+          "loadMs": 0,
+          "context": 40960,
+          "depth": "adaptive",
+          "engine": "flyx",
+          "firstMs": 820,
+          "stop": "stop",
+          "input": 625,
+          "output": 137,
+          "cached": 0,
+          "decoded": 137,
+          "perRound": 2.3448275862068964,
+          "accepted": 78,
+          "drafted": 194,
+          "decodeTime": 1324.5372999999672,
+          "decodeMs": 1325,
+          "prefillMs": 802.1786000002176,
+          "tps": 103,
+          "ms": 2149,
+          "words": 51
+        }
+      ]
+    }
+  ]
+}

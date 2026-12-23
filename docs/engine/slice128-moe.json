@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "started": "2026-12-19T11:19:10.202Z",
+  "node": "v26.14.0",
+  "engine": "llama-server.exe",
+  "engineHash": "d80335122a9f577f969cba2dd52bce7c249097660dd0babf1e3f1ca33852e479",
+  "model": "Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+  "modelBytes": 13676723168,
+  "flags": [
+    "-c",
+    "131072",
+    "-np",
+    "1",
+    "-ngl",
+    "auto",
+    "--no-webui",
+    "--no-context-shift",
+    "--jinja",
+    "--no-mmproj",
+    "--cache-ram",
+    "512",
+    "-fa",
+    "on",
+    "-ctk",
+    "q4_0",
+    "-ctv",
+    "q4_0",
+    "--fit-target",
+    "384",
+    "--ctx-checkpoints",
+    "12",
+    "--reasoning",
+    "off",
+    "-ub",
+    "256",
+    "-lv",
+    "3"
+  ],
+  "rounds": 3,
+  "sampler": {
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "top_k": 40,
+    "min_p": 0,
+    "repeat_penalty": 1,
+    "seed": 42,
+    "max_tokens": 256,
+    "cache_prompt": true,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "expected": [
+    {
+      "path": "app.js",
+      "find": "const durations = [25, 5, 15]",
+      "replace": "const durations = [30, 6, 20]"
+    },
+    {
+      "path": "app.js",
+      "find": "document.title = time + ' · Still'",
+      "replace": "document.title = time + ' · Focus'"
+    },
+    {
+      "path": "app.js",
+      "find": "interval = setInterval(tick, 250)",
+      "replace": "interval = setInterval(tick, 200)"
+    }
+  ],
+  "rows": [
+    {
+      "position": "middle",
+      "sections": 776,
+      "ms": 700.78,
+      "firstMs": 378.01,
+      "prefillMs": 366.702,
+      "decodeMs": 322.912,
+      "tps": 167.22822316916066,
+      "finish": "stop",
+      "promptTokens": 1054,
+      "cachedTokens": 0,
+      "prefillTokens": 1054,
+      "outputTokens": 55,
+      "cacheFraction": 0,
+      "n_draft": null,
+      "n_draft_accepted": null,
+      "acceptance": null,
+      "bytes": 149,
+      "responseHash": "8ee1a93f749d07d4386bb37d9a4465807a0a71267c85306b2d86b00ef7467e5e",
+      "text": "{\"tool\":\"trace\",\"arguments\":{\"menu\":\"menu-484629\",\"action\":\"preview\",\"operation\":\"op-784470\",\"method\":\"POST\",\"path\":\"/api/v1/workflows/463143/jobs\"}}",
+      "passed": true,
+      "detail": "Matched route, action binding and production endpoint",
+      "after": {
+        "used": 14953,
+        "free": 1043,
+        "util": 94
+      },
+      "expected": {
+        "tool": "trace",
+        "arguments": {
+          "menu": "menu-484629",
+          "action": "preview",
+          "operation": "op-784470",
+          "method": "POST",
+          "path": "/api/v1/workflows/463143/jobs"
+        }
+      }
+    },
+    {
+      "position": "early",
+      "sections": 776,
+      "ms": 673.16,
+      "firstMs": 343.73,
+      "prefillMs": 327.199,
+      "decodeMs": 329.518,
+      "tps": 163.87572150838497,
+      "finish": "stop",
+      "promptTokens": 1054,
+      "cachedTokens": 89,
+      "prefillTokens": 965,
+      "outputTokens": 55,
+      "cacheFraction": 0.08444022770398482,
+      "n_draft": null,
+      "n_draft_accepted": null,
+      "acceptance": null,
+      "bytes": 149,
+      "responseHash": "8ee1a93f749d07d4386bb37d9a4465807a0a71267c85306b2d86b00ef7467e5e",
+      "text": "{\"tool\":\"trace\",\"arguments\":{\"menu\":\"menu-484629\",\"action\":\"preview\",\"operation\":\"op-784470\",\"method\":\"POST\",\"path\":\"/api/v1/workflows/463143/jobs\"}}",
+      "passed": true,
+      "detail": "Matched route, action binding and production endpoint",
+      "after": {
+        "used": 14948,
+        "free": 1048,
+        "util": 93
+      },
+      "expected": {
+        "tool": "trace",
+        "arguments": {
+          "menu": "menu-484629",
+          "action": "preview",
+          "operation": "op-784470",
+          "method": "POST",
+          "path": "/api/v1/workflows/463143/jobs"
+        }
+      }
+    },
+    {
+      "position": "end",
+      "sections": 776,
+      "ms": 679.02,
+      "firstMs": 349.49,
+      "prefillMs": 320.949,
+      "decodeMs": 329.429,
+      "tps": 163.91999490026683,
+      "finish": "stop",
+      "promptTokens": 1054,
+      "cachedTokens": 89,
+      "prefillTokens": 965,
+      "outputTokens": 55,
+      "cacheFraction": 0.08444022770398482,
+      "n_draft": null,
+      "n_draft_accepted": null,
+      "acceptance": null,
+      "bytes": 149,
+      "responseHash": "8ee1a93f749d07d4386bb37d9a4465807a0a71267c85306b2d86b00ef7467e5e",
+      "text": "{\"tool\":\"trace\",\"arguments\":{\"menu\":\"menu-484629\",\"action\":\"preview\",\"operation\":\"op-784470\",\"method\":\"POST\",\"path\":\"/api/v1/workflows/463143/jobs\"}}",
+      "passed": true,
+      "detail": "Matched route, action binding and production endpoint",
+      "after": {
+        "used": 14952,
+        "free": 1044,
+        "util": 93
+      },
+      "expected": {
+        "tool": "trace",
+        "arguments": {
+          "menu": "menu-484629",
+          "action": "preview",
+          "operation": "op-784470",
+          "method": "POST",
+          "path": "/api/v1/workflows/463143/jobs"
+        }
+      }
+    }
+  ],
+  "complete": true,
+  "libraryHashes": {
+    "ggml-cuda.dll": "934def599fb7263c57c4638ff6ae5246c8512fd929c57d4eaaf6d927e7b3f27b",
+    "llama-server-impl.dll": "abf9468f7de2aa3ba86d6f8a91a4cf7f8d9ca84fede54ec55c19a62b4d777ed2",
+    "llama-common.dll": "f15ecfe9211f295168144f1b98e19cd3704889dcc351af5379090fff8ace6875",
+    "llama.dll": "2fa6fcfc0963f7519536cfa42c6822b89678364e8d405d89f0bb2a735f4bcd14"
+  },
+  "overrides": {
+    "VELA_SKIP_UNUSED_SAMPLER": "0",
+    "VELA_CUDA_IQ3_MIN": "5",
+    "VELA_CUDA_IQ4_MIN": "6",
+    "VELA_ADAPTIVE_MTP": "0",
+    "VELA_MTP_SKIP_TAIL": "0"
+  },
+  "loadMs": 5239.2,
+  "gpuMemoryMiB": {
+    "used": 14845,
+    "free": 1151,
+    "util": 21
+  },
+  "allocation": [],
+  "adaptive": false,
+  "serverContext": 131072,
+  "gpuLayers": null,
+  "build": null,
+  "warm": {
+    "ms": 141.61,
+    "firstMs": 127.98,
+    "outputTokens": 2
+  },
+  "slice": true
+}

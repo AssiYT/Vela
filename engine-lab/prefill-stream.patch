@@ -1,0 +1,57 @@
+diff --git a/core/interfaces/vela_profile.h b/core/interfaces/vela_profile.h
+index 6ab6b1cc0a1864c2de5d1b8baa3cdb20b745fd20..71bf02a6f2a6a831c6dea61420eec54bd9ee7319 100644
+--- a/core/interfaces/vela_profile.h
++++ b/core/interfaces/vela_profile.h
+@@ -28,4 +28,19 @@ inline bool shared_system() {
+   return enabled;
+ }
+ 
++// The prefill planner, like the process profile above, must see the same
++// policy for the lifetime of cached placements. Pinned dense weights can be
++// copied ahead of a layer instead of fetched repeatedly by its GPU tiles.
++inline bool stage_prefill_weights() {
++  static const bool enabled = [] {
++    const char* flag = std::getenv("VELA_PREFILL_STREAM");
++    return flag && std::strcmp(flag, "1") == 0;
++  }();
++  return enabled;
++}
++
++inline constexpr bool stage_trim(bool enabled, bool automatic, bool dense, int rows) {
++  return enabled && automatic && dense && rows >= 128 && rows <= 1024;
++}
++
+ }  // namespace flyx::vela
+diff --git a/core/plan/unified_planner.cpp b/core/plan/unified_planner.cpp
+index 5e5b097a5e7be7a5881177e2e746eb9cb66d9a2b..f81542c89bc60c2e5f73382627a7ee362e8c00cb 100644
+--- a/core/plan/unified_planner.cpp
++++ b/core/plan/unified_planner.cpp
+@@ -1,5 +1,7 @@
+ // Copyright 2026 The flyx Authors. SPDX-License-Identifier: Apache-2.0
++// Modified by Vela to offer opt-in prefill staging of trimmed dense layers.
+ #include "core/plan/unified_planner.h"
++#include "core/interfaces/vela_profile.h"
+ #include "core/plan/decode_round_cost.h"
+ #include "core/plan/host_tier_allocator.h"
+ #include "core/plan/manifest_objects.h"
+@@ -3273,11 +3275,17 @@ UnifiedPlan UnifiedPlanner::plan_request(const PlanRequest& req, const UnifiedPl
+           const auto bytes = sm.objects[id].bytes;
+           if (packed(id)) used -= aligned(bytes);
+           const bool pageable = swp.host_pageable[id] != 0;
+-          swp.keep[id] = pageable ? Keep::streamed : Keep::host_read;
+-          swp.ownership[id] = pageable ? OwnershipPolicy::keep_host_for_streaming : OwnershipPolicy::single_copy;
++          // Pinned dense weights already have host storage. A tiled prefill can otherwise
++          // fetch the same layer through PCIe repeatedly. Account for the new arena in
++          // the walk below. Keep pageable staging and every admission check unchanged.
++          const bool stream = pageable || ::flyx::vela::stage_trim(
++              ::flyx::vela::stage_prefill_weights(), req.candidate_shapes.empty(),
++              sm.objects[id].kind == ObjectKind::dense_weights, rows);
++          swp.keep[id] = stream ? Keep::streamed : Keep::host_read;
++          swp.ownership[id] = stream ? OwnershipPolicy::keep_host_for_streaming : OwnershipPolicy::single_copy;
+           if (pageable) swp.stage_ahead = 2;
+         }
+-        // Pageable evictions can grow the arena. Correct only that measured residual, never undo a trim.
++        // Streamed evictions can grow the arena. Correct only that measured residual, never undo a trim.
+         swr = walk(sm, swp, swopt);
+         if (!swr.valid) return false;
+       }

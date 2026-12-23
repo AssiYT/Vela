@@ -1,0 +1,86 @@
+[
+  {
+    "label": "Tuned CUDA",
+    "passed": 21,
+    "count": 25,
+    "tps": 152.6,
+    "median": 3.66,
+    "tokens": 13465,
+    "decodeMs": 88222.856,
+    "calls": 27,
+    "items": [
+      {
+        "name": "Project edits",
+        "passed": 13,
+        "count": 13,
+        "tps": 151.4,
+        "median": 3.4,
+        "tokens": 5731,
+        "decodeMs": 37854.002,
+        "calls": 14
+      },
+      {
+        "name": "Interface edits",
+        "passed": 4,
+        "count": 6,
+        "tps": 143.3,
+        "median": 3.82,
+        "tokens": 2649,
+        "decodeMs": 18490.809,
+        "calls": 6
+      },
+      {
+        "name": "New code",
+        "passed": 4,
+        "count": 6,
+        "tps": 159.5,
+        "median": 5.01,
+        "tokens": 5085,
+        "decodeMs": 31878.045,
+        "calls": 7
+      }
+    ]
+  },
+  {
+    "label": "FLYX",
+    "passed": 19,
+    "count": 25,
+    "tps": 210.5,
+    "median": 3.08,
+    "tokens": 13376,
+    "decodeMs": 63557.272,
+    "calls": 27,
+    "items": [
+      {
+        "name": "Project edits",
+        "passed": 12,
+        "count": 13,
+        "tps": 212.9,
+        "median": 2.92,
+        "tokens": 6469,
+        "decodeMs": 30383.823,
+        "calls": 14
+      },
+      {
+        "name": "Interface edits",
+        "passed": 4,
+        "count": 6,
+        "tps": 207.5,
+        "median": 2.77,
+        "tokens": 2523,
+        "decodeMs": 12156.282,
+        "calls": 6
+      },
+      {
+        "name": "New code",
+        "passed": 3,
+        "count": 6,
+        "tps": 208.6,
+        "median": 3.8,
+        "tokens": 4384,
+        "decodeMs": 21017.167,
+        "calls": 7
+      }
+    ]
+  }
+]

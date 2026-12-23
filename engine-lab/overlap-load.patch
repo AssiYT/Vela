@@ -1,0 +1,192 @@
+diff --git a/backends/cuda/runtime/paged/vela_dense_startup.h b/backends/cuda/runtime/paged/vela_dense_startup.h
+new file mode 100644
+index 0000000..cb379e2
+--- /dev/null
++++ b/backends/cuda/runtime/paged/vela_dense_startup.h
+@@ -0,0 +1,41 @@
++// SPDX-License-Identifier: Apache-2.0
++// Vela startup scheduling for the dense desktop profile.
++#pragma once
++#include <cstddef>
++#include <limits>
++#include <vector>
++
++// The one-run case only. Exclude any arena with gaps, pre-granted spans,
++// independent mappings or an uncertain size. Never round a slab down.
++namespace flyx::cuda::paged::vela_startup {
++struct Span {
++  size_t offset, bytes;
++};
++struct Plan {
++  size_t first, end, step;
++  bool eligible() const noexcept { return step && first < end; }
++  size_t chunks() const noexcept { return eligible() ? 1 + (end - first - 1) / step : 0; }
++  size_t next(size_t g) const noexcept { return end - g > step ? g + step : end; }
++  size_t required(size_t last_byte, size_t gran) const noexcept {
++    return 1 + (last_byte / gran - first) / step;
++  }
++};
++inline Plan plan(size_t first, size_t end, size_t gran, size_t step, const std::vector<Span>& spans,
++                 std::vector<size_t>& needed) {
++  constexpr auto limit = (std::numeric_limits<size_t>::max)();
++  if (!gran || !step || first >= end || step >= end - first || end > limit / gran) return {};
++  const Plan result{first, end, step};
++  std::vector<size_t> wait;
++  wait.reserve(spans.size());
++  bool pinned = false;
++  for (const auto& s : spans) {
++    if (!s.bytes) { wait.push_back(0); continue; }  // device or non-pinned
++    if (s.offset < first * gran || s.offset >= end * gran || s.bytes > end * gran - s.offset) return {};
++    wait.push_back(result.required(s.offset + s.bytes - 1, gran));
++    pinned = true;
++  }
++  if (!pinned) return {};
++  needed.swap(wait);
++  return result;
++}
++}  // namespace flyx::cuda::paged::vela_startup
+diff --git a/backends/cuda/runtime/paged/weight_pack.cpp b/backends/cuda/runtime/paged/weight_pack.cpp
+index 072b636..a43829c 100644
+--- a/backends/cuda/runtime/paged/weight_pack.cpp
++++ b/backends/cuda/runtime/paged/weight_pack.cpp
+@@ -1,5 +1,7 @@
+ // Copyright 2026 The flyx Authors. SPDX-License-Identifier: Apache-2.0
+ #include "backends/cuda/runtime/paged/paged_weights_state.h"
++#include "backends/cuda/runtime/paged/vela_dense_startup.h"
++#include "core/interfaces/vela_profile.h"
+ 
+ #include "backends/cuda/loader/loader.h"
+ #include "backends/cuda/loader/paged_expert_layout.h"
+@@ -378,6 +380,50 @@ void materialize_from_disk(flyx_bmodel* m, PagedWeightsState& st) {
+   }
+ 
+   // Background WDDM cuMemSetAccess pipeline: item 0 = dense pinned ranges, items 1..E = expert layers 0..E-1.
++  // Limit overlap to one freshly mapped run with verifiable span bounds.
++  // Read offsets from the allocator; slabs share granules and may be reordered.
++  vela_startup::Plan dense_plan{};
++  std::vector<size_t> wait_for_dense;
++  if (flyx::vela::overlap_load() && exp_list.empty() && dense_deferred_access.size() == 1 &&
++      st.host_granule == size_t(2) * 1024 * 1024 && tbl.granule() == st.host_granule) {
++    const auto range = dense_deferred_access.front();
++    constexpr size_t grains = 512;
++    bool valid = true;
++    std::vector<vela_startup::Span> spans;
++    spans.reserve(dense_list.size());
++    for (const auto& pd : dense_list) {
++      if (!pd.slab_bytes || pd.is_device || pd.is_pageable) { spans.push_back({}); continue; }
++      const auto& rec = tbl.get(pd.tid);
++      if (!pd.is_pinned || !rec.is_host_span_backed() || !rec.host_span.valid() ||
++          !rec.is_host_gpu_accessible() || rec.host_span.bytes < pd.slab_bytes ||
++          rec.host_span_base + rec.host_span.offset != rec.host_span_ptr) { valid = false; break; }
++      spans.push_back({rec.host_span.offset, pd.slab_bytes});
++    }
++    if (valid) dense_plan = vela_startup::plan(range.first_g, range.end_g, tbl.granule(),
++                                              grains, spans, wait_for_dense);
++  }
++  const bool dense_overlap = dense_plan.eligible();
++
++  // Drain in-flight copies before an exception can release their source slabs.
++  struct DenseUploadGuard {
++    bool pending;
++    TransferLanes& transfer;
++    WeightLoader& loader;
++    ~DenseUploadGuard() {
++      if (!pending) return;
++      // Preserve the original exception. Attempt both owned streams, even
++      // if one reports a CUDA error during cleanup.
++      try {
++        transfer.sync(FenceStream::kH2DCritical);
++      } catch (...) {
++      }
++      try {
++        loader.sync_staging();
++      } catch (...) {
++      }
++    }
++  } upload_guard{dense_overlap, lanes, L};
++
+   struct SkelAccessPipeline {
+     std::mutex mu;
+     std::condition_variable cv;
+@@ -404,6 +450,21 @@ void materialize_from_disk(flyx_bmodel* m, PagedWeightsState& st) {
+     access_pipe.worker = std::thread([&, dev] {
+       try {
+         CK(cudaSetDevice(dev));
++        if (dense_overlap) {
++          for (size_t g = dense_plan.first; g < dense_plan.end; g = dense_plan.next(g)) {
++            {
++              std::lock_guard<std::mutex> lk(access_pipe.mu);
++              if (access_pipe.stop) return;
++            }
++            tbl.apply_pinned_arena_access({g, dense_plan.next(g)}, &access_pipe.bg_vmm);
++            {
++              std::lock_guard<std::mutex> lk(access_pipe.mu);
++              ++access_pipe.ready_count;
++            }
++            access_pipe.cv.notify_all();
++          }
++          return;  // Dense only. The final wait also covers any trailing slack.
++        }
+         for (const auto& range : dense_deferred_access) tbl.apply_pinned_arena_access(range, &access_pipe.bg_vmm);
+         {
+           std::lock_guard<std::mutex> lk(access_pipe.mu);
+@@ -446,11 +507,19 @@ void materialize_from_disk(flyx_bmodel* m, PagedWeightsState& st) {
+   int tied_heads = 0;
+   size_t dense_bytes_total = 0;
+   {
+-    const auto w0 = std::chrono::steady_clock::now();
+-    access_pipe.wait_item(0);
+     const auto d0 = std::chrono::steady_clock::now();
+-    host_wait_s += std::chrono::duration<double>(d0 - w0).count();
++    double dense_wait = 0.0;
++    size_t dense_ready = 0, dense_index = 0;
++    auto require_dense = [&](size_t n) {
++      if (n <= dense_ready) return;
++      const auto w0 = std::chrono::steady_clock::now();
++      access_pipe.wait_item(n - 1);
++      dense_ready = n;
++      dense_wait += std::chrono::duration<double>(std::chrono::steady_clock::now() - w0).count();
++    };
++    if (!dense_overlap) require_dense(1);
+     for (const PendingDense& pd : dense_list) {
++      if (dense_overlap) require_dense(wait_for_dense.at(dense_index++));
+       uint8_t* const dst = pd.slab_bytes == 0
+                                ? nullptr
+                                : (pd.is_device ? tbl.current_device_base_ptr(pd.tid) : tbl.get(pd.tid).host_ptr());
+@@ -593,7 +662,9 @@ void materialize_from_disk(flyx_bmodel* m, PagedWeightsState& st) {
+           embed_blocks_materialized > 1)
+         st.embed_kept = true;
+     }
+-    dense_s = std::chrono::duration<double>(std::chrono::steady_clock::now() - d0).count();
++    if (dense_overlap) require_dense(dense_plan.chunks());
++    host_wait_s += dense_wait;
++    dense_s = std::chrono::duration<double>(std::chrono::steady_clock::now() - d0).count() - dense_wait;
+   }
+ 
+   // 6. Materialize all expert layers directly Disk -> Final Slab (AVX2 direct-to-host / async-to-VRAM).
+@@ -755,6 +826,7 @@ void materialize_from_disk(flyx_bmodel* m, PagedWeightsState& st) {
+   const auto s0 = std::chrono::steady_clock::now();
+   lanes.sync(FenceStream::kH2DCritical);
+   L.sync_staging();
++  upload_guard.pending = false;
+   sync_s = std::chrono::duration<double>(std::chrono::steady_clock::now() - s0).count();
+   for (const auto& [tid, slab_bytes] : device_packed_tids) {
+     st.resident_populated[tid] = slab_bytes;
+diff --git a/core/interfaces/vela_profile.h b/core/interfaces/vela_profile.h
+index 71bf02a..162107a 100644
+--- a/core/interfaces/vela_profile.h
++++ b/core/interfaces/vela_profile.h
+@@ -43,4 +43,13 @@ inline constexpr bool stage_trim(bool enabled, bool automatic, bool dense, int r
+   return enabled && automatic && dense && rows >= 128 && rows <= 1024;
+ }
+ 
++// Only the desktop dense profile opts in to overlapping loader work.
++inline bool overlap_load() {
++  static const bool enabled = [] {
++    const char* flag = std::getenv("VELA_OVERLAP_LOAD");
++    return flag && std::strcmp(flag, "1") == 0;
++  }();
++  return enabled;
++}
++
+ }  // namespace flyx::vela
